@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixel Retro — style demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: clamp(1rem, 5vw, 3rem);
+      position: relative;
+    }
+    .theme-toggle { position: fixed; top: clamp(0.75rem, 3vw, 1.5rem); right: clamp(0.75rem, 3vw, 1.5rem); z-index: 3; }
+    .demo-card { position: relative; z-index: 2; width: 100%; max-width: 640px; }
+    .demo-card h1 { font-family: var(--font-display); font-size: clamp(1rem, 5vw, 1.4rem); line-height: 1.6; margin: 0 0 0.75rem; text-align: center; }
+    .demo-card p { text-align: center; max-width: 46ch; margin: 0 auto 1.5rem; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 1.5rem; }
+    .swatches { display: flex; gap: 0.5rem; justify-content: center; }
+    .swatch { width: 32px; height: 32px; border: var(--border-w) solid var(--border); }
+  </style>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pixel-retro-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
+    <svg class="icon-sun" viewBox="0 0 8 8" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <rect x="3" y="0" width="2" height="2" /><rect x="3" y="6" width="2" height="2" />
+      <rect x="0" y="3" width="2" height="2" /><rect x="6" y="3" width="2" height="2" />
+      <rect x="1" y="1" width="1" height="1" /><rect x="6" y="1" width="1" height="1" />
+      <rect x="1" y="6" width="1" height="1" /><rect x="6" y="6" width="1" height="1" />
+      <rect x="2" y="2" width="4" height="4" />
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 8 8" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <rect x="2" y="1" width="4" height="6" /><rect x="1" y="2" width="1" height="4" />
+    </svg>
+  </button>
+
+  <main class="card demo-card">
+    <h1>Pixel Retro</h1>
+    <p>Hard borders, zero radius, flat offset shadows, two pixel fonts. Hover or
+      tab to a button to see the "press" interaction. <span class="cursor" aria-hidden="true">_</span></p>
+
+    <div class="button-row">
+      <button type="button" class="pixel-button" data-label="Primary">
+        <span class="label">Primary</span>
+      </button>
+      <button type="button" class="pixel-button" data-label="Secondary">
+        <span class="label">Secondary</span>
+      </button>
+    </div>
+    <p id="click-status" aria-live="polite" style="text-align:center; min-height:1.5em; color:var(--text-dim);">&nbsp;</p>
+
+    <p class="section-title">Accent Swatches</p>
+    <div class="swatches">
+      <div class="swatch" style="background: var(--accent-red)"></div>
+      <div class="swatch" style="background: var(--accent-blue)"></div>
+      <div class="swatch" style="background: var(--accent-yellow)"></div>
+      <div class="swatch" style="background: var(--accent-green)"></div>
+    </div>
+  </main>
+
+  <script>
+    var toggle = document.getElementById('theme-toggle');
+    var root = document.documentElement;
+
+    function setPressed() {
+      toggle.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark');
+    }
+    setPressed();
+
+    toggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('pixel-retro-theme', next);
+      setPressed();
+    });
+
+    var clickStatus = document.getElementById('click-status');
+    document.querySelectorAll('.pixel-button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        clickStatus.textContent = 'You clicked: ' + btn.dataset.label;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "slug": "noir-glass",
+  "name": "Noir Glass",
+  "category": "style",
+  "type": "theme",
+  "aesthetic": ["glassmorphism", "minimal"],
+  "stack": ["vanilla-css", "vanilla-js"],
+  "interaction": ["theme-aware", "time-aware", "animated", "hover", "keyboard-accessible"],
+  "status": "stable",
+  "tags": ["shadcn-inspired", "frosted-glass", "glossy", "dusk", "midnight", "void", "auto-theme", "inter"],
+  "entry": "style.css",
+  "demo": "demo.html",
+  "palette": ["noir-glass-dusk", "noir-glass-midnight", "noir-glass-void"],
+  "source": {
+    "origin": "hand-authored",
+    "note": "Dark, glossy, sophisticated design system inspired by shadcn/ui's dark theme; built directly for magpie-css-ui rather than ported from an existing site."
+  },
+  "description": "Sophisticated dark/glossy design system: soft rounded corners, translucent frosted-glass surfaces with backdrop blur, subtle borders, restrained indigo accent, and Inter typography. Three time-of-day 'shades' (dusk/midnight/void) auto-select from the current hour, with a manual cycle toggle to override."
+}

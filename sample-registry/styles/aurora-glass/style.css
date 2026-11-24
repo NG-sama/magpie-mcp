@@ -1,0 +1,350 @@
+/*
+ * aurora-glass — frosted glass panels over slow color blobs.
+ *
+ * Day is clear glass over pastel light. Night is smoked glass over deep color.
+ * Put data-mode="day" or data-mode="night" on <html>. With no attribute, the
+ * mode follows the system setting.
+ *
+ * Font: Inter 400, 500, 600, 700.
+ * Markup: <div class="aurora-field" aria-hidden="true"> with 4 empty <span>s,
+ * first in <body>. Then any .aurora-glass panel.
+ */
+
+/* --- Tokens --- */
+
+:root,
+[data-mode="day"] {
+  color-scheme: light;
+  --aurora-bg: #eef2fb;
+  --aurora-blob-1: #8ec5ff;
+  --aurora-blob-2: #ffb3d9;
+  --aurora-blob-3: #9ff0d4;
+  --aurora-blob-4: #c9b6ff;
+  --aurora-glass: rgb(255 255 255 / 0.62);
+  --aurora-glass-strong: rgb(255 255 255 / 0.78);
+  --aurora-edge: rgb(255 255 255 / 0.85);
+  --aurora-edge-low: rgb(255 255 255 / 0.25);
+  --aurora-shade: rgb(30 41 82 / 0.14);
+  --aurora-spec: rgb(255 255 255 / 0.55);
+  --aurora-text: #0f1729;
+  --aurora-text-dim: #44506a;
+  --aurora-line: rgb(15 23 41 / 0.12);
+  --aurora-control-border: #7a8398;
+  --aurora-accent: #1d5bd8;
+  --aurora-accent-ink: #ffffff;
+  --aurora-ok: #13703a;
+  --aurora-warn: #9a4a00;
+  --aurora-danger: #b4233f;
+  --aurora-blur: blur(22px) saturate(170%);
+  --aurora-radius: 22px;
+  --aurora-radius-sm: 14px;
+  --aurora-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --aurora-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="day"]) {
+    color-scheme: dark;
+    --aurora-bg: #0b0e1a;
+    --aurora-blob-1: #2b3fb8;
+    --aurora-blob-2: #7a2a8c;
+    --aurora-blob-3: #106b66;
+    --aurora-blob-4: #4a2fa0;
+    --aurora-glass: rgb(22 26 44 / 0.58);
+    --aurora-glass-strong: rgb(26 30 52 / 0.74);
+    --aurora-edge: rgb(255 255 255 / 0.22);
+    --aurora-edge-low: rgb(255 255 255 / 0.05);
+    --aurora-shade: rgb(0 0 0 / 0.45);
+    --aurora-spec: rgb(255 255 255 / 0.10);
+    --aurora-text: #eef1f8;
+    --aurora-text-dim: #aeb7cc;
+    --aurora-line: rgb(255 255 255 / 0.12);
+    --aurora-control-border: #6c7591;
+    --aurora-accent: #8fb8ff;
+    --aurora-accent-ink: #0b0e1a;
+    --aurora-ok: #7fe0a6;
+    --aurora-warn: #ffd27a;
+    --aurora-danger: #ff8a9e;
+  }
+}
+
+[data-mode="night"] {
+  color-scheme: dark;
+  --aurora-bg: #0b0e1a;
+  --aurora-blob-1: #2b3fb8;
+  --aurora-blob-2: #7a2a8c;
+  --aurora-blob-3: #106b66;
+  --aurora-blob-4: #4a2fa0;
+  --aurora-glass: rgb(22 26 44 / 0.58);
+  --aurora-glass-strong: rgb(26 30 52 / 0.74);
+  --aurora-edge: rgb(255 255 255 / 0.22);
+  --aurora-edge-low: rgb(255 255 255 / 0.05);
+  --aurora-shade: rgb(0 0 0 / 0.45);
+  --aurora-spec: rgb(255 255 255 / 0.10);
+  --aurora-text: #eef1f8;
+  --aurora-text-dim: #aeb7cc;
+  --aurora-line: rgb(255 255 255 / 0.12);
+  --aurora-control-border: #6c7591;
+  --aurora-accent: #8fb8ff;
+  --aurora-accent-ink: #0b0e1a;
+  --aurora-ok: #7fe0a6;
+  --aurora-warn: #ffd27a;
+  --aurora-danger: #ff8a9e;
+}
+
+/* Without backdrop blur, the glass needs more fill to keep text readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, [data-mode="day"] { --aurora-glass: rgb(255 255 255 / 0.9); --aurora-glass-strong: rgb(255 255 255 / 0.95); }
+  [data-mode="night"] { --aurora-glass: rgb(22 26 44 / 0.92); --aurora-glass-strong: rgb(26 30 52 / 0.95); }
+}
+
+/* --- Base --- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body.aurora {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--aurora-bg);
+  color: var(--aurora-text);
+  font: 400 1rem/1.55 var(--aurora-font);
+  overflow-x: clip;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+.aurora ::selection { background: var(--aurora-accent); color: var(--aurora-accent-ink); }
+.aurora a { color: var(--aurora-accent); font-weight: 500; text-underline-offset: 0.2em; }
+.aurora :focus-visible { outline: 2px solid var(--aurora-accent); outline-offset: 3px; }
+.aurora code {
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: var(--aurora-line);
+  font: 500 0.88em/1 var(--aurora-mono);
+  overflow-wrap: anywhere;
+}
+
+/* --- The color field behind the glass --- */
+
+.aurora-field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora-field > span {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.85;
+  transition: background-color 400ms ease;
+  animation: aurora-drift 28s ease-in-out infinite alternate;
+}
+.aurora-field > span:nth-child(1) { background: var(--aurora-blob-1); left: -12vmax; top: -14vmax; }
+.aurora-field > span:nth-child(2) { background: var(--aurora-blob-2); right: -14vmax; top: 8vh; animation-duration: 34s; animation-delay: -8s; }
+.aurora-field > span:nth-child(3) { background: var(--aurora-blob-3); left: 18vw; bottom: -20vmax; animation-duration: 31s; animation-delay: -15s; }
+.aurora-field > span:nth-child(4) { background: var(--aurora-blob-4); right: 10vw; bottom: -10vmax; width: 34vmax; height: 34vmax; animation-duration: 25s; animation-delay: -4s; }
+
+@keyframes aurora-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(6vmax, 5vmax) scale(1.12); }
+}
+
+/* --- Glass --- */
+
+.aurora-glass {
+  position: relative;
+  background: var(--aurora-glass);
+  -webkit-backdrop-filter: var(--aurora-blur);
+  backdrop-filter: var(--aurora-blur);
+  border: 1px solid var(--aurora-edge-low);
+  border-radius: var(--aurora-radius);
+  box-shadow:
+    inset 0 1px 0 var(--aurora-edge),
+    inset 0 -1px 0 var(--aurora-edge-low),
+    0 1px 2px var(--aurora-shade),
+    0 18px 40px -18px var(--aurora-shade);
+  isolation: isolate;
+}
+/* The light catch on the top-left edge. */
+.aurora-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--aurora-spec) 0%, transparent 38%);
+  pointer-events: none;
+}
+.aurora-glass.is-strong { background: var(--aurora-glass-strong); }
+
+.aurora-panel { padding: 1.25rem 1.4rem; }
+
+/* --- Type --- */
+
+.aurora-eyebrow {
+  margin: 0;
+  color: var(--aurora-text-dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.aurora-title { margin: 0.15rem 0 0; font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.aurora-heading { margin: 2.5rem 0 0.9rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.aurora-dim { color: var(--aurora-text-dim); }
+
+/* --- Top bar --- */
+
+.aurora-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 28px;
+}
+
+/* --- Buttons --- */
+
+.aurora-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--aurora-edge-low);
+  border-radius: 999px;
+  background: var(--aurora-glass-strong);
+  -webkit-backdrop-filter: var(--aurora-blur);
+  backdrop-filter: var(--aurora-blur);
+  box-shadow: inset 0 1px 0 var(--aurora-edge), 0 1px 3px var(--aurora-shade);
+  color: var(--aurora-text);
+  font: 600 0.9rem/1 var(--aurora-font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+.aurora-btn:hover { transform: translateY(-1px); }
+.aurora-btn:active { transform: scale(0.97); }
+.aurora-btn.is-primary {
+  border-color: transparent;
+  background: var(--aurora-accent);
+  color: var(--aurora-accent-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 18px -6px var(--aurora-accent);
+}
+.aurora-btn.is-primary:hover { background: color-mix(in oklab, var(--aurora-accent) 88%, var(--aurora-text)); }
+.aurora-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.aurora-btn svg { width: 18px; height: 18px; flex: none; }
+
+/* --- Segmented control (tabs or a filter) --- */
+
+.aurora-segment { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; }
+.aurora-segment > button {
+  min-height: 40px;
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--aurora-text-dim);
+  font: 600 0.9rem/1 var(--aurora-font);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+.aurora-segment > button:hover { color: var(--aurora-text); }
+.aurora-segment > button[aria-selected="true"],
+.aurora-segment > button[aria-pressed="true"] {
+  background: var(--aurora-glass-strong);
+  color: var(--aurora-text);
+  box-shadow: inset 0 1px 0 var(--aurora-edge), 0 2px 8px var(--aurora-shade);
+}
+
+/* --- Stats --- */
+
+.aurora-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 0.75rem; }
+.aurora-stat {
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  background: var(--aurora-glass-strong);
+  box-shadow: inset 0 1px 0 var(--aurora-edge);
+}
+.aurora-stat b { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.aurora-stat span { color: var(--aurora-text-dim); font-size: 0.88rem; }
+
+/* --- Badge --- */
+
+.aurora-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--aurora-glass-strong);
+  box-shadow: inset 0 1px 0 var(--aurora-edge);
+  color: var(--aurora-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.aurora-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--aurora-text-dim); }
+.aurora-badge.is-ok { color: var(--aurora-ok); }
+.aurora-badge.is-warn { color: var(--aurora-warn); }
+.aurora-badge.is-danger { color: var(--aurora-danger); }
+.aurora-badge.is-ok::before, .aurora-badge.is-warn::before, .aurora-badge.is-danger::before { background: currentColor; }
+
+/* --- Table --- */
+
+.aurora-table-wrap { overflow-x: auto; padding: 0.4rem 0.6rem; }
+.aurora-table { width: 100%; border-collapse: collapse; }
+.aurora-table th,
+.aurora-table td { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--aurora-line); text-align: left; vertical-align: top; }
+.aurora-table tr:last-child td { border-bottom: 0; }
+.aurora-table th { color: var(--aurora-text-dim); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.aurora-table .num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+/* --- List of glass rows --- */
+
+.aurora-list { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.aurora-list > li { padding: 0.8rem 1.1rem; border-radius: 16px; }
+
+/* --- Field --- */
+
+.aurora-form-row { display: grid; gap: 0.35rem; }
+.aurora-label { font-size: 0.9rem; font-weight: 600; }
+.aurora-input {
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--aurora-control-border);
+  border-radius: var(--aurora-radius-sm);
+  background: var(--aurora-glass-strong);
+  color: var(--aurora-text);
+  font: 400 1rem/1.3 var(--aurora-font);
+}
+.aurora-input::placeholder { color: var(--aurora-text-dim); opacity: 1; }
+.aurora-input[aria-invalid="true"] { border-color: var(--aurora-danger); border-width: 2px; }
+.aurora-input:focus-visible { outline: 2px solid var(--aurora-accent); outline-offset: 2px; border-color: var(--aurora-accent); }
+
+/* --- Ground strip (for a mascot, or a footer edge) --- */
+
+.aurora-ground {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 12px;
+  z-index: 30;
+  background: var(--aurora-glass);
+  -webkit-backdrop-filter: var(--aurora-blur);
+  backdrop-filter: var(--aurora-blur);
+  box-shadow: inset 0 1px 0 var(--aurora-edge);
+}
+
+/* --- Motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  body.aurora,
+  .aurora-field > span,
+  .aurora-btn,
+  .aurora-segment > button { transition: none; }
+  .aurora-field > span { animation: none; }
+  .aurora-btn:hover,
+  .aurora-btn:active { transform: none; }
+}

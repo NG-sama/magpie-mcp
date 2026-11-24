@@ -1,0 +1,18 @@
+{
+  "slug": "ui-kit",
+  "name": "UI Kit",
+  "category": "module",
+  "type": "component-set",
+  "aesthetic": ["minimal"],
+  "stack": ["vanilla-css", "vanilla-js"],
+  "interaction": ["theme-aware", "hover", "click", "reduced-motion-safe", "keyboard-accessible"],
+  "status": "experimental",
+  "tags": ["button", "form", "input", "select", "checkbox", "switch", "radio", "tabs", "dialog", "modal", "toast", "nav", "badge", "tooltip", "menu", "popover", "skeleton", "empty-state", "pagination", "theme-tokens", "zero-dependency"],
+  "entry": "ui-kit.css",
+  "demo": "demo.html",
+  "source": {
+    "origin": "original",
+    "note": "Written for this repo. The themes.css blocks take their values from the 3 styles in styles/. The tabs follow the WAI-ARIA tabs pattern. The dialog uses the native <dialog> element. The menu uses the Popover API."
+  },
+  "description": "Basic UI parts that read --ui-* CSS variables: buttons (4 variants, small, disabled, loading), form fields with hints and errors, switches, a radio group, tabs, a modal dialog, toasts, a nav bar, badges, a tooltip, a menu on the Popover API, skeletons, an empty state and pagination. themes.css maps the variables to each style in this repo. ui-kit.js adds tab and menu keys, dialog open and close, toasts, the nav toggle, the tooltip and pagination."
+}

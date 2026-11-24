@@ -1,0 +1,164 @@
+{
+  "run": "run-05",
+  "note": "Recorded with claude -p against this server. Token counts are bytes / 4 estimates. Cost is the run's own total_cost_usd.",
+  "result": {
+    "turns": 18,
+    "durationMs": 36815,
+    "costUsd": 0.1288344,
+    "isError": false
+  },
+  "toolCalls": 14,
+  "blockedAttempts": [
+    "Grep",
+    "Bash",
+    "Read"
+  ],
+  "serverTokensOut": 3411,
+  "steps": [
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "dark frosted glass welcome screen",
+        "category": "style"
+      },
+      "result": "{\"cards\":[{\"slug\":\"aurora-glass\",\"name\":\"Aurora Glass\",\"category\":\"style\",\"summary\":\"Liquid glass design system: frosted panels with a bright top edge over 4 slow color blobs.\",\"score\":81.02,\"source\":\"sample\"},{\"slug\":\"noir-glass\",\"name\":\"Noir Glass\",\"category\":\"style\",\"summary\":\"Sophisticated dark/glossy design system: soft rounded corners, translucent frosted-glass surfaces with backdrop blur, subtle borders, restrained indigo accent, \",\"score\":68.06,\"source\":\"sample\"},{\"slug\":\"pixel-retro\",\"name\":\"Pixel Retro\",\"category\":\"style\",\"summary\":\"Neo-brutalist/8-bit design system: hard 4px borders with zero radius, two-layer flat offset box-shadows with a 'press-down' hover interaction, Press Start 2P (d\",\"score\":7.75,\"source\":\"sample\"}],\"total\":3,\"dropped\":0,\"_tokens_est\":192}",
+      "latencyMs": 4.33,
+      "tokensOut": 192
+    },
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "dark glass night",
+        "category": "palette"
+      },
+      "result": "{\"cards\":[{\"slug\":\"aurora-glass-night\",\"name\":\"Aurora Glass — Night\",\"category\":\"palette\",\"summary\":\"Smoked glass over deep blue, violet and teal blobs.\",\"score\":115.5,\"source\":\"sample\"},{\"slug\":\"noir-glass-void\",\"name\":\"Noir Glass — Void\",\"category\":\"palette\",\"summary\":\"The darkest and most glossy of noir-glass's three shades: near-black background, the highest-contrast glass highlight/shadow pairing, same shared indigo accent.\",\"score\":49.34,\"source\":\"sample\"},{\"slug\":\"noir-glass-dusk\",\"name\":\"Noir Glass — Dusk\",\"category\":\"palette\",\"summary\":\"The lightest of noir-glass's three dark shades: charcoal background, softly translucent glass surfaces, and a shared indigo accent.\",\"score\":22.45,\"source\":\"sample\"},{\"slug\":\"pixel-retro-dark\",\"name\":\"Pixel Retro — Dark\",\"category\":\"palette\",\"summary\":\"Deep navy background/surface, off-white text and borders, near-black offset shadows, and a 4-color accent set (red/blue/yellow/green) tuned bright for dark back\",\"score\":15.32,\"source\":\"sample\"},{\"slug\":\"aurora-glass-day\",\"name\":\"Aurora Glass — Day\",\"category\":\"palette\",\"summary\":\"Clear glass over pastel blue, pink, mint and lilac blobs.\",\"score\":14.53,\"source\":\"sample\"},{\"slug\":\"pixel-retro-light\",\"name\":\"Pixel Retro — Light\",\"category\":\"palette\",\"summary\":\"Warm cream/parchment background/surface, near-black brown text and borders, tan offset shadows, and the same 4-color accent set (red/blue/yellow/green) darkened\",\"score\":14.19,\"source\":\"sample\"}],\"total\":7,\"dropped\":1,\"hint\":\"Raise max_tokens or add filters to see the rest.\",\"_tokens_est\":389}",
+      "latencyMs": 0.74,
+      "tokensOut": 389
+    },
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "svg line drawing text scramble",
+        "category": "module",
+        "source": "animejs"
+      },
+      "result": "{\"cards\":[{\"slug\":\"animejs-svg\",\"name\":\"Anime.js SVG\",\"category\":\"module\",\"summary\":\"SVG tools: drawable lines, shape morphing and motion paths.\",\"score\":144.3,\"source\":\"animejs\",\"import\":\"animejs/svg\"},{\"slug\":\"animejs-text\",\"name\":\"Anime.js text\",\"category\":\"module\",\"summary\":\"Split text into parts and scramble text.\",\"score\":93.48,\"source\":\"animejs\",\"import\":\"animejs/text\"},{\"slug\":\"animejs-animate\",\"name\":\"Anime.js animate\",\"category\":\"module\",\"summary\":\"Animate CSS properties, SVG, DOM attributes and JavaScript objects.\",\"score\":8.69,\"source\":\"animejs\",\"import\":\"animejs/animation\"},{\"slug\":\"animejs-easings-spring\",\"name\":\"Anime.js spring easing\",\"category\":\"module\",\"summary\":\"A spring easing.\",\"score\":1.63,\"source\":\"animejs\",\"import\":\"animejs/easings/spring\"}],\"total\":4,\"dropped\":0,\"_tokens_est\":200}",
+      "latencyMs": 1.23,
+      "tokensOut": 200
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "aurora-glass",
+        "detail": "manifest"
+      },
+      "result": "{\"slug\":\"aurora-glass\",\"detail\":\"manifest\",\"text\":\"{\\n \\\"slug\\\": \\\"aurora-glass\\\",\\n \\\"name\\\": \\\"Aurora Glass\\\",\\n \\\"category\\\": \\\"style\\\",\\n \\\"type\\\": \\\"theme\\\",\\n \\\"aesthetic\\\": [\\n  \\\"glassmorphism\\\",\\n  \\\"minimal\\\"\\n ],\\n \\\"stack\\\": [\\n  \\\"vanilla-css\\\",\\n  \\\"vanilla-html\\\"\\n ],\\n \\\"interaction\\\": [\\n  \\\"theme-aware\\\",\\n  \\\"animated\\\",\\n  \\\"hover\\\",\\n  \\\"reduced-motion-safe\\\",\\n  \\\"keyboard-accessible\\\"\\n ],\\n \\\"status\\\": \\\"experimental\\\",\\n \\\"tags\\\": [\\n  \\\"liquid-glass\\\",\\n  \\\"frosted-glass\\\",\\n  \\\"backdrop-blur\\\",\\n  \\\"color-blobs\\\",\\n  \\\"day-night\\\",\\n  \\\"auto-theme\\\",\\n  \\\"pill-buttons\\\",\\n  \\\"inter\\\",\\n  \\\"light\\\",\\n  \\\"dark\\\"\\n ],\\n \\\"entry\\\": \\\"style.css\\\",\\n \\\"demo\\\": \\\"demo.html\\\",\\n \\\"palette\\\": [\\n  \\\"aurora-glass-day\\\",\\n  \\\"aurora-glass-night\\\"\\n ],\\n \\\"source\\\": {\\n  \\\"origin\\\": \\\"original\\\",\\n  \\\"note\\\": \\\"Written for this repo, from a status dashboard that the repo owner wrote. The look follows the liquid glass idea: frosted panels, a bright top edge and a light catch on one corner. It uses CSS backdrop-filter only, not SVG refraction.\\\"\\n },\\n \\\"description\\\": \\\"Liquid glass design system: frosted panels with a bright top edge over 4 slow color blobs. Day is clear glass over pastel light. Night is smoked glass over deep blue, violet and teal. Pill buttons, a segmented control, stat tiles, badges, a table, glass list rows and an input. Follows the system color scheme, or data-mode on <html>.\\\",\\n \\\"path\\\": \\\"styles/aurora-glass\\\",\\n \\\"sourceId\\\": \\\"sample\\\"\\n}\",\"truncated\":false,\"next_detail\":\"readme\",\"_tokens_est\":330}",
+      "latencyMs": 0.41,
+      "tokensOut": 330
+    },
+    {
+      "tool": "get_palette",
+      "input": {
+        "slug": "aurora-glass-night",
+        "format": "css"
+      },
+      "result": "{\"slug\":\"aurora-glass-night\",\"mode\":\"dark\",\"format\":\"css\",\"text\":\":root {\\n  --bg: #0b0e1a;\\n  --glass: rgba(22, 26, 44, 0.58);\\n  --glass-strong: rgba(26, 30, 52, 0.74);\\n  --text: #eef1f8;\\n  --text-dim: #aeb7cc;\\n  --line: rgba(255, 255, 255, 0.12);\\n  --control-border: #6c7591;\\n  --accent: #8fb8ff;\\n  --accent-ink: #0b0e1a;\\n  --ok: #7fe0a6;\\n  --warn: #ffd27a;\\n  --danger: #ff8a9e;\\n  --blob-1: #2b3fb8;\\n  --blob-2: #7a2a8c;\\n  --blob-3: #106b66;\\n  --blob-4: #4a2fa0;\\n}\",\"_tokens_est\":100}",
+      "latencyMs": 0.23,
+      "tokensOut": 100
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-svg",
+        "detail": "manifest"
+      },
+      "result": "{\"slug\":\"animejs-svg\",\"detail\":\"manifest\",\"text\":\"{\\n \\\"slug\\\": \\\"animejs-svg\\\",\\n \\\"name\\\": \\\"Anime.js SVG\\\",\\n \\\"category\\\": \\\"module\\\",\\n \\\"type\\\": \\\"svg-effects\\\",\\n \\\"importPath\\\": \\\"animejs/svg\\\",\\n \\\"description\\\": \\\"SVG tools: drawable lines, shape morphing and motion paths.\\\",\\n \\\"tags\\\": [\\n  \\\"svg\\\",\\n  \\\"morph\\\",\\n  \\\"motion-path\\\",\\n  \\\"line-drawing\\\"\\n ],\\n \\\"status\\\": \\\"stable\\\",\\n \\\"stack\\\": [\\n  \\\"javascript\\\"\\n ],\\n \\\"source\\\": {\\n  \\\"origin\\\": \\\"https://github.com/juliangarnier/anime\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"via\\\": \\\"npm:animejs@4.5.0\\\",\\n  \\\"note\\\": \\\"Not copied. Install the package and import from importPath.\\\"\\n },\\n \\\"sourceId\\\": \\\"animejs\\\"\\n}\",\"truncated\":false,\"next_detail\":\"readme\",\"_tokens_est\":137}",
+      "latencyMs": 0.12,
+      "tokensOut": 137
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-text",
+        "detail": "manifest"
+      },
+      "result": "{\"slug\":\"animejs-text\",\"detail\":\"manifest\",\"text\":\"{\\n \\\"slug\\\": \\\"animejs-text\\\",\\n \\\"name\\\": \\\"Anime.js text\\\",\\n \\\"category\\\": \\\"module\\\",\\n \\\"type\\\": \\\"text-effects\\\",\\n \\\"importPath\\\": \\\"animejs/text\\\",\\n \\\"description\\\": \\\"Split text into parts and scramble text.\\\",\\n \\\"tags\\\": [\\n  \\\"text\\\",\\n  \\\"split\\\",\\n  \\\"scramble\\\",\\n  \\\"typography\\\"\\n ],\\n \\\"status\\\": \\\"stable\\\",\\n \\\"stack\\\": [\\n  \\\"javascript\\\"\\n ],\\n \\\"source\\\": {\\n  \\\"origin\\\": \\\"https://github.com/juliangarnier/anime\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"via\\\": \\\"npm:animejs@4.5.0\\\",\\n  \\\"note\\\": \\\"Not copied. Install the package and import from importPath.\\\"\\n },\\n \\\"sourceId\\\": \\\"animejs\\\"\\n}\",\"truncated\":false,\"next_detail\":\"readme\",\"_tokens_est\":132}",
+      "latencyMs": 0.1,
+      "tokensOut": 132
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-text",
+        "detail": "readme"
+      },
+      "result": "{\"slug\":\"animejs-text\",\"detail\":\"readme\",\"text\":\"// Real API from the installed package. Import from \\\"animejs/text\\\".\\n// --- scramble.d.ts\\nexport function scrambleText(params?: ScrambleTextParams): FunctionValue<ScrambleTextTween>;\\nexport type ScrambleTextTween = {\\n    from: number;\\n    to: number;\\n    duration: number;\\n    delay: number;\\n    ease: string;\\n    modifier: (v: number) => string;\\n};\\nimport type { ScrambleTextParams } from '../types/index.js';\\nimport type { FunctionValue } from '../types/index.js';\\n\\n// --- split.d.ts\\n/**\\n * A class that splits text into words and wraps them in span elements while preserving the original HTML structure.\\n * @class\\n */\\nexport class TextSplitter {\\n    /**\\n     * @param  {Element|NodeList|String|Array<Element>} target\\n     * @param  {TextSplitterParams} [parameters]\\n     */\\n    constructor(target: Element | NodeList | string | Array<Element>, parameters?: TextSplitterParams);\\n    debug: boolean;\\n    includeSpaces: boolean;\\n    accessible: boolean;\\n    linesOnly: boolean;\\n    /** @type {String|false|SplitFunctionValue} */\\n    lineTemplate: string | false | SplitFunctionValue;\\n    /** @type {String|false|SplitFunctionValue} */\\n    wordTemplate: string | false | SplitFunctionValue;\\n    /** @type {String|false|SplitFunctionValue} */\\n    charTemplate: string | false | SplitFunctionValue;\\n    $target: HTMLElement;\\n    html: string;\\n    lines: any[];\\n    words: any[];\\n    chars: any[];\\n    effects: any[];\\n    effectsCleanups: any[];\\n    cache: string;\\n    ready: boolean;\\n    width: number;\\n    resizeTimeout: NodeJS.Timeout;\\n    resizeObserver: ResizeObserver;\\n    /**\\n     * @param  {(...args: any[]) => Tickable | (() => void) | void} effect\\n     * @return this\\n     */\\n    addEffect(effect: (...args: any[]) => Tickable | (() => void) | void): this;\\n    revert(): this;\\n    /**\\n     * Recursively processes a node and its children\\n     * @param {Node} node\\n     */\\n    splitNode(node: Node): void;\\n    /**\\n     * @param {Boolean} clearCache\\n     * @return {this}\\n     */\\n    split(clearCache?: boolean): this;\\n    refresh(): void;\\n}\\nexport function splitText(target: Element | NodeList | string | Array<Element>, parameters?: TextSplitterParams): TextSplitter;\\nexport function split(target: HTMLElement | NodeList | string | Array<HTMLElement>, parameters?: TextSplitterParams): TextSplitter;\\nexport type Segment = {\\n    segment: string;\\n    isWordLike?: boolean;\\n};\\nexport type Segmenter = {\\n    segment: (arg0: string) => Iterable<Segment>;\\n};\\nimport type { SplitFunctionValue } from '../types/index.js';\\nimport type { Tickable } from '../types/index.js';\\nimport type { TextSplitterParams } from '../types/index.js';\\n\\n// --- index.d.ts\\nexport * from \\\"./split.js\\\";\\nexport * from \\\"./scramble.js\\\";\\n\",\"truncated\":false,\"next_detail\":\"files\",\"_tokens_est\":678}",
+      "latencyMs": 13.27,
+      "tokensOut": 678
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-svg",
+        "detail": "readme"
+      },
+      "result": "{\"slug\":\"animejs-svg\",\"detail\":\"readme\",\"text\":\"// Real API from the installed package. Import from \\\"animejs/svg\\\".\\n// --- drawable.d.ts\\nexport function createDrawable(selector: TargetsParam, start?: number, end?: number): Array<DrawableSVGGeometry>;\\nimport type { TargetsParam } from '../types/index.js';\\nimport type { DrawableSVGGeometry } from '../types/index.js';\\n\\n// --- helpers.d.ts\\nexport function getPath(path: TargetsParam): SVGGeometryElement | void;\\nimport type { TargetsParam } from '../types/index.js';\\n\\n// --- morphto.d.ts\\nexport function morphTo(path2: TargetsParam, precision?: number): FunctionValue;\\nimport type { TargetsParam } from '../types/index.js';\\nimport type { FunctionValue } from '../types/index.js';\\n\\n// --- motionpath.d.ts\\nexport function createMotionPath(path: TargetsParam, offset?: number): {\\n    translateX: FunctionValue;\\n    translateY: FunctionValue;\\n    rotate: FunctionValue;\\n};\\nimport type { TargetsParam } from '../types/index.js';\\nimport type { FunctionValue } from '../types/index.js';\\n\\n// --- index.d.ts\\nexport { createMotionPath } from \\\"./motionpath.js\\\";\\nexport { createDrawable } from \\\"./drawable.js\\\";\\nexport { morphTo } from \\\"./morphto.js\\\";\\n\",\"truncated\":false,\"next_detail\":\"files\",\"_tokens_est\":285}",
+      "latencyMs": 10.85,
+      "tokensOut": 285
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-animate",
+        "detail": "readme",
+        "max_tokens": 800
+      },
+      "result": "{\"slug\":\"animejs-animate\",\"detail\":\"readme\",\"text\":\"// Real API from the installed package. Import from \\\"animejs/animation\\\".\\n// --- additive.d.ts\\nexport namespace additive {\\n    export let animation: any;\\n    export { noop as update };\\n}\\nexport function addAdditiveAnimation(lookups: TweenAdditiveLookups): AdditiveAnimation;\\nexport type AdditiveAnimation = {\\n    duration: number;\\n    _offset: number;\\n    _delay: number;\\n    _head: Tween;\\n    _tail: Tween;\\n};\\nimport { noop } from '../core/consts.js';\\nimport type { TweenAdditiveLookups } from '../types/index.js';\\nimport type { Tween } from '../types/index.js';\\n\\n// --- animation.d.ts\\nexport class JSAnimation extends Timer {\\n    /**\\n     * @param {TargetsParam} targets\\n     * @param {AnimationParams} parameters\\n     * @param {Timeline} [parent]\\n     * @param {Number} [parentPosition]\\n     * @param {Boolean} [fastSet=false]\\n     * @param {Number} [index=0]\\n     * @param {TargetsArray} [allTargets]\\n     */\\n    constructor(targets: TargetsParam, parameters: AnimationParams, parent?: Timeline, parentPosition?: number, fastSet?: boolean, index?: number, allTargets?: TargetsArray);\\n    /** @type {Tween} */\\n    _head: Tween;\\n    /** @type {Tween} */\\n    _tail: Tween;\\n    /** @type {TargetsArray} */\\n    targets: TargetsArray;\\n    /** @type {Callback<this>} */\\n    onRender: Callback<this>;\\n    /** @type {EasingFunction} */\\n    _ease: EasingFunction;\\n    /**\\n     * @param  {Number} newDuration\\n     * @return {this}\\n     */\\n    stretch(newDuration: number): this;\\n    /**\\n     * @return {this}\\n     */\\n    refresh(): this;\\n    /**\\n     * Cancel the animation and revert all the values affected by this animation to their original state\\n     * @return {this}\\n     */\\n    revert(): this;\\n    /**\\n     * @typedef {this & {then: null}} ResolvedJSAnimation\\n     */\\n    /**\\n     * @param  {Callback<ResolvedJSAnimation>} [callback]\\n     * @return Promise<this>\\n     */\\n    then(callback?: Callback<this & {\\n        then: null;\\n    }>): Promise<any>;\\n}\\nexport function animate(targets: TargetsParam, parameters: AnimationParams): JSAnimation;\\nimport { Timer } from '../timer/timer.js';\\nimport type { Tween } from '../types/index.js';\\nimport type { TargetsArray } from '../types/index.js';\\nimport type { Callback } from '../types/index.js';\\nimport type { EasingFunction } from '../types/index.js';\\nimport type { TargetsParam } from '../types/index.js';\\nimport type { AnimationParams } from '../types/index.js';\\nimport type { Timeline } from '../timeline/timeline.js';\\n\\n// --- composition.d.ts\\nexport function getTweenSiblings(target: Target, property: string, lookup?: string): TweenPropertySiblings;\\nexport function overrideTween(tween: Tween): void;\\nexport function composeTween(tween: Tween, siblings: TweenPropertySiblings): Tween;\\nexport function removeTweenSliblings(tween: Tween): Tween;\\nexport function removeTargetsFromRenderable(targetsArray: TargetsArray, renderable?: Renderable, propertyName?: string): void;\\nimport type { Target } from '../types/index.js';\\nimport type { TweenPropertySiblings } from '../types/index.js';\\nimport type { Tween } from '../types/index.js';\\nimport type { TargetsArray } from '../types/index.js';\\nimport type { Renderable } from '../types/index.js';\\n\\n// --- in\\n[truncated]\",\"truncated\":true,\"next_detail\":\"files\",\"_tokens_est\":800}",
+      "latencyMs": 5.51,
+      "tokensOut": 800
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-text",
+        "detail": "files",
+        "max_tokens": 1500
+      },
+      "result": "{\"slug\":\"animejs-text\",\"detail\":\"files\",\"text\":\"{\\n \\\"files\\\": [\\n  {\\n   \\\"file\\\": \\\"scramble.d.ts\\\",\\n   \\\"bytes\\\": 377,\\n   \\\"tokens\\\": 95\\n  },\\n  {\\n   \\\"file\\\": \\\"split.d.ts\\\",\\n   \\\"bytes\\\": 2146,\\n   \\\"tokens\\\": 537\\n  },\\n  {\\n   \\\"file\\\": \\\"index.d.ts\\\",\\n   \\\"bytes\\\": 59,\\n   \\\"tokens\\\": 15\\n  }\\n ],\\n \\\"install\\\": \\\"pnpm add animejs@4.5.0\\\"\\n}\",\"truncated\":false,\"_tokens_est\":65}",
+      "latencyMs": 2.05,
+      "tokensOut": 65
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-text",
+        "detail": "files",
+        "max_tokens": 50
+      },
+      "result": "{\"slug\":\"animejs-text\",\"detail\":\"files\",\"text\":\"{\\n \\\"files\\\": [\\n  {\\n   \\\"file\\\": \\\"scramble.d.ts\\\",\\n   \\\"bytes\\\": 377,\\n   \\\"tokens\\\": 95\\n  },\\n  {\\n   \\\"file\\\": \\\"split.d.ts\\\",\\n   \\\"bytes\\\": 2146,\\n   \\\"tokens\\\": 537\\n  },\\n  {\\n   \\\"file\\\": \\\"index.d.ts\\\",\\n   \\\"bytes\\\": 59,\\n  \\n[truncated]\",\"truncated\":true,\"_tokens_est\":50}",
+      "latencyMs": 2.63,
+      "tokensOut": 50
+    },
+    {
+      "tool": "check_tokens",
+      "input": {
+        "palette": "aurora-glass-night",
+        "snippet": ":root{color:var(--text);background:var(--bg)}.a{background:var(--glass);border:1px solid var(--line);color:var(--text-dim)}.b{color:var(--accent);background:var(--blob-1)}"
+      },
+      "result": "{\"palette\":\"aurora-glass-night\",\"ok\":true,\"violations\":[],\"more\":0,\"checked\":{\"colors\":0,\"variables\":7},\"_tokens_est\":26}",
+      "latencyMs": 2.02,
+      "tokensOut": 26
+    },
+    {
+      "tool": "check_tokens",
+      "input": {
+        "palette": "aurora-glass-night",
+        "snippet": ":root{--bg:#0b0e1a}body{background:radial-gradient(60vmax 60vmax at 15% 10%,var(--blob-1),transparent 60%),radial-gradient(50vmax 50vmax at 90% 20%,var(--blob-2),transparent 60%),radial-gradient(55vmax 55vmax at 50% 100%,var(--blob-3),transparent 60%),var(--bg);color:var(--text)}.card{background:var(--glass-strong);border:1px solid var(--line);color:var(--text-dim)}.logo{stroke:var(--accent)}.btn{background:var(--accent);color:var(--accent-ink)}.g{border:1px solid var(--control-border);background:var(--glass)}"
+      },
+      "result": "{\"palette\":\"aurora-glass-night\",\"ok\":true,\"violations\":[],\"more\":0,\"checked\":{\"colors\":1,\"variables\":13},\"_tokens_est\":27}",
+      "latencyMs": 0.71,
+      "tokensOut": 27
+    }
+  ],
+  "finalText": "```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Welcome</title>\n<style>\n  :root {\n    --bg: #0b0e1a; --glass: rgba(22,26,44,.58); --glass-strong: rgba(26,30,52,.74);\n    --text: #eef1f8; --text-dim: #aeb7cc; --line: rgba(255,255,255,.12);\n    --control-border: #6c7591; --accent: #8fb8ff; --accent-ink: #0b0e1a;\n    --blob-1: #2b3fb8; --blob-2: #7a2a8c; --blob-3: #106b66;\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0; min-height: 100vh; display: grid; place-items: center;\n    font-family: Inter, system-ui, sans-serif; color: var(--text);\n    background:\n      radial-gradient(60vmax 60vmax at 15% 10%, var(--blob-1), transparent 60%),\n      radial-gradient(50vmax 50vmax at 90% 20%, var(--blob-2), transparent 60%),\n      radial-gradient(55vmax 55vmax at 50% 100%, var(--blob-3), transparent 60%),\n      var(--bg);\n  }\n  .card {\n    width: min(92vw, 380px); padding: 40px 28px 32px; text-align: center;\n    background: var(--glass-strong); border: 1px solid var(--line);\n    border-top-color: rgba(255,255,255,.28); border-radius: 28px;\n    -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);\n  }\n  .logo { width: 96px; height: 96px; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }\n  h1 { margin: 24px 0 8px; font-size: 1.7rem; letter-spacing: .01em; min-height: 2.2em; }\n  p { margin: 0 0 28px; color: var(--text-dim); }\n  button {\n    width: 100%; padding: 14px; border: 0; border-radius: 999px; cursor: pointer;\n    font: 600 1rem inherit; background: var(--accent); color: var(--accent-ink);\n  }\n  button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }\n  .ghost { margin-top: 10px; background: var(--glass); color: var(--text); border: 1px solid var(--control-border); }\n</style>\n</head>\n<body>\n<main class=\"card\">\n  <svg class=\"logo\" viewBox=\"0 0 96 96\" aria-label=\"Logo\">\n    <path d=\"M48 8 L84 28 L84 68 L48 88 L12 68 L12 28 Z\"/>\n    <path d=\"M30 60 L48 28 L66 60\"/>\n    <path d=\"M36 50 H60\"/>\n  </svg>\n  <h1 id=\"headline\">Welcome to your bank</h1>\n  <p>Secure, simple, always with you.</p>\n  <button>Open an account</button>\n  <button class=\"ghost\">Sign in</button>\n</main>\n\n<script type=\"module\">\n  import { animate } from '/node_modules/animejs/dist/modules/animation/index.js';\n  import { createDrawable } from '/node_modules/animejs/dist/modules/svg/index.js';\n  import { scrambleText } from '/node_modules/animejs/dist/modules/text/index.js';\n\n  const headline = document.getElementById('headline');\n  const text = headline.textContent;\n  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n  if (!reduce) {\n    headline.textContent = '';\n    // Each path draws in turn, so the outline builds line by line.\n    animate(createDrawable('.logo path'), {\n      draw: ['0 0', '0 1'],\n      duration: 900,\n      delay: (el, i) => i * 700,\n      ease: 'inOutQuad',\n    });\n    // The headline scrambles in after the last line is drawn.\n    animate(headline, {\n      innerHTML: scrambleText({ text, chars: '01#$%&*+=<>?' }),\n      duration: 1400,\n      delay: 2600,\n      ease: 'linear',\n    });\n  }\n</script>\n</body>\n</html>\n```\n\nI chose the Aurora Glass style with its Night palette, the Anime.js SVG entry (`createDrawable`) for the line drawing, the Anime.js text entry (`scrambleText`) for the headline, and the Anime.js animate entry for both animations.\n\nI ran `check_tokens` on the CSS variables and it found no violations. I did not open the page in a browser. The magpie entry did not list the `scrambleText` options (`text`, `chars`), so I wrote them from memory. If the headline stays empty, tell me and I will check the options in the package."
+}

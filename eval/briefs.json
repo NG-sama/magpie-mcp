@@ -1,0 +1,192 @@
+{
+  "_note": "DRAFT labels. Claude wrote these after reading the entry descriptions, so the scores are probably too high. The owner must review each label and add briefs that were not written with the entries open.",
+  "briefs": [
+    {
+      "id": "b01",
+      "brief": "A calm dark dashboard with frosted panels",
+      "expect": [
+        "noir-glass"
+      ]
+    },
+    {
+      "id": "b02",
+      "brief": "Soft pastel day theme with blurred color blobs behind glass",
+      "expect": [
+        "aurora-glass",
+        "aurora-glass-day"
+      ]
+    },
+    {
+      "id": "b03",
+      "brief": "An 8-bit arcade look with hard borders and no rounded corners",
+      "expect": [
+        "pixel-retro"
+      ]
+    },
+    {
+      "id": "b04",
+      "brief": "Warm cream paper colors for a retro game page",
+      "expect": [
+        "pixel-retro-light"
+      ]
+    },
+    {
+      "id": "b05",
+      "brief": "The darkest, near-black glossy palette",
+      "expect": [
+        "noir-glass-void"
+      ]
+    },
+    {
+      "id": "b06",
+      "brief": "Deep navy and violet night colors with smoked glass",
+      "expect": [
+        "aurora-glass-night"
+      ]
+    },
+    {
+      "id": "b07",
+      "brief": "Buttons, tabs, a dialog and toasts that I can theme with CSS variables",
+      "expect": [
+        "ui-kit"
+      ]
+    },
+    {
+      "id": "b08",
+      "brief": "A small animated bird mascot that hops along the page bottom",
+      "expect": [
+        "magpie-mascot"
+      ]
+    },
+    {
+      "id": "b09",
+      "brief": "Draw a logo outline line by line and morph one shape into another",
+      "expect": [
+        "animejs-svg"
+      ]
+    },
+    {
+      "id": "b10",
+      "brief": "Play a sequence of animations in order on one timeline",
+      "expect": [
+        "animejs-timeline"
+      ]
+    },
+    {
+      "id": "b11",
+      "brief": "Let users drag a card around",
+      "expect": [
+        "animejs-draggable"
+      ]
+    },
+    {
+      "id": "b12",
+      "brief": "Split a headline into letters and scramble it on load",
+      "expect": [
+        "animejs-text"
+      ]
+    },
+    {
+      "id": "b13",
+      "brief": "Bouncy spring motion for a button press",
+      "expect": [
+        "animejs-easings-spring"
+      ]
+    },
+    {
+      "id": "b14",
+      "brief": "Animate a Three.js scene object",
+      "expect": [
+        "animejs-three"
+      ]
+    },
+    {
+      "id": "b15",
+      "brief": "Move an icon along a curved path",
+      "expect": [
+        "animejs-svg"
+      ]
+    },
+    {
+      "id": "b16",
+      "brief": "A glass dashboard where the cards animate in one after another",
+      "expect": [
+        "aurora-glass",
+        "noir-glass",
+        "animejs-timeline",
+        "animejs-animate"
+      ],
+      "min_hits": 2
+    },
+    {
+      "id": "b17",
+      "brief": "Dark theme with a time-of-day feel: dusk, midnight or void",
+      "expect": [
+        "noir-glass-dusk",
+        "noir-glass-midnight",
+        "noir-glass-void"
+      ],
+      "min_hits": 2
+    },
+    {
+      "id": "b18",
+      "brief": "Clean up all animations when a component unmounts",
+      "expect": [
+        "animejs-scope"
+      ]
+    },
+    {
+      "id": "b19",
+      "brief": "Animate a change in page layout smoothly",
+      "expect": [
+        "animejs-layout"
+      ]
+    },
+    {
+      "id": "b20",
+      "brief": "Use the browser's native web animations for speed",
+      "expect": [
+        "animejs-waapi"
+      ]
+    },
+    {
+      "id": "b21",
+      "brief": "gentle fade in rise card entrance",
+      "expect": [
+        "animejs-animate",
+        "animejs-timeline"
+      ],
+      "source": "real agent query, run-01, 2026-11-23: the first version missed",
+      "filters": {
+        "category": "module"
+      }
+    },
+    {
+      "id": "b22",
+      "brief": "calm dark frosted glass card",
+      "expect": [
+        "aurora-glass",
+        "noir-glass"
+      ],
+      "source": "real agent query, run-01",
+      "filters": {
+        "category": "style"
+      }
+    },
+    {
+      "id": "b23",
+      "brief": "calm dark glass",
+      "expect": [
+        "aurora-glass-night",
+        "noir-glass-dusk",
+        "noir-glass-midnight",
+        "noir-glass-void"
+      ],
+      "min_hits": 2,
+      "source": "real agent query, run-01",
+      "filters": {
+        "category": "palette"
+      }
+    }
+  ]
+}

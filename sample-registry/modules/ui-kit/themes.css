@@ -1,0 +1,123 @@
+/*
+ * ui-kit themes — one block per style in this repo.
+ *
+ * Copy the block for your style into your project, after ui-kit.css. Then
+ * put the attribute on <html>, for example <html data-ui-theme="noir-glass">.
+ * If you use only one theme, you can change the selector to :root.
+ *
+ * The values come from each style's style.css and DESIGN.md. Where a style
+ * color fails AA for a part, the block uses a darker color or ink and says why.
+ * Each block lists the fonts it expects. Load them from Google Fonts.
+ */
+
+/* noir-glass, dusk theme. Font: Inter 400, 600. */
+[data-ui-theme="noir-glass"] {
+  --ui-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ui-bg: #1a1d24;
+  --ui-surface: #262a34;
+  --ui-panel: rgb(34 38 47 / 0.86);
+  --ui-panel-filter: blur(20px) saturate(140%);
+  --ui-text: #f4f5f7;
+  --ui-text-dim: #a3aab6;
+  --ui-border: rgb(255 255 255 / 0.12);
+  --ui-control-bg: #1f232b;
+  --ui-control-border: #6f7685;
+  /* Soft indigo with dark ink is 6.2:1. The style's own #5f62f0 with white text (4.7:1) also passes. */
+  --ui-accent: #818cf8;
+  --ui-accent-ink: #11131a;
+  --ui-danger: #f87171;
+  --ui-danger-ink: #11131a;
+  --ui-danger-text: #f87171;
+  --ui-success: #34d399;
+  --ui-focus: #a5b4fc;
+  --ui-radius-control: 0.75rem;
+  --ui-radius-panel: 1rem;
+  --ui-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
+  --ui-backdrop: rgb(6 7 12 / 0.6);
+  color-scheme: dark;
+}
+
+/* pixel-retro, light theme. Font: VT323. */
+[data-ui-theme="pixel-retro"] {
+  --ui-font: "VT323", "Courier New", monospace;
+  --ui-font-size: 1.3rem;
+  --ui-btn-weight: 400;
+  --ui-btn-case: uppercase;
+  --ui-btn-tracking: 0.04em;
+  --ui-bg: #f6efe1;
+  --ui-surface: #ece2cc;
+  --ui-panel: #fffaf0;
+  --ui-text: #1c1508;
+  --ui-text-dim: #5b4d38;
+  --ui-border: #1c1508;
+  --ui-control-bg: #fffaf0;
+  --ui-control-border: #1c1508;
+  --ui-accent: #1e6fbf;
+  --ui-accent-ink: #ffffff;
+  --ui-danger: #c8383d;
+  --ui-danger-ink: #ffffff;
+  --ui-danger-text: #a82a2f;
+  --ui-success: #1d7a47;
+  --ui-focus: #1c1508;
+  --ui-border-w: 3px;
+  --ui-radius-control: 0;
+  --ui-radius-panel: 0;
+  --ui-radius-pill: 0;
+  /* The pixel style is neo-brutalist. Its hard offset shadow belongs here. */
+  --ui-shadow: 6px 6px 0 #1c1508;
+  --ui-backdrop: rgb(28 21 8 / 0.45);
+}
+
+/* aurora-glass, day. Font: Inter 400, 500, 600, 700.
+ * The style's look needs its color field behind the page. See styles/aurora-glass. */
+[data-ui-theme="aurora-glass"] {
+  --ui-font: "Inter", system-ui, sans-serif;
+  --ui-btn-weight: 600;
+  --ui-bg: #eef2fb;
+  --ui-surface: #f7f9fe;
+  --ui-panel: rgb(255 255 255 / 0.72);
+  --ui-panel-filter: blur(22px) saturate(170%);
+  --ui-text: #0f1729;
+  --ui-text-dim: #44506a;
+  --ui-border: rgb(15 23 41 / 0.12);
+  --ui-control-bg: #ffffff;
+  --ui-control-border: #7a8398;
+  --ui-accent: #1d5bd8;
+  --ui-accent-ink: #ffffff;
+  --ui-danger: #c2264b;
+  --ui-danger-ink: #ffffff;
+  --ui-danger-text: #b4233f;
+  --ui-success: #13703a;
+  --ui-focus: #1d5bd8;
+  --ui-radius-control: 14px;
+  --ui-radius-panel: 22px;
+  --ui-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85), 0 1px 2px rgb(30 41 82 / 0.14), 0 18px 40px -18px rgb(30 41 82 / 0.3);
+  --ui-backdrop: rgb(15 23 41 / 0.35);
+}
+
+/* aurora-glass, night. Same font. Light accent, so buttons take dark text. */
+[data-ui-theme="aurora-glass-night"] {
+  --ui-font: "Inter", system-ui, sans-serif;
+  --ui-btn-weight: 600;
+  --ui-bg: #0b0e1a;
+  --ui-surface: #1a1f33;
+  --ui-panel: rgb(22 26 44 / 0.82);
+  --ui-panel-filter: blur(22px) saturate(170%);
+  --ui-text: #eef1f8;
+  --ui-text-dim: #aeb7cc;
+  --ui-border: rgb(255 255 255 / 0.12);
+  --ui-control-bg: #121626;
+  --ui-control-border: #6c7591;
+  --ui-accent: #8fb8ff;
+  --ui-accent-ink: #0b0e1a;
+  --ui-danger: #ff8a9e;
+  --ui-danger-ink: #0b0e1a;
+  --ui-danger-text: #ff8a9e;
+  --ui-success: #7fe0a6;
+  --ui-focus: #8fb8ff;
+  --ui-radius-control: 14px;
+  --ui-radius-panel: 22px;
+  --ui-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 18px 40px -18px rgb(0 0 0 / 0.6);
+  --ui-backdrop: rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}

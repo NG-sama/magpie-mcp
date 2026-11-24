@@ -1,0 +1,64 @@
+/* Look: the aurora-glass style (night) from sample-registry. Tokens are the aurora-glass-night palette. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0e1a; --glass: rgba(22, 26, 44, 0.58); --glass-strong: rgba(26, 30, 52, 0.74);
+  --text: #eef1f8; --text-dim: #aeb7cc; --line: rgba(255, 255, 255, 0.12);
+  --accent: #8fb8ff; --accent-ink: #0b0e1a; --ok: #7fe0a6; --warn: #ffd27a; --danger: #ff8a9e;
+  --blob-1: #2b3fb8; --blob-2: #7a2a8c; --blob-3: #106b66;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 400 1rem/1.55 Inter, system-ui, sans-serif; padding: 1.2rem clamp(1rem, 3vw, 2.5rem) 3rem; overflow-x: clip; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.field i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(80px); opacity: .8; animation: drift 30s ease-in-out infinite alternate; }
+.field i:nth-child(1) { background: var(--blob-1); left: -12vmax; top: -14vmax; }
+.field i:nth-child(2) { background: var(--blob-2); right: -14vmax; top: 10vh; animation-duration: 36s; }
+.field i:nth-child(3) { background: var(--blob-3); left: 20vw; bottom: -22vmax; animation-duration: 33s; }
+@keyframes drift { to { transform: translate(6vmax, 5vmax) scale(1.1); } }
+.glass { position: relative; background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); border: 1px solid rgba(255,255,255,.07); border-radius: 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 18px 40px -18px rgba(0,0,0,.5); }
+.bar { max-width: 1240px; margin: 0 auto 1rem; padding: 1rem 1.4rem; display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: center; justify-content: space-between; border-radius: 28px; }
+.eyebrow { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+h1 { margin: .1rem 0 0; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.02em; }
+h2 { margin: 0 0 .8rem; font-size: 1rem; font-weight: 650; }
+.pill { margin: 0; padding: .35rem .9rem; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--line); font-size: .8rem; font-weight: 600; }
+.pill.rec { color: var(--warn); }
+.pill.rec::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); margin-right: .45rem; }
+.grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem; }
+.panel { padding: 1.2rem 1.3rem; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.runs { display: grid; gap: .5rem; }
+.run { text-align: left; padding: .65rem .9rem; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; cursor: pointer; min-height: 44px; }
+.run b { display: block; font-size: .9rem; }
+.run span { display: block; font-size: .78rem; color: var(--text-dim); }
+.run[aria-selected="true"] { background: var(--glass-strong); border-color: var(--accent); }
+.brief { margin: 1rem 0 .4rem; padding: .8rem 1rem; border-radius: 14px; background: var(--glass-strong); font-size: .95rem; }
+.note { margin: .5rem 0 0; font-size: .85rem; color: var(--text-dim); }
+.ctl { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.btn { min-height: 40px; padding: .4rem 1rem; border-radius: 999px; border: 1px solid transparent; background: var(--accent); color: var(--accent-ink); font: 600 .85rem Inter, system-ui, sans-serif; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn:focus-visible, .run:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.trace { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; min-height: 120px; }
+.trace li { padding: .55rem .8rem; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--line); font-size: .82rem; animation: in .35s ease both; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.trace .top { display: flex; justify-content: space-between; gap: .6rem; }
+.trace .tool { font: 600 .82rem ui-monospace, Menlo, monospace; color: #f3a6ff; }
+.trace .tok { color: var(--text-dim); font-size: .75rem; white-space: nowrap; }
+.trace .in { color: var(--text-dim); font: .74rem/1.4 ui-monospace, Menlo, monospace; margin-top: .2rem; overflow-wrap: anywhere; }
+.trace details { margin-top: .3rem; }
+.trace summary { cursor: pointer; color: var(--accent); font-size: .74rem; }
+.trace pre { margin: .3rem 0 0; max-height: 9rem; overflow: auto; font-size: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-dim); }
+.meter { margin-top: 1rem; }
+.mrow { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 600; margin-bottom: 4px; }
+.mrow.dim { color: var(--text-dim); margin-top: .6rem; }
+.track { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #f3a6ff); transition: width .5s ease; }
+.fill.base { width: 100%; background: var(--warn); }
+.guard { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.guard .pill.ok { color: var(--ok); } .guard .pill.bad { color: var(--danger); } .guard .pill.dim { color: var(--text-dim); }
+.result { display: grid; gap: .8rem; }
+#frame { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 16px; background: #0b0e1a; }
+.code summary { cursor: pointer; font-size: .85rem; color: var(--accent); }
+.code pre { margin: .5rem 0 0; padding: .8rem; border-radius: 12px; background: var(--glass-strong); max-height: 18rem; overflow: auto; font-size: .74rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.foot { max-width: 1240px; margin: 1.2rem auto 0; color: var(--text-dim); font-size: .8rem; }
+@media (prefers-reduced-motion: reduce) { .field i, .trace li { animation: none; } .fill { transition: none; } }

@@ -1,0 +1,86 @@
+{
+  "run": "run-01",
+  "note": "Recorded with claude -p against this server. Token counts are bytes / 4 estimates. Cost is the run's own total_cost_usd.",
+  "result": {
+    "turns": 8,
+    "durationMs": 14667,
+    "costUsd": 0.0768707,
+    "isError": false
+  },
+  "toolCalls": 7,
+  "serverTokensOut": 1147,
+  "steps": [
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "calm dark frosted glass card",
+        "category": "style"
+      },
+      "result": "{\"cards\":[{\"slug\":\"aurora-glass\",\"name\":\"Aurora Glass\",\"category\":\"style\",\"summary\":\"Liquid glass design system: frosted panels with a bright top edge over 4 slow color blobs.\",\"score\":79.95,\"source\":\"sample\"},{\"slug\":\"noir-glass\",\"name\":\"Noir Glass\",\"category\":\"style\",\"summary\":\"Sophisticated dark/glossy design system: soft rounded corners, translucent frosted-glass surfaces with backdrop blur, subtle borders, restrained indigo accent, \",\"score\":67.42,\"source\":\"sample\"},{\"slug\":\"pixel-retro\",\"name\":\"Pixel Retro\",\"category\":\"style\",\"summary\":\"Neo-brutalist/8-bit design system: hard 4px borders with zero radius, two-layer flat offset box-shadows with a 'press-down' hover interaction, Press Start 2P (d\",\"score\":17.67,\"source\":\"sample\"}],\"total\":3,\"dropped\":0,\"_tokens_est\":192}",
+      "latencyMs": 3.95,
+      "tokensOut": 192
+    },
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "calm dark glass",
+        "category": "palette"
+      },
+      "result": "{\"cards\":[{\"slug\":\"aurora-glass-night\",\"name\":\"Aurora Glass — Night\",\"category\":\"palette\",\"summary\":\"Smoked glass over deep blue, violet and teal blobs.\",\"score\":33.5,\"source\":\"sample\"},{\"slug\":\"noir-glass-void\",\"name\":\"Noir Glass — Void\",\"category\":\"palette\",\"summary\":\"The darkest and most glossy of noir-glass's three shades: near-black background, the highest-contrast glass highlight/shadow pairing, same shared indigo accent.\",\"score\":26.18,\"source\":\"sample\"},{\"slug\":\"noir-glass-dusk\",\"name\":\"Noir Glass — Dusk\",\"category\":\"palette\",\"summary\":\"The lightest of noir-glass's three dark shades: charcoal background, softly translucent glass surfaces, and a shared indigo accent.\",\"score\":22.45,\"source\":\"sample\"},{\"slug\":\"pixel-retro-dark\",\"name\":\"Pixel Retro — Dark\",\"category\":\"palette\",\"summary\":\"Deep navy background/surface, off-white text and borders, near-black offset shadows, and a 4-color accent set (red/blue/yellow/green) tuned bright for dark back\",\"score\":15.32,\"source\":\"sample\"},{\"slug\":\"aurora-glass-day\",\"name\":\"Aurora Glass — Day\",\"category\":\"palette\",\"summary\":\"Clear glass over pastel blue, pink, mint and lilac blobs.\",\"score\":14.43,\"source\":\"sample\"},{\"slug\":\"noir-glass-midnight\",\"name\":\"Noir Glass — Midnight\",\"category\":\"palette\",\"summary\":\"The middle shade of noir-glass: deep navy-black background, glass surfaces with slightly less translucency than dusk, same shared indigo accent.\",\"score\":8.84,\"source\":\"sample\"}],\"total\":7,\"dropped\":1,\"hint\":\"Raise max_tokens or add filters to see the rest.\",\"_tokens_est\":386}",
+      "latencyMs": 0.97,
+      "tokensOut": 386
+    },
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "gentle fade in rise card entrance",
+        "category": "module"
+      },
+      "result": "{\"cards\":[{\"slug\":\"animejs-draggable\",\"name\":\"Anime.js draggable\",\"category\":\"module\",\"summary\":\"Make an element draggable.\",\"score\":4.25,\"source\":\"animejs\"},{\"slug\":\"ui-kit\",\"name\":\"UI Kit\",\"category\":\"module\",\"summary\":\"Basic UI parts that read --ui-* CSS variables: buttons (4 variants, small, disabled, loading), form fields with hints and errors, switches, a radio group, tabs,\",\"score\":4.01,\"source\":\"sample\"},{\"slug\":\"animejs-layout\",\"name\":\"Anime.js layout\",\"category\":\"module\",\"summary\":\"Animate changes in element layout.\",\"score\":3.91,\"source\":\"animejs\"},{\"slug\":\"animejs-scope\",\"name\":\"Anime.js scope\",\"category\":\"module\",\"summary\":\"Group animations in a scope, so you can clean them up together.\",\"score\":3.49,\"source\":\"animejs\"},{\"slug\":\"animejs-animatable\",\"name\":\"Anime.js animatable\",\"category\":\"module\",\"summary\":\"An object whose values you set often and that animates to each new value.\",\"score\":2.48,\"source\":\"animejs\"},{\"slug\":\"animejs-events\",\"name\":\"Anime.js events\",\"category\":\"module\",\"summary\":\"Event helpers.\",\"score\":1.77,\"source\":\"animejs\"},{\"slug\":\"animejs-text\",\"name\":\"Anime.js text\",\"category\":\"module\",\"summary\":\"Split text into parts and scramble text.\",\"score\":1.76,\"source\":\"animejs\"}],\"total\":7,\"dropped\":0,\"_tokens_est\":312}",
+      "latencyMs": 1.1,
+      "tokensOut": 312
+    },
+    {
+      "tool": "get_palette",
+      "input": {
+        "slug": "aurora-glass-night",
+        "format": "css"
+      },
+      "result": "{\"slug\":\"aurora-glass-night\",\"mode\":\"dark\",\"format\":\"css\",\"text\":\":root {\\n  --bg: #0b0e1a;\\n  --glass: rgba(22, 26, 44, 0.58);\\n  --glass-strong: rgba(26, 30, 52, 0.74);\\n  --text: #eef1f8;\\n  --text-dim: #aeb7cc;\\n  --line: rgba(255, 255, 255, 0.12);\\n  --control-border: #6c7591;\\n  --accent: #8fb8ff;\\n  --accent-ink: #0b0e1a;\\n  --ok: #7fe0a6;\\n  --warn: #ffd27a;\\n  --danger: #ff8a9e;\\n  --blob-1: #2b3fb8;\\n  --blob-2: #7a2a8c;\\n  --blob-3: #106b66;\\n  --blob-4: #4a2fa0;\\n}\",\"_tokens_est\":100}",
+      "latencyMs": 0.28,
+      "tokensOut": 100
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "aurora-glass",
+        "detail": "card"
+      },
+      "result": "{\"slug\":\"aurora-glass\",\"detail\":\"card\",\"text\":\"{\\n \\\"slug\\\": \\\"aurora-glass\\\",\\n \\\"name\\\": \\\"Aurora Glass\\\",\\n \\\"category\\\": \\\"style\\\",\\n \\\"summary\\\": \\\"Liquid glass design system: frosted panels with a bright top edge over 4 slow color blobs. Day is clear glass over pastel light. Night is smoked glass over deep blue, violet and teal. Pill buttons, a \\\",\\n \\\"source\\\": \\\"original\\\",\\n \\\"license\\\": \\\"not set\\\"\\n}\",\"truncated\":false,\"next_detail\":\"manifest\",\"_tokens_est\":84}",
+      "latencyMs": 0.53,
+      "tokensOut": 84
+    },
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "motion entrance fade slide",
+        "category": "module",
+        "source": "sample"
+      },
+      "result": "{\"cards\":[{\"slug\":\"magpie-mascot\",\"name\":\"Magpie Mascot\",\"category\":\"module\",\"summary\":\"A 20 x 13 pixel magpie drawn as SVG rects.\",\"score\":2.79,\"source\":\"sample\"}],\"total\":1,\"dropped\":0,\"_tokens_est\":47}",
+      "latencyMs": 0.44,
+      "tokensOut": 47
+    },
+    {
+      "tool": "check_tokens",
+      "input": {
+        "palette": "aurora-glass-night",
+        "snippet": "<section class=\"card\" aria-label=\"Savings\">\n  <p class=\"label\">Savings</p>\n  <p class=\"amount\">$0.00</p>\n  <p class=\"hint\">Your first deposit starts your goal.</p>\n  <button class=\"cta\">Add money</button>\n</section>\n<style>\n.card{max-width:20rem;padding:1.5rem;border-radius:1.5rem;background:var(--glass);border:1px solid var(--line);border-top-color:var(--text-dim);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);color:var(--text);font-family:system-ui,sans-serif;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}\n.label{margin:0;color:var(--text-dim);font-size:.875rem}\n.amount{margin:.25rem 0;font-size:2.5rem;font-weight:600}\n.hint{margin:0 0 1.25rem;color:var(--text-dim)}\n.cta{padding:.6rem 1.25rem;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600}\n@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){.card{animation:none}}\n</style>"
+      },
+      "result": "{\"palette\":\"aurora-glass-night\",\"ok\":true,\"violations\":[],\"more\":0,\"checked\":{\"colors\":0,\"variables\":8},\"_tokens_est\":26}",
+      "latencyMs": 1.23,
+      "tokensOut": 26
+    }
+  ],
+  "finalText": "```html\n<section class=\"card\" aria-label=\"Savings\">\n  <p class=\"label\">Savings</p>\n  <p class=\"amount\">$0.00</p>\n  <p class=\"hint\">Your first deposit starts your goal.</p>\n  <button class=\"cta\">Add money</button>\n</section>\n<style>\n.card{max-width:20rem;padding:1.5rem;border-radius:1.5rem;background:var(--glass);border:1px solid var(--line);border-top-color:var(--text-dim);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);color:var(--text);font-family:system-ui,sans-serif;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}\n.label{margin:0;color:var(--text-dim);font-size:.875rem}\n.amount{margin:.25rem 0;font-size:2.5rem;font-weight:600}\n.hint{margin:0 0 1.25rem;color:var(--text-dim)}\n.cta{padding:.6rem 1.25rem;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600}\n@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){.card{animation:none}}\n</style>\n```\n\nI chose the style `aurora-glass` and the palette `aurora-glass-night`. The motion search found no entrance part that fits (only Anime.js drag, layout and scope modules), so I wrote a CSS keyframe fade-and-rise instead.\n\n`check_tokens` reported no violations against `aurora-glass-night`. It checked 8 variables. I did not render the card in a browser, and the snippet needs the palette's `:root` variables to be loaded on the page."
+}

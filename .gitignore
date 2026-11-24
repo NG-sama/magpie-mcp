@@ -1,0 +1,7 @@
+node_modules/
+dist/
+usage.jsonl
+.env
+demo/recordings/*.jsonl
+demo/recordings/*.err
+!demo/recordings/usage-*.jsonl

@@ -1,0 +1,32 @@
+{
+  "slug": "aurora-glass-night",
+  "name": "Aurora Glass — Night",
+  "category": "palette",
+  "mode": "dark",
+  "aesthetic": ["glassmorphism", "minimal"],
+  "status": "experimental",
+  "tags": ["night", "deep-color", "frosted-glass"],
+  "colors": {
+    "bg": "#0b0e1a",
+    "glass": "rgba(22, 26, 44, 0.58)",
+    "glass-strong": "rgba(26, 30, 52, 0.74)",
+    "text": "#eef1f8",
+    "text-dim": "#aeb7cc",
+    "line": "rgba(255, 255, 255, 0.12)",
+    "control-border": "#6c7591",
+    "accent": "#8fb8ff",
+    "accent-ink": "#0b0e1a",
+    "ok": "#7fe0a6",
+    "warn": "#ffd27a",
+    "danger": "#ff8a9e",
+    "blob-1": "#2b3fb8",
+    "blob-2": "#7a2a8c",
+    "blob-3": "#106b66",
+    "blob-4": "#4a2fa0"
+  },
+  "source": {
+    "origin": "original",
+    "note": "The night tokens in aurora-glass's style.css."
+  },
+  "description": "Smoked glass over deep blue, violet and teal blobs. Pale text, a light blue accent with dark text."
+}

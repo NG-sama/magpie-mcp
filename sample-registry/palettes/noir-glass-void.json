@@ -1,0 +1,27 @@
+{
+  "slug": "noir-glass-void",
+  "name": "Noir Glass — Void",
+  "category": "palette",
+  "mode": "dark",
+  "aesthetic": ["glassmorphism", "minimal"],
+  "status": "stable",
+  "tags": ["void", "time-based", "darkest-shade"],
+  "colors": {
+    "bg": "#050506",
+    "surface": "rgba(255, 255, 255, 0.04)",
+    "text": "#f5f6f8",
+    "text-dim": "#7c8494",
+    "border": "rgba(255, 255, 255, 0.06)",
+    "shadow": "rgba(0, 0, 0, 0.65)",
+    "accent": "#5f62f0",
+    "accent-strong": "#4f46e5",
+    "accent-soft": "#818cf8",
+    "success": "#34d399",
+    "danger": "#f87171"
+  },
+  "source": {
+    "origin": "hand-authored",
+    "note": "html[data-theme=\"void\"] block in noir-glass's style.css — the darkest of the three time-based shades, with the strongest gloss/contrast."
+  },
+  "description": "The darkest and most glossy of noir-glass's three shades: near-black background, the highest-contrast glass highlight/shadow pairing, same shared indigo accent. Auto-selected late at night."
+}

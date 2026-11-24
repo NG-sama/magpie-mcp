@@ -1,0 +1,27 @@
+{
+  "slug": "noir-glass-dusk",
+  "name": "Noir Glass — Dusk",
+  "category": "palette",
+  "mode": "dark",
+  "aesthetic": ["glassmorphism", "minimal"],
+  "status": "stable",
+  "tags": ["dusk", "time-based", "lightest-shade"],
+  "colors": {
+    "bg": "#1a1d24",
+    "surface": "rgba(255, 255, 255, 0.06)",
+    "text": "#f4f5f7",
+    "text-dim": "#9aa1ae",
+    "border": "rgba(255, 255, 255, 0.10)",
+    "shadow": "rgba(0, 0, 0, 0.35)",
+    "accent": "#5f62f0",
+    "accent-strong": "#4f46e5",
+    "accent-soft": "#818cf8",
+    "success": "#34d399",
+    "danger": "#f87171"
+  },
+  "source": {
+    "origin": "hand-authored",
+    "note": "html[data-theme=\"dusk\"] block in noir-glass's style.css — the lightest of the three time-based shades."
+  },
+  "description": "The lightest of noir-glass's three dark shades: charcoal background, softly translucent glass surfaces, and a shared indigo accent. Auto-selected during daytime hours."
+}

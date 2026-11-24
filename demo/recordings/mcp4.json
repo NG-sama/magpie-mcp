@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "magpie": {
+      "command": "node_modules/.bin/tsx",
+      "args": ["src/index.ts"],
+      "env": { "MAGPIE_USAGE_FILE": "demo/recordings/usage-run04.jsonl" }
+    }
+  }
+}

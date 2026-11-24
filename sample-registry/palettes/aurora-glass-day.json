@@ -1,0 +1,32 @@
+{
+  "slug": "aurora-glass-day",
+  "name": "Aurora Glass — Day",
+  "category": "palette",
+  "mode": "light",
+  "aesthetic": ["glassmorphism", "minimal"],
+  "status": "experimental",
+  "tags": ["day", "pastel", "frosted-glass"],
+  "colors": {
+    "bg": "#eef2fb",
+    "glass": "rgba(255, 255, 255, 0.62)",
+    "glass-strong": "rgba(255, 255, 255, 0.78)",
+    "text": "#0f1729",
+    "text-dim": "#44506a",
+    "line": "rgba(15, 23, 41, 0.12)",
+    "control-border": "#7a8398",
+    "accent": "#1d5bd8",
+    "accent-ink": "#ffffff",
+    "ok": "#13703a",
+    "warn": "#9a4a00",
+    "danger": "#b4233f",
+    "blob-1": "#8ec5ff",
+    "blob-2": "#ffb3d9",
+    "blob-3": "#9ff0d4",
+    "blob-4": "#c9b6ff"
+  },
+  "source": {
+    "origin": "original",
+    "note": "The day tokens in aurora-glass's style.css."
+  },
+  "description": "Clear glass over pastel blue, pink, mint and lilac blobs. Ink text, a strong blue accent with white text."
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "pixel-retro-dark",
+  "name": "Pixel Retro — Dark",
+  "category": "palette",
+  "mode": "dark",
+  "aesthetic": ["pixel-art", "retro", "neo-brutalist"],
+  "status": "stable",
+  "tags": ["navy", "warm-accent-set"],
+  "colors": {
+    "bg": "#0f1b2d",
+    "surface": "#17263f",
+    "text": "#e9edf5",
+    "text-dim": "#9fb0c9",
+    "border": "#e9edf5",
+    "shadow": "#060b14",
+    "accent-red": "#ff5a5f",
+    "accent-blue": "#3fa7ff",
+    "accent-yellow": "#ffd23f",
+    "accent-green": "#3ddc84"
+  },
+  "source": {
+    "origin": "NG-sama.github.io",
+    "note": "html[data-theme=\"dark\"] block in styles.css"
+  },
+  "description": "Deep navy background/surface, off-white text and borders, near-black offset shadows, and a 4-color accent set (red/blue/yellow/green) tuned bright for dark backgrounds."
+}

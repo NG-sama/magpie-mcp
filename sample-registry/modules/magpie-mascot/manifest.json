@@ -1,0 +1,18 @@
+{
+  "slug": "magpie-mascot",
+  "name": "Magpie Mascot",
+  "category": "module",
+  "type": "overlay",
+  "aesthetic": ["pixel-art", "playful"],
+  "stack": ["vanilla-js"],
+  "interaction": ["animated", "click", "reduced-motion-safe"],
+  "status": "experimental",
+  "tags": ["mascot", "sprite", "svg", "easter-egg", "zero-dependency"],
+  "entry": "magpie.js",
+  "demo": "demo.html",
+  "source": {
+    "origin": "original",
+    "note": "Written for this repo. The sprite first lived in the gallery (index.html) and in a status dashboard. This module is now the one copy, and the gallery imports it."
+  },
+  "description": "A 20 x 13 pixel magpie drawn as SVG rects. It hops along the bottom of the window, pecks, and flies up to take an element when you call steal(el). Options: scale, ground gap, sprite colors, speech text, an on/off toggle button and a saved on/off choice. It stands still under reduced motion."
+}

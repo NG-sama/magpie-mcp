@@ -1,0 +1,107 @@
+{
+  "run": "run-03",
+  "note": "Recorded with claude -p against this server. Token counts are bytes / 4 estimates. Cost is the run's own total_cost_usd.",
+  "result": {
+    "turns": 10,
+    "durationMs": 22885,
+    "costUsd": 0.0804269,
+    "isError": false
+  },
+  "toolCalls": 9,
+  "serverTokensOut": 1221,
+  "steps": [
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "dark frosted glass welcome screen",
+        "category": "style"
+      },
+      "result": "{\"cards\":[{\"slug\":\"aurora-glass\",\"name\":\"Aurora Glass\",\"category\":\"style\",\"summary\":\"Liquid glass design system: frosted panels with a bright top edge over 4 slow color blobs.\",\"score\":81.02,\"source\":\"sample\"},{\"slug\":\"noir-glass\",\"name\":\"Noir Glass\",\"category\":\"style\",\"summary\":\"Sophisticated dark/glossy design system: soft rounded corners, translucent frosted-glass surfaces with backdrop blur, subtle borders, restrained indigo accent, \",\"score\":68.06,\"source\":\"sample\"},{\"slug\":\"pixel-retro\",\"name\":\"Pixel Retro\",\"category\":\"style\",\"summary\":\"Neo-brutalist/8-bit design system: hard 4px borders with zero radius, two-layer flat offset box-shadows with a 'press-down' hover interaction, Press Start 2P (d\",\"score\":7.75,\"source\":\"sample\"}],\"total\":3,\"dropped\":0,\"_tokens_est\":192}",
+      "latencyMs": 4.21,
+      "tokensOut": 192
+    },
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "dark glass palette",
+        "category": "palette"
+      },
+      "result": "{\"cards\":[{\"slug\":\"aurora-glass-night\",\"name\":\"Aurora Glass — Night\",\"category\":\"palette\",\"summary\":\"Smoked glass over deep blue, violet and teal blobs.\",\"score\":33.69,\"source\":\"sample\"},{\"slug\":\"noir-glass-void\",\"name\":\"Noir Glass — Void\",\"category\":\"palette\",\"summary\":\"The darkest and most glossy of noir-glass's three shades: near-black background, the highest-contrast glass highlight/shadow pairing, same shared indigo accent.\",\"score\":26.28,\"source\":\"sample\"},{\"slug\":\"noir-glass-dusk\",\"name\":\"Noir Glass — Dusk\",\"category\":\"palette\",\"summary\":\"The lightest of noir-glass's three dark shades: charcoal background, softly translucent glass surfaces, and a shared indigo accent.\",\"score\":22.45,\"source\":\"sample\"},{\"slug\":\"pixel-retro-dark\",\"name\":\"Pixel Retro — Dark\",\"category\":\"palette\",\"summary\":\"Deep navy background/surface, off-white text and borders, near-black offset shadows, and a 4-color accent set (red/blue/yellow/green) tuned bright for dark back\",\"score\":15.32,\"source\":\"sample\"},{\"slug\":\"aurora-glass-day\",\"name\":\"Aurora Glass — Day\",\"category\":\"palette\",\"summary\":\"Clear glass over pastel blue, pink, mint and lilac blobs.\",\"score\":14.53,\"source\":\"sample\"},{\"slug\":\"noir-glass-midnight\",\"name\":\"Noir Glass — Midnight\",\"category\":\"palette\",\"summary\":\"The middle shade of noir-glass: deep navy-black background, glass surfaces with slightly less translucency than dusk, same shared indigo accent.\",\"score\":8.84,\"source\":\"sample\"}],\"total\":7,\"dropped\":1,\"hint\":\"Raise max_tokens or add filters to see the rest.\",\"_tokens_est\":386}",
+      "latencyMs": 2.28,
+      "tokensOut": 386
+    },
+    {
+      "tool": "search_entries",
+      "input": {
+        "query": "svg line drawing and text scramble",
+        "category": "module"
+      },
+      "result": "{\"cards\":[{\"slug\":\"animejs-svg\",\"name\":\"Anime.js SVG\",\"category\":\"module\",\"summary\":\"SVG tools: drawable lines, shape morphing and motion paths.\",\"score\":144.3,\"source\":\"animejs\"},{\"slug\":\"animejs-text\",\"name\":\"Anime.js text\",\"category\":\"module\",\"summary\":\"Split text into parts and scramble text.\",\"score\":93.48,\"source\":\"animejs\"},{\"slug\":\"magpie-mascot\",\"name\":\"Magpie Mascot\",\"category\":\"module\",\"summary\":\"A 20 x 13 pixel magpie drawn as SVG rects.\",\"score\":20.06,\"source\":\"sample\"},{\"slug\":\"animejs-animate\",\"name\":\"Anime.js animate\",\"category\":\"module\",\"summary\":\"Animate CSS properties, SVG, DOM attributes and JavaScript objects.\",\"score\":8.69,\"source\":\"animejs\"},{\"slug\":\"animejs-easings-spring\",\"name\":\"Anime.js spring easing\",\"category\":\"module\",\"summary\":\"A spring easing.\",\"score\":1.63,\"source\":\"animejs\"}],\"total\":5,\"dropped\":0,\"_tokens_est\":211}",
+      "latencyMs": 1.2,
+      "tokensOut": 211
+    },
+    {
+      "tool": "get_palette",
+      "input": {
+        "slug": "noir-glass-void",
+        "format": "css"
+      },
+      "result": "{\"slug\":\"noir-glass-void\",\"mode\":\"dark\",\"format\":\"css\",\"text\":\":root {\\n  --bg: #050506;\\n  --surface: rgba(255, 255, 255, 0.04);\\n  --text: #f5f6f8;\\n  --text-dim: #7c8494;\\n  --border: rgba(255, 255, 255, 0.06);\\n  --shadow: rgba(0, 0, 0, 0.65);\\n  --accent: #5f62f0;\\n  --accent-strong: #4f46e5;\\n  --accent-soft: #818cf8;\\n  --success: #34d399;\\n  --danger: #f87171;\\n}\",\"_tokens_est\":75}",
+      "latencyMs": 0.36,
+      "tokensOut": 75
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-svg",
+        "detail": "manifest"
+      },
+      "result": "{\"slug\":\"animejs-svg\",\"detail\":\"manifest\",\"text\":\"{\\n \\\"slug\\\": \\\"animejs-svg\\\",\\n \\\"name\\\": \\\"Anime.js SVG\\\",\\n \\\"category\\\": \\\"module\\\",\\n \\\"type\\\": \\\"svg-effects\\\",\\n \\\"importPath\\\": \\\"animejs/svg\\\",\\n \\\"description\\\": \\\"SVG tools: drawable lines, shape morphing and motion paths.\\\",\\n \\\"tags\\\": [\\n  \\\"svg\\\",\\n  \\\"morph\\\",\\n  \\\"motion-path\\\",\\n  \\\"line-drawing\\\"\\n ],\\n \\\"status\\\": \\\"stable\\\",\\n \\\"stack\\\": [\\n  \\\"javascript\\\"\\n ],\\n \\\"source\\\": {\\n  \\\"origin\\\": \\\"https://github.com/juliangarnier/anime\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"via\\\": \\\"npm:animejs@4.5.0\\\",\\n  \\\"note\\\": \\\"Not copied. Install the package and import from importPath.\\\"\\n },\\n \\\"sourceId\\\": \\\"animejs\\\"\\n}\",\"truncated\":false,\"next_detail\":\"readme\",\"_tokens_est\":137}",
+      "latencyMs": 0.55,
+      "tokensOut": 137
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-text",
+        "detail": "manifest"
+      },
+      "result": "{\"slug\":\"animejs-text\",\"detail\":\"manifest\",\"text\":\"{\\n \\\"slug\\\": \\\"animejs-text\\\",\\n \\\"name\\\": \\\"Anime.js text\\\",\\n \\\"category\\\": \\\"module\\\",\\n \\\"type\\\": \\\"text-effects\\\",\\n \\\"importPath\\\": \\\"animejs/text\\\",\\n \\\"description\\\": \\\"Split text into parts and scramble text.\\\",\\n \\\"tags\\\": [\\n  \\\"text\\\",\\n  \\\"split\\\",\\n  \\\"scramble\\\",\\n  \\\"typography\\\"\\n ],\\n \\\"status\\\": \\\"stable\\\",\\n \\\"stack\\\": [\\n  \\\"javascript\\\"\\n ],\\n \\\"source\\\": {\\n  \\\"origin\\\": \\\"https://github.com/juliangarnier/anime\\\",\\n  \\\"license\\\": \\\"MIT\\\",\\n  \\\"via\\\": \\\"npm:animejs@4.5.0\\\",\\n  \\\"note\\\": \\\"Not copied. Install the package and import from importPath.\\\"\\n },\\n \\\"sourceId\\\": \\\"animejs\\\"\\n}\",\"truncated\":false,\"next_detail\":\"readme\",\"_tokens_est\":132}",
+      "latencyMs": 0.17,
+      "tokensOut": 132
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-text",
+        "detail": "readme",
+        "max_tokens": 1200
+      },
+      "result": "{\"slug\":\"animejs-text\",\"detail\":\"readme\",\"text\":\"{\\n \\\"note\\\": \\\"No README here. Install the package and import \\\\\\\"animejs/text\\\\\\\". See https://github.com/juliangarnier/anime.\\\"\\n}\",\"truncated\":false,\"next_detail\":\"files\",\"_tokens_est\":31}",
+      "latencyMs": 0.12,
+      "tokensOut": 31
+    },
+    {
+      "tool": "get_entry",
+      "input": {
+        "slug": "animejs-svg",
+        "detail": "readme",
+        "max_tokens": 1200
+      },
+      "result": "{\"slug\":\"animejs-svg\",\"detail\":\"readme\",\"text\":\"{\\n \\\"note\\\": \\\"No README here. Install the package and import \\\\\\\"animejs/svg\\\\\\\". See https://github.com/juliangarnier/anime.\\\"\\n}\",\"truncated\":false,\"next_detail\":\"files\",\"_tokens_est\":31}",
+      "latencyMs": 0.12,
+      "tokensOut": 31
+    },
+    {
+      "tool": "check_tokens",
+      "input": {
+        "palette": "noir-glass-void",
+        "snippet": "<style>\n:root{--bg:#050506;--surface:rgba(255,255,255,0.04);--text:#f5f6f8;--text-dim:#7c8494;--border:rgba(255,255,255,0.06);--shadow:rgba(0,0,0,0.65);--accent:#5f62f0;--accent-strong:#4f46e5;--accent-soft:#818cf8}\nbody{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;overflow:hidden}\n.blob{position:fixed;width:50vmin;height:50vmin;border-radius:50%;background:var(--accent-strong);filter:blur(90px);opacity:.35}\n.card{position:relative;width:min(360px,88vw);padding:48px 32px 32px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:28px;backdrop-filter:blur(24px) saturate(140%);box-shadow:0 24px 60px var(--shadow)}\n.logo{width:96px;height:96px;fill:none;stroke:var(--accent-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\nh1{margin:24px 0 8px;font-size:28px;min-height:2.4em}\np{margin:0 0 28px;color:var(--text-dim)}\nbutton{width:100%;padding:14px;border:0;border-radius:14px;background:var(--accent);color:var(--text);font-size:16px}\n</style>"
+      },
+      "result": "{\"palette\":\"noir-glass-void\",\"ok\":true,\"violations\":[],\"more\":0,\"checked\":{\"colors\":9,\"variables\":10},\"_tokens_est\":26}",
+      "latencyMs": 1.55,
+      "tokensOut": 26
+    }
+  ],
+  "finalText": "```html\n<div class=\"blob\" style=\"top:-10vmin;left:-10vmin\"></div>\n<div class=\"blob\" style=\"bottom:-15vmin;right:-10vmin;background:var(--accent)\"></div>\n\n<main class=\"card\">\n  <svg class=\"logo\" viewBox=\"0 0 96 96\" aria-label=\"Logo\">\n    <path d=\"M48 8 L84 28 L84 68 L48 88 L12 68 L12 28 Z\"/>\n    <path d=\"M30 62 L48 30 L66 62\"/>\n    <path d=\"M38 52 H58\"/>\n  </svg>\n  <h1 id=\"title\" data-text=\"Welcome to your new bank\">Welcome to your new bank</h1>\n  <p>Secure. Simple. Yours.</p>\n  <button>Get started</button>\n</main>\n\n<style>\n:root{--bg:#050506;--surface:rgba(255,255,255,0.04);--text:#f5f6f8;--text-dim:#7c8494;--border:rgba(255,255,255,0.06);--shadow:rgba(0,0,0,0.65);--accent:#5f62f0;--accent-strong:#4f46e5;--accent-soft:#818cf8}\nbody{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;overflow:hidden}\n.blob{position:fixed;width:50vmin;height:50vmin;border-radius:50%;background:var(--accent-strong);filter:blur(90px);opacity:.35}\n.card{position:relative;width:min(360px,88vw);padding:48px 32px 32px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:28px;backdrop-filter:blur(24px) saturate(140%);box-shadow:0 24px 60px var(--shadow)}\n.logo{width:96px;height:96px;fill:none;stroke:var(--accent-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\nh1{margin:24px 0 8px;font-size:28px;min-height:2.4em}\np{margin:0 0 28px;color:var(--text-dim)}\nbutton{width:100%;padding:14px;border:0;border-radius:14px;background:var(--accent);color:var(--text);font-size:16px}\n</style>\n\n<script type=\"module\">\nimport { animate, stagger } from 'https://esm.sh/animejs@4.5.0';\nimport { svg } from 'https://esm.sh/animejs@4.5.0/svg';\n\n// 1. Logo outline draws itself, one line after the other.\nanimate(svg.createDrawable('.logo path'), {\n  draw: ['0 0', '0 1'],\n  duration: 900,\n  delay: stagger(450),\n  ease: 'inOutQuad',\n});\n\n// 2. Headline scrambles in after the last line ends.\nconst el = document.getElementById('title');\nconst final = el.dataset.text;\nconst glyphs = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&';\nel.textContent = '';\nconst state = { n: 0 };\nanimate(state, {\n  n: final.length,\n  duration: 1400,\n  delay: 450 * 2 + 900,\n  ease: 'linear',\n  onUpdate: () => {\n    const done = Math.floor(state.n);\n    el.textContent = final.split('').map((c, i) =>\n      c === ' ' || i < done ? c : glyphs[Math.floor(Math.random() * glyphs.length)]\n    ).join('');\n  },\n  onComplete: () => { el.textContent = final; },\n});\n</script>\n```\n\nI chose the styles `noir-glass` (look) and the palette `noir-glass-void`. I also chose `animejs-svg` (`createDrawable` for the line drawing) and `animejs-text` (to match the scramble idea).\n\n**Tested:** `check_tokens` on the CSS returned ok, with 0 violations.\n\n**Not tested:**\n- I did not run the snippet in a browser.\n- The `animejs-text` entry has no README, so I did not use its scramble function. I wrote the scramble with `animate` on a counter object.\n- I wrote the Anime.js 4.5.0 calls (`svg.createDrawable`, `draw`, `stagger`) from memory.\n- If the lines do not draw, check the browser console for an import error."
+}

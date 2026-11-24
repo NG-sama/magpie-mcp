@@ -1,0 +1,26 @@
+{
+  "slug": "pixel-retro-light",
+  "name": "Pixel Retro — Light",
+  "category": "palette",
+  "mode": "light",
+  "aesthetic": ["pixel-art", "retro", "neo-brutalist"],
+  "status": "stable",
+  "tags": ["parchment", "warm-accent-set"],
+  "colors": {
+    "bg": "#f6efe1",
+    "surface": "#fffaf0",
+    "text": "#1c1508",
+    "text-dim": "#5b4d38",
+    "border": "#1c1508",
+    "shadow": "#d8c9a8",
+    "accent-red": "#c8383d",
+    "accent-blue": "#1e6fbf",
+    "accent-yellow": "#b8860b",
+    "accent-green": "#1d7a47"
+  },
+  "source": {
+    "origin": "NG-sama.github.io",
+    "note": "html[data-theme=\"light\"] block in styles.css"
+  },
+  "description": "Warm cream/parchment background/surface, near-black brown text and borders, tan offset shadows, and the same 4-color accent set (red/blue/yellow/green) darkened/saturated for contrast on a light background."
+}

@@ -1,0 +1,210 @@
+{
+  "_note": "Descriptions come from the anime.js README and from the folder names in its src/. Check them against https://animejs.com/documentation before you rely on a detail.",
+  "package": "animejs",
+  "version": "4.5.0",
+  "entries": [
+    {
+      "slug": "animejs-animate",
+      "name": "Anime.js animate",
+      "category": "module",
+      "type": "animation-engine",
+      "importPath": "animejs/animation",
+      "description": "Animate CSS properties, SVG, DOM attributes and JavaScript objects.",
+      "tags": [
+        "animation",
+        "tween",
+        "css",
+        "svg",
+        "fade",
+        "fade-in",
+        "entrance",
+        "reveal",
+        "opacity",
+        "slide",
+        "rise",
+        "transform"
+      ]
+    },
+    {
+      "slug": "animejs-timeline",
+      "name": "Anime.js timeline",
+      "category": "module",
+      "type": "animation-engine",
+      "importPath": "animejs/timeline",
+      "description": "Put several animations on one timeline and control them together.",
+      "tags": [
+        "animation",
+        "sequence",
+        "timeline",
+        "entrance",
+        "reveal",
+        "choreography"
+      ]
+    },
+    {
+      "slug": "animejs-timer",
+      "name": "Anime.js timer",
+      "category": "module",
+      "type": "animation-engine",
+      "importPath": "animejs/timer",
+      "description": "A timer with the same play and callback controls as an animation.",
+      "tags": [
+        "timer",
+        "callbacks"
+      ]
+    },
+    {
+      "slug": "animejs-animatable",
+      "name": "Anime.js animatable",
+      "category": "module",
+      "type": "animation-engine",
+      "importPath": "animejs/animatable",
+      "description": "An object whose values you set often and that animates to each new value.",
+      "tags": [
+        "animation",
+        "interaction",
+        "pointer"
+      ]
+    },
+    {
+      "slug": "animejs-draggable",
+      "name": "Anime.js draggable",
+      "category": "module",
+      "type": "interaction",
+      "importPath": "animejs/draggable",
+      "description": "Make an element draggable.",
+      "tags": [
+        "drag",
+        "interaction",
+        "pointer"
+      ]
+    },
+    {
+      "slug": "animejs-scope",
+      "name": "Anime.js scope",
+      "category": "module",
+      "type": "animation-engine",
+      "importPath": "animejs/scope",
+      "description": "Group animations in a scope, so you can clean them up together.",
+      "tags": [
+        "scope",
+        "cleanup",
+        "responsive"
+      ]
+    },
+    {
+      "slug": "animejs-engine",
+      "name": "Anime.js engine",
+      "category": "module",
+      "type": "animation-engine",
+      "importPath": "animejs/engine",
+      "description": "The shared engine that runs all animations. It holds global settings.",
+      "tags": [
+        "engine",
+        "settings"
+      ]
+    },
+    {
+      "slug": "animejs-events",
+      "name": "Anime.js events",
+      "category": "module",
+      "type": "interaction",
+      "importPath": "animejs/events",
+      "description": "Event helpers. Check the docs for the list.",
+      "tags": [
+        "events",
+        "scroll"
+      ]
+    },
+    {
+      "slug": "animejs-layout",
+      "name": "Anime.js layout",
+      "category": "module",
+      "type": "animation-engine",
+      "importPath": "animejs/layout",
+      "description": "Animate changes in element layout.",
+      "tags": [
+        "layout",
+        "transition"
+      ]
+    },
+    {
+      "slug": "animejs-easings-spring",
+      "name": "Anime.js spring easing",
+      "category": "module",
+      "type": "easing",
+      "importPath": "animejs/easings/spring",
+      "description": "A spring easing. The easings folder also has cubic-bezier, steps, linear and irregular.",
+      "tags": [
+        "easing",
+        "spring",
+        "motion"
+      ]
+    },
+    {
+      "slug": "animejs-utils",
+      "name": "Anime.js utils",
+      "category": "module",
+      "type": "helpers",
+      "importPath": "animejs/utils",
+      "description": "Helper functions used with animations.",
+      "tags": [
+        "utils",
+        "helpers"
+      ]
+    },
+    {
+      "slug": "animejs-svg",
+      "name": "Anime.js SVG",
+      "category": "module",
+      "type": "svg-effects",
+      "importPath": "animejs/svg",
+      "description": "SVG tools: drawable lines, shape morphing and motion paths.",
+      "tags": [
+        "svg",
+        "morph",
+        "motion-path",
+        "line-drawing"
+      ]
+    },
+    {
+      "slug": "animejs-text",
+      "name": "Anime.js text",
+      "category": "module",
+      "type": "text-effects",
+      "importPath": "animejs/text",
+      "description": "Split text into parts and scramble text.",
+      "tags": [
+        "text",
+        "split",
+        "scramble",
+        "typography"
+      ]
+    },
+    {
+      "slug": "animejs-waapi",
+      "name": "Anime.js WAAPI",
+      "category": "module",
+      "type": "animation-engine",
+      "importPath": "animejs/waapi",
+      "description": "Run animations on the browser's Web Animations API.",
+      "tags": [
+        "waapi",
+        "performance"
+      ]
+    },
+    {
+      "slug": "animejs-three",
+      "name": "Anime.js Three.js adapter",
+      "category": "module",
+      "type": "adapter",
+      "importPath": "animejs/adapters/three",
+      "description": "An adapter that animates Three.js objects.",
+      "tags": [
+        "three",
+        "webgl",
+        "adapter"
+      ]
+    }
+  ]
+}

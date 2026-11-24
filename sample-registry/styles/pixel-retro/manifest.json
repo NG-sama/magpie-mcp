@@ -1,0 +1,19 @@
+{
+  "slug": "pixel-retro",
+  "name": "Pixel Retro",
+  "category": "style",
+  "type": "theme",
+  "aesthetic": ["pixel-art", "retro", "neo-brutalist", "8-bit"],
+  "stack": ["vanilla-css", "vanilla-js"],
+  "interaction": ["theme-aware", "animated", "reduced-motion-safe", "keyboard-accessible"],
+  "status": "stable",
+  "tags": ["scanlines", "theme-toggle", "dark-mode", "light-mode", "offset-shadow", "press-start-2p", "vt323"],
+  "entry": "style.css",
+  "demo": "demo.html",
+  "palette": ["pixel-retro-dark", "pixel-retro-light"],
+  "source": {
+    "origin": "NG-sama.github.io",
+    "note": "Ported wholesale from that repo's styles.css; page-specific content (bio, personal links) stripped, component classes generalized into a reusable .pixel-button pattern."
+  },
+  "description": "Neo-brutalist/8-bit design system: hard 4px borders with zero radius, two-layer flat offset box-shadows with a 'press-down' hover interaction, Press Start 2P (display) + VT323 (body) pixel fonts, CRT scanline overlay, floating pixel-sprite animation, blinking cursor, and a light/dark token layer with a shared 4-accent-color set."
+}

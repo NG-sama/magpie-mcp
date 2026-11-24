@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome</title>
+<style>
+:root {
+  --bg: #0b0e1a; --glass: rgba(22, 26, 44, 0.58); --glass-strong: rgba(26, 30, 52, 0.74);
+  --text: #eef1f8; --text-dim: #aeb7cc; --line: rgba(255, 255, 255, 0.12);
+  --control-border: #6c7591; --accent: #8fb8ff; --accent-ink: #0b0e1a;
+  --blob-1: #2b3fb8; --blob-2: #7a2a8c; --blob-3: #106b66; --blob-4: #4a2fa0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+.blob { position: fixed; width: 50vmax; height: 50vmax; border-radius: 50%; filter: blur(90px); opacity: .55; animation: drift 24s ease-in-out infinite alternate; }
+.b1 { background: var(--blob-1); top: -15%; left: -10%; }
+.b2 { background: var(--blob-2); bottom: -20%; right: -10%; animation-delay: -8s; }
+.b3 { background: var(--blob-3); top: 30%; left: 40%; animation-delay: -14s; }
+.b4 { background: var(--blob-4); top: -20%; right: 10%; animation-delay: -4s; }
+@keyframes drift { to { transform: translate(6vmax, 4vmax) scale(1.1); } }
+.card { position: relative; width: min(92vw, 400px); padding: 40px 28px 28px; text-align: center; background: var(--glass); border: 1px solid var(--line); border-top-color: var(--text-dim); border-radius: 28px; backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); }
+svg { width: 96px; height: 96px; }
+svg * { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+h1 { margin: 24px 0 8px; font-size: 1.75rem; min-height: 2.2em; font-variant-numeric: tabular-nums; }
+p { margin: 0 0 28px; color: var(--text-dim); }
+a { display: block; padding: 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<main class="card">
+  <svg viewBox="0 0 96 96" role="img" aria-label="Logo">
+    <path d="M48 8 L84 28 L84 68 L48 88 L12 68 L12 28 Z"/>
+    <path d="M30 40 L48 30 L66 40 L66 58 L48 68 L30 58 Z"/>
+    <path d="M48 30 L48 68"/>
+  </svg>
+  <h1 id="title" aria-label="Welcome to better banking">Welcome to better banking</h1>
+  <p>Your money, clear and calm.</p>
+  <a href="#start">Get started</a>
+</main>
+<script type="module">
+import { animate } from '/node_modules/animejs/dist/modules/animate/index.js';
+import { createDrawable } from '/node_modules/animejs/dist/modules/svg/index.js';
+
+const el = document.getElementById('title');
+const final = el.textContent;
+const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!reduce) {
+  el.textContent = '';
+  animate(createDrawable('svg path'), {
+    draw: ['0 0', '0 1'],
+    duration: 900,
+    delay: (_, i) => i * 700,
+    ease: 'inOutQuad',
+    onComplete: scramble
+  });
+}
+
+function scramble() {
+  const state = { p: 0 };
+  animate(state, {
+    p: final.length,
+    duration: 1400,
+    ease: 'linear',
+    onUpdate: () => {
+      const done = Math.floor(state.p);
+      el.textContent = final.split('').map((c, i) =>
+        c === ' ' || i < done ? c : glyphs[Math.floor(Math.random() * glyphs.length)]
+      ).join('');
+    },
+    onComplete: () => { el.textContent = final; }
+  });
+}
+</script>
+</body>
+</html>

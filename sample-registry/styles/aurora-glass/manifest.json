@@ -1,0 +1,19 @@
+{
+  "slug": "aurora-glass",
+  "name": "Aurora Glass",
+  "category": "style",
+  "type": "theme",
+  "aesthetic": ["glassmorphism", "minimal"],
+  "stack": ["vanilla-css", "vanilla-html"],
+  "interaction": ["theme-aware", "animated", "hover", "reduced-motion-safe", "keyboard-accessible"],
+  "status": "experimental",
+  "tags": ["liquid-glass", "frosted-glass", "backdrop-blur", "color-blobs", "day-night", "auto-theme", "pill-buttons", "inter", "light", "dark"],
+  "entry": "style.css",
+  "demo": "demo.html",
+  "palette": ["aurora-glass-day", "aurora-glass-night"],
+  "source": {
+    "origin": "original",
+    "note": "Written for this repo, from a status dashboard that the repo owner wrote. The look follows the liquid glass idea: frosted panels, a bright top edge and a light catch on one corner. It uses CSS backdrop-filter only, not SVG refraction."
+  },
+  "description": "Liquid glass design system: frosted panels with a bright top edge over 4 slow color blobs. Day is clear glass over pastel light. Night is smoked glass over deep blue, violet and teal. Pill buttons, a segmented control, stat tiles, badges, a table, glass list rows and an input. Follows the system color scheme, or data-mode on <html>."
+}

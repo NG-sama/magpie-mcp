@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Magpie Mascot demo</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f3ee;
+    --panel: #ffffff;
+    --text: #17171c;
+    --text-dim: #575a66;
+    --line: #d9d6cc;
+    --accent: #1f5fbf;
+    --shine: #b7791f;
+  }
+  [data-dark] {
+    color-scheme: dark;
+    --bg: #12141c;
+    --panel: #1c1f2b;
+    --text: #eef0f6;
+    --text-dim: #a7adbd;
+    --line: #333849;
+    --accent: #8fb8ff;
+    --shine: #f2c66d;
+    --magpie-edge: #a7adbd;   /* outline, so the black bird shows on a dark page */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 2.5rem clamp(1rem, 4vw, 3rem) 9rem;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { margin: 0 0 0.4rem; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -0.02em; }
+  h2 { margin: 2.2rem 0 0.8rem; font-size: 1.1rem; }
+  p { margin: 0.4rem 0; max-width: 62ch; }
+  .dim { color: var(--text-dim); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  button, select {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text);
+    font: 600 0.95rem/1 inherit;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--text-dim); }
+  button[aria-pressed="true"] { border-color: var(--accent); }
+  label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+
+  .shiny { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; padding: 0; margin: 0; list-style: none; }
+  .shiny button { width: 100%; min-height: 88px; display: grid; place-items: center; gap: 0.3rem; font-weight: 600; }
+  .shiny svg { width: 28px; height: 28px; color: var(--shine); }
+  .shiny button[data-taken] { color: var(--text-dim); border-style: dashed; }
+  .shiny button[data-taken] svg { opacity: 0.35; }
+
+  /* The bubble takes the page colors, so it shows on both the light and the dark page. */
+  .magpie-say { background: var(--text); color: var(--bg); border-radius: 6px; }
+  .ground { position: fixed; left: 0; right: 0; bottom: 0; height: 12px; background: var(--line); }
+  #count { font-variant-numeric: tabular-nums; }
+  .load-error { margin-top: 1.2rem; padding: 0.8rem 1rem; border: 2px solid #b4233f; border-radius: 10px; background: var(--panel); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Magpie Mascot</h1>
+  <p class="dim">A pixel magpie hops along the bottom of the window. Click a shiny thing and the magpie flies up and takes it.</p>
+
+  <p class="load-error" id="load-error" role="alert" hidden><strong>The magpie did not load.</strong> The browser blocked <code>magpie.js</code>. A content blocker, such as uBlock Origin or NoScript, can block a file by its name. Allow this site in the blocker, then reload.</p>
+
+  <h2>Controls</h2>
+  <div class="controls">
+    <button type="button" id="magpie-toggle" aria-pressed="true">Magpie: on</button>
+    <button type="button" id="say">Say hello</button>
+    <button type="button" id="dark" aria-pressed="false">Dark page</button>
+    <label>Size
+      <select id="size">
+        <option value="3">Small (60px)</option>
+        <option value="4" selected>Medium (80px)</option>
+        <option value="5">Large (100px)</option>
+      </select>
+    </label>
+  </div>
+
+  <h2>Shiny things</h2>
+  <p class="dim">Taken: <span id="count">0</span> of 6</p>
+  <ul class="shiny" id="shiny">
+    <li><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>Coin</button></li>
+    <li><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Key</button></li>
+    <li><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 4h6l-1.5 4h-3z"/></svg>Ring</button></li>
+    <li><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="7" rx="3.5" ry="4.5"/><path d="M12 11.5V21"/></svg>Spoon</button></li>
+    <li><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Star pin</button></li>
+    <li><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="1"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>Locket</button></li>
+  </ul>
+  <p class="dim">Under reduced motion, the magpie stands still and does not fly.</p>
+</main>
+<div class="ground" aria-hidden="true"></div>
+
+<script type="module">
+  // A dynamic import, so the page can say so when the file does not load.
+  let createMagpie;
+  try {
+    ({ createMagpie } = await import('./magpie.js'));
+  } catch {
+    document.getElementById('load-error').hidden = false;
+    throw new Error('magpie.js did not load');
+  }
+
+  const toggle = document.getElementById('magpie-toggle');
+  const label = (on) => { toggle.textContent = on ? 'Magpie: on' : 'Magpie: off'; };
+  const make = (scale) => createMagpie({ scale, toggle, onChange: label, storageKey: 'magpie-demo' });
+  let magpie = make(4);
+
+  document.getElementById('size').addEventListener('change', (e) => {
+    magpie.destroy();
+    magpie = make(Number(e.target.value));
+  });
+  document.getElementById('say').addEventListener('click', () => magpie.say('hello!'));
+  document.getElementById('dark').addEventListener('click', (e) => {
+    const on = !document.documentElement.hasAttribute('data-dark');
+    document.documentElement.toggleAttribute('data-dark', on);
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+  });
+
+  const count = document.getElementById('count');
+  document.getElementById('shiny').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (!btn.hasAttribute('data-taken')) {
+      btn.setAttribute('data-taken', '');
+      count.textContent = document.querySelectorAll('#shiny [data-taken]').length;
+    }
+    magpie.steal(btn, `${btn.textContent.trim().toLowerCase()}!`);
+  });
+</script>
+</body>
+</html>

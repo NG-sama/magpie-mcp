@@ -1,0 +1,9 @@
+{"ts":"2026-11-24T03:52:13.323Z","tool":"search_entries","client":"mcp-stdio","ok":true,"latencyMs":4.21,"tokensOut":192,"cacheHit":false}
+{"ts":"2026-11-24T03:52:13.627Z","tool":"search_entries","client":"mcp-stdio","ok":true,"latencyMs":2.28,"tokensOut":386,"cacheHit":false}
+{"ts":"2026-11-24T03:52:13.918Z","tool":"search_entries","client":"mcp-stdio","ok":true,"latencyMs":1.2,"tokensOut":211,"cacheHit":false}
+{"ts":"2026-11-24T03:52:15.711Z","tool":"get_palette","client":"mcp-stdio","ok":true,"latencyMs":0.36,"tokensOut":75,"cacheHit":false}
+{"ts":"2026-11-24T03:52:16.081Z","tool":"get_entry","client":"mcp-stdio","ok":true,"latencyMs":0.55,"tokensOut":137,"cacheHit":false}
+{"ts":"2026-11-24T03:52:16.342Z","tool":"get_entry","client":"mcp-stdio","ok":true,"latencyMs":0.17,"tokensOut":132,"cacheHit":false}
+{"ts":"2026-11-24T03:52:18.490Z","tool":"get_entry","client":"mcp-stdio","ok":true,"latencyMs":0.12,"tokensOut":31,"cacheHit":false}
+{"ts":"2026-11-24T03:52:18.833Z","tool":"get_entry","client":"mcp-stdio","ok":true,"latencyMs":0.12,"tokensOut":31,"cacheHit":false}
+{"ts":"2026-11-24T03:52:25.067Z","tool":"check_tokens","client":"mcp-stdio","ok":true,"latencyMs":1.55,"tokensOut":26,"cacheHit":false}

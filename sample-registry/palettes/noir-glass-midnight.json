@@ -1,0 +1,27 @@
+{
+  "slug": "noir-glass-midnight",
+  "name": "Noir Glass — Midnight",
+  "category": "palette",
+  "mode": "dark",
+  "aesthetic": ["glassmorphism", "minimal"],
+  "status": "stable",
+  "tags": ["midnight", "time-based", "mid-shade"],
+  "colors": {
+    "bg": "#0b0d12",
+    "surface": "rgba(255, 255, 255, 0.05)",
+    "text": "#eef0f4",
+    "text-dim": "#8b93a3",
+    "border": "rgba(255, 255, 255, 0.08)",
+    "shadow": "rgba(0, 0, 0, 0.5)",
+    "accent": "#5f62f0",
+    "accent-strong": "#4f46e5",
+    "accent-soft": "#818cf8",
+    "success": "#34d399",
+    "danger": "#f87171"
+  },
+  "source": {
+    "origin": "hand-authored",
+    "note": "html[data-theme=\"midnight\"] block in noir-glass's style.css — the middle of the three time-based shades."
+  },
+  "description": "The middle shade of noir-glass: deep navy-black background, glass surfaces with slightly less translucency than dusk, same shared indigo accent. Auto-selected during evening hours."
+}

@@ -1,0 +1,485 @@
+{
+  "generatedAt": "2026-11-24T04:48:37.405Z",
+  "count": 12,
+  "entries": [
+    {
+      "slug": "magpie-mascot",
+      "name": "Magpie Mascot",
+      "category": "module",
+      "type": "overlay",
+      "aesthetic": [
+        "pixel-art",
+        "playful"
+      ],
+      "stack": [
+        "vanilla-js"
+      ],
+      "interaction": [
+        "animated",
+        "click",
+        "reduced-motion-safe"
+      ],
+      "status": "experimental",
+      "tags": [
+        "mascot",
+        "sprite",
+        "svg",
+        "easter-egg",
+        "zero-dependency"
+      ],
+      "entry": "magpie.js",
+      "demo": "demo.html",
+      "source": {
+        "origin": "original",
+        "note": "Written for this repo. The sprite first lived in the gallery (index.html) and in a status dashboard. This module is now the one copy, and the gallery imports it."
+      },
+      "description": "A 20 x 13 pixel magpie drawn as SVG rects. It hops along the bottom of the window, pecks, and flies up to take an element when you call steal(el). Options: scale, ground gap, sprite colors, speech text, an on/off toggle button and a saved on/off choice. It stands still under reduced motion.",
+      "path": "modules/magpie-mascot"
+    },
+    {
+      "slug": "ui-kit",
+      "name": "UI Kit",
+      "category": "module",
+      "type": "component-set",
+      "aesthetic": [
+        "minimal"
+      ],
+      "stack": [
+        "vanilla-css",
+        "vanilla-js"
+      ],
+      "interaction": [
+        "theme-aware",
+        "hover",
+        "click",
+        "reduced-motion-safe",
+        "keyboard-accessible"
+      ],
+      "status": "experimental",
+      "tags": [
+        "button",
+        "form",
+        "input",
+        "select",
+        "checkbox",
+        "switch",
+        "radio",
+        "tabs",
+        "dialog",
+        "modal",
+        "toast",
+        "nav",
+        "badge",
+        "tooltip",
+        "menu",
+        "popover",
+        "skeleton",
+        "empty-state",
+        "pagination",
+        "theme-tokens",
+        "zero-dependency"
+      ],
+      "entry": "ui-kit.css",
+      "demo": "demo.html",
+      "source": {
+        "origin": "original",
+        "note": "Written for this repo. The themes.css blocks take their values from the 3 styles in styles/. The tabs follow the WAI-ARIA tabs pattern. The dialog uses the native <dialog> element. The menu uses the Popover API."
+      },
+      "description": "Basic UI parts that read --ui-* CSS variables: buttons (4 variants, small, disabled, loading), form fields with hints and errors, switches, a radio group, tabs, a modal dialog, toasts, a nav bar, badges, a tooltip, a menu on the Popover API, skeletons, an empty state and pagination. themes.css maps the variables to each style in this repo. ui-kit.js adds tab and menu keys, dialog open and close, toasts, the nav toggle, the tooltip and pagination.",
+      "path": "modules/ui-kit"
+    },
+    {
+      "slug": "aurora-glass-day",
+      "name": "Aurora Glass — Day",
+      "category": "palette",
+      "mode": "light",
+      "aesthetic": [
+        "glassmorphism",
+        "minimal"
+      ],
+      "status": "experimental",
+      "tags": [
+        "day",
+        "pastel",
+        "frosted-glass"
+      ],
+      "colors": {
+        "bg": "#eef2fb",
+        "glass": "rgba(255, 255, 255, 0.62)",
+        "glass-strong": "rgba(255, 255, 255, 0.78)",
+        "text": "#0f1729",
+        "text-dim": "#44506a",
+        "line": "rgba(15, 23, 41, 0.12)",
+        "control-border": "#7a8398",
+        "accent": "#1d5bd8",
+        "accent-ink": "#ffffff",
+        "ok": "#13703a",
+        "warn": "#9a4a00",
+        "danger": "#b4233f",
+        "blob-1": "#8ec5ff",
+        "blob-2": "#ffb3d9",
+        "blob-3": "#9ff0d4",
+        "blob-4": "#c9b6ff"
+      },
+      "source": {
+        "origin": "original",
+        "note": "The day tokens in aurora-glass's style.css."
+      },
+      "description": "Clear glass over pastel blue, pink, mint and lilac blobs. Ink text, a strong blue accent with white text.",
+      "path": "palettes/aurora-glass-day.json"
+    },
+    {
+      "slug": "aurora-glass-night",
+      "name": "Aurora Glass — Night",
+      "category": "palette",
+      "mode": "dark",
+      "aesthetic": [
+        "glassmorphism",
+        "minimal"
+      ],
+      "status": "experimental",
+      "tags": [
+        "night",
+        "deep-color",
+        "frosted-glass"
+      ],
+      "colors": {
+        "bg": "#0b0e1a",
+        "glass": "rgba(22, 26, 44, 0.58)",
+        "glass-strong": "rgba(26, 30, 52, 0.74)",
+        "text": "#eef1f8",
+        "text-dim": "#aeb7cc",
+        "line": "rgba(255, 255, 255, 0.12)",
+        "control-border": "#6c7591",
+        "accent": "#8fb8ff",
+        "accent-ink": "#0b0e1a",
+        "ok": "#7fe0a6",
+        "warn": "#ffd27a",
+        "danger": "#ff8a9e",
+        "blob-1": "#2b3fb8",
+        "blob-2": "#7a2a8c",
+        "blob-3": "#106b66",
+        "blob-4": "#4a2fa0"
+      },
+      "source": {
+        "origin": "original",
+        "note": "The night tokens in aurora-glass's style.css."
+      },
+      "description": "Smoked glass over deep blue, violet and teal blobs. Pale text, a light blue accent with dark text.",
+      "path": "palettes/aurora-glass-night.json"
+    },
+    {
+      "slug": "noir-glass-dusk",
+      "name": "Noir Glass — Dusk",
+      "category": "palette",
+      "mode": "dark",
+      "aesthetic": [
+        "glassmorphism",
+        "minimal"
+      ],
+      "status": "stable",
+      "tags": [
+        "dusk",
+        "time-based",
+        "lightest-shade"
+      ],
+      "colors": {
+        "bg": "#1a1d24",
+        "surface": "rgba(255, 255, 255, 0.06)",
+        "text": "#f4f5f7",
+        "text-dim": "#9aa1ae",
+        "border": "rgba(255, 255, 255, 0.10)",
+        "shadow": "rgba(0, 0, 0, 0.35)",
+        "accent": "#5f62f0",
+        "accent-strong": "#4f46e5",
+        "accent-soft": "#818cf8",
+        "success": "#34d399",
+        "danger": "#f87171"
+      },
+      "source": {
+        "origin": "hand-authored",
+        "note": "html[data-theme=\"dusk\"] block in noir-glass's style.css — the lightest of the three time-based shades."
+      },
+      "description": "The lightest of noir-glass's three dark shades: charcoal background, softly translucent glass surfaces, and a shared indigo accent. Auto-selected during daytime hours.",
+      "path": "palettes/noir-glass-dusk.json"
+    },
+    {
+      "slug": "noir-glass-midnight",
+      "name": "Noir Glass — Midnight",
+      "category": "palette",
+      "mode": "dark",
+      "aesthetic": [
+        "glassmorphism",
+        "minimal"
+      ],
+      "status": "stable",
+      "tags": [
+        "midnight",
+        "time-based",
+        "mid-shade"
+      ],
+      "colors": {
+        "bg": "#0b0d12",
+        "surface": "rgba(255, 255, 255, 0.05)",
+        "text": "#eef0f4",
+        "text-dim": "#8b93a3",
+        "border": "rgba(255, 255, 255, 0.08)",
+        "shadow": "rgba(0, 0, 0, 0.5)",
+        "accent": "#5f62f0",
+        "accent-strong": "#4f46e5",
+        "accent-soft": "#818cf8",
+        "success": "#34d399",
+        "danger": "#f87171"
+      },
+      "source": {
+        "origin": "hand-authored",
+        "note": "html[data-theme=\"midnight\"] block in noir-glass's style.css — the middle of the three time-based shades."
+      },
+      "description": "The middle shade of noir-glass: deep navy-black background, glass surfaces with slightly less translucency than dusk, same shared indigo accent. Auto-selected during evening hours.",
+      "path": "palettes/noir-glass-midnight.json"
+    },
+    {
+      "slug": "noir-glass-void",
+      "name": "Noir Glass — Void",
+      "category": "palette",
+      "mode": "dark",
+      "aesthetic": [
+        "glassmorphism",
+        "minimal"
+      ],
+      "status": "stable",
+      "tags": [
+        "void",
+        "time-based",
+        "darkest-shade"
+      ],
+      "colors": {
+        "bg": "#050506",
+        "surface": "rgba(255, 255, 255, 0.04)",
+        "text": "#f5f6f8",
+        "text-dim": "#7c8494",
+        "border": "rgba(255, 255, 255, 0.06)",
+        "shadow": "rgba(0, 0, 0, 0.65)",
+        "accent": "#5f62f0",
+        "accent-strong": "#4f46e5",
+        "accent-soft": "#818cf8",
+        "success": "#34d399",
+        "danger": "#f87171"
+      },
+      "source": {
+        "origin": "hand-authored",
+        "note": "html[data-theme=\"void\"] block in noir-glass's style.css — the darkest of the three time-based shades, with the strongest gloss/contrast."
+      },
+      "description": "The darkest and most glossy of noir-glass's three shades: near-black background, the highest-contrast glass highlight/shadow pairing, same shared indigo accent. Auto-selected late at night.",
+      "path": "palettes/noir-glass-void.json"
+    },
+    {
+      "slug": "pixel-retro-dark",
+      "name": "Pixel Retro — Dark",
+      "category": "palette",
+      "mode": "dark",
+      "aesthetic": [
+        "pixel-art",
+        "retro",
+        "neo-brutalist"
+      ],
+      "status": "stable",
+      "tags": [
+        "navy",
+        "warm-accent-set"
+      ],
+      "colors": {
+        "bg": "#0f1b2d",
+        "surface": "#17263f",
+        "text": "#e9edf5",
+        "text-dim": "#9fb0c9",
+        "border": "#e9edf5",
+        "shadow": "#060b14",
+        "accent-red": "#ff5a5f",
+        "accent-blue": "#3fa7ff",
+        "accent-yellow": "#ffd23f",
+        "accent-green": "#3ddc84"
+      },
+      "source": {
+        "origin": "NG-sama.github.io",
+        "note": "html[data-theme=\"dark\"] block in styles.css"
+      },
+      "description": "Deep navy background/surface, off-white text and borders, near-black offset shadows, and a 4-color accent set (red/blue/yellow/green) tuned bright for dark backgrounds.",
+      "path": "palettes/pixel-retro-dark.json"
+    },
+    {
+      "slug": "pixel-retro-light",
+      "name": "Pixel Retro — Light",
+      "category": "palette",
+      "mode": "light",
+      "aesthetic": [
+        "pixel-art",
+        "retro",
+        "neo-brutalist"
+      ],
+      "status": "stable",
+      "tags": [
+        "parchment",
+        "warm-accent-set"
+      ],
+      "colors": {
+        "bg": "#f6efe1",
+        "surface": "#fffaf0",
+        "text": "#1c1508",
+        "text-dim": "#5b4d38",
+        "border": "#1c1508",
+        "shadow": "#d8c9a8",
+        "accent-red": "#c8383d",
+        "accent-blue": "#1e6fbf",
+        "accent-yellow": "#b8860b",
+        "accent-green": "#1d7a47"
+      },
+      "source": {
+        "origin": "NG-sama.github.io",
+        "note": "html[data-theme=\"light\"] block in styles.css"
+      },
+      "description": "Warm cream/parchment background/surface, near-black brown text and borders, tan offset shadows, and the same 4-color accent set (red/blue/yellow/green) darkened/saturated for contrast on a light background.",
+      "path": "palettes/pixel-retro-light.json"
+    },
+    {
+      "slug": "aurora-glass",
+      "name": "Aurora Glass",
+      "category": "style",
+      "type": "theme",
+      "aesthetic": [
+        "glassmorphism",
+        "minimal"
+      ],
+      "stack": [
+        "vanilla-css",
+        "vanilla-html"
+      ],
+      "interaction": [
+        "theme-aware",
+        "animated",
+        "hover",
+        "reduced-motion-safe",
+        "keyboard-accessible"
+      ],
+      "status": "experimental",
+      "tags": [
+        "liquid-glass",
+        "frosted-glass",
+        "backdrop-blur",
+        "color-blobs",
+        "day-night",
+        "auto-theme",
+        "pill-buttons",
+        "inter",
+        "light",
+        "dark"
+      ],
+      "entry": "style.css",
+      "demo": "demo.html",
+      "palette": [
+        "aurora-glass-day",
+        "aurora-glass-night"
+      ],
+      "source": {
+        "origin": "original",
+        "note": "Written for this repo, from a status dashboard that the repo owner wrote. The look follows the liquid glass idea: frosted panels, a bright top edge and a light catch on one corner. It uses CSS backdrop-filter only, not SVG refraction."
+      },
+      "description": "Liquid glass design system: frosted panels with a bright top edge over 4 slow color blobs. Day is clear glass over pastel light. Night is smoked glass over deep blue, violet and teal. Pill buttons, a segmented control, stat tiles, badges, a table, glass list rows and an input. Follows the system color scheme, or data-mode on <html>.",
+      "path": "styles/aurora-glass"
+    },
+    {
+      "slug": "noir-glass",
+      "name": "Noir Glass",
+      "category": "style",
+      "type": "theme",
+      "aesthetic": [
+        "glassmorphism",
+        "minimal"
+      ],
+      "stack": [
+        "vanilla-css",
+        "vanilla-js"
+      ],
+      "interaction": [
+        "theme-aware",
+        "time-aware",
+        "animated",
+        "hover",
+        "keyboard-accessible"
+      ],
+      "status": "stable",
+      "tags": [
+        "shadcn-inspired",
+        "frosted-glass",
+        "glossy",
+        "dusk",
+        "midnight",
+        "void",
+        "auto-theme",
+        "inter"
+      ],
+      "entry": "style.css",
+      "demo": "demo.html",
+      "palette": [
+        "noir-glass-dusk",
+        "noir-glass-midnight",
+        "noir-glass-void"
+      ],
+      "source": {
+        "origin": "hand-authored",
+        "note": "Dark, glossy, sophisticated design system inspired by shadcn/ui's dark theme; built directly for magpie-css-ui rather than ported from an existing site."
+      },
+      "description": "Sophisticated dark/glossy design system: soft rounded corners, translucent frosted-glass surfaces with backdrop blur, subtle borders, restrained indigo accent, and Inter typography. Three time-of-day 'shades' (dusk/midnight/void) auto-select from the current hour, with a manual cycle toggle to override.",
+      "path": "styles/noir-glass"
+    },
+    {
+      "slug": "pixel-retro",
+      "name": "Pixel Retro",
+      "category": "style",
+      "type": "theme",
+      "aesthetic": [
+        "pixel-art",
+        "retro",
+        "neo-brutalist",
+        "8-bit"
+      ],
+      "stack": [
+        "vanilla-css",
+        "vanilla-js"
+      ],
+      "interaction": [
+        "theme-aware",
+        "animated",
+        "reduced-motion-safe",
+        "keyboard-accessible"
+      ],
+      "status": "stable",
+      "tags": [
+        "scanlines",
+        "theme-toggle",
+        "dark-mode",
+        "light-mode",
+        "offset-shadow",
+        "press-start-2p",
+        "vt323"
+      ],
+      "entry": "style.css",
+      "demo": "demo.html",
+      "palette": [
+        "pixel-retro-dark",
+        "pixel-retro-light"
+      ],
+      "source": {
+        "origin": "NG-sama.github.io",
+        "note": "Ported wholesale from that repo's styles.css; page-specific content (bio, personal links) stripped, component classes generalized into a reusable .pixel-button pattern."
+      },
+      "description": "Neo-brutalist/8-bit design system: hard 4px borders with zero radius, two-layer flat offset box-shadows with a 'press-down' hover interaction, Press Start 2P (display) + VT323 (body) pixel fonts, CRT scanline overlay, floating pixel-sprite animation, blinking cursor, and a light/dark token layer with a shared 4-accent-color set.",
+      "path": "styles/pixel-retro"
+    }
+  ],
+  "counts": {
+    "styles": 3,
+    "modules": 2,
+    "palettes": 7
+  }
+}

@@ -1,0 +1,268 @@
+/*
+ * Pixel Retro — a neo-brutalist/8-bit design system.
+ * Ported from NG-sama.github.io. Token layer + reset + shadow system are
+ * theme-agnostic; every component consumes CSS custom properties only, so
+ * swapping the two html[data-theme] blocks for your own palette is enough
+ * to reskin everything below.
+ */
+
+:root {
+  --font-display: "Press Start 2P", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+  --border-w: 4px;
+  --shadow-sm-1: 3px;
+  --shadow-sm-2: 6px;
+  --shadow-lg-1: 4px;
+  --shadow-lg-2: 8px;
+}
+
+html[data-theme="dark"] {
+  --bg: #0f1b2d;
+  --surface: #17263f;
+  --text: #e9edf5;
+  --text-dim: #9fb0c9;
+  --border: #e9edf5;
+  --shadow-color: #060b14;
+  --accent-red: #ff5a5f;
+  --accent-blue: #3fa7ff;
+  --accent-yellow: #ffd23f;
+  --accent-green: #3ddc84;
+  --scanline: rgba(255, 255, 255, 0.03);
+  --scanline-blend: screen;
+}
+
+html[data-theme="light"] {
+  --bg: #f6efe1;
+  --surface: #fffaf0;
+  --text: #1c1508;
+  --text-dim: #5b4d38;
+  --border: #1c1508;
+  --shadow-color: #d8c9a8;
+  --accent-red: #c8383d;
+  --accent-blue: #1e6fbf;
+  --accent-yellow: #b8860b;
+  --accent-green: #1d7a47;
+  --scanline: rgba(0, 0, 0, 0.035);
+  --scanline-blend: multiply;
+}
+
+/* --- Base reset: the single rule that defines the "pixel" look --- */
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* --- Shadow/border system ---
+ * Two-layer flat offset shadow (no blur), small + large scale. The hover
+ * "press" trick: translate the element toward its shadow while shrinking
+ * the shadow offsets to 1px/4px, simulating a button being pushed in.
+ */
+.pixel-border {
+  border: var(--border-w) solid var(--border);
+}
+
+.pixel-shadow-sm {
+  box-shadow: var(--shadow-sm-1) var(--shadow-sm-1) 0 var(--shadow-color),
+    var(--shadow-sm-2) var(--shadow-sm-2) 0 var(--border);
+}
+
+.pixel-shadow-lg {
+  box-shadow: var(--shadow-lg-1) var(--shadow-lg-1) 0 var(--shadow-color),
+    var(--shadow-lg-2) var(--shadow-lg-2) 0 var(--border);
+}
+
+.pixel-pressable {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pixel-pressable:hover,
+.pixel-pressable:focus-visible {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color), 4px 4px 0 var(--border);
+}
+
+/* --- Components --- */
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-lg-1) var(--shadow-lg-1) 0 var(--shadow-color),
+    var(--shadow-lg-2) var(--shadow-lg-2) 0 var(--border);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.pixel-button,
+.link-card,
+.project-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-sm-1) var(--shadow-sm-1) 0 var(--shadow-color),
+    var(--shadow-sm-2) var(--shadow-sm-2) 0 var(--border);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pixel-button:hover,
+.pixel-button:focus-visible,
+.link-card:hover,
+.link-card:focus-visible,
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color), 4px 4px 0 var(--border);
+}
+
+.pixel-button .label,
+.link-card .label,
+.project-card .label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  color: var(--accent-green);
+  text-align: center;
+  margin: 2rem 0 1rem;
+}
+
+.avatar,
+.pixelated-img {
+  image-rendering: pixelated;
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-sm-1) var(--shadow-sm-1) 0 var(--shadow-color),
+    var(--shadow-sm-2) var(--shadow-sm-2) 0 var(--border);
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--accent-yellow);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-sm-1) var(--shadow-sm-1) 0 var(--shadow-color),
+    var(--shadow-sm-2) var(--shadow-sm-2) 0 var(--border);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color), 4px 4px 0 var(--border);
+}
+
+html[data-theme="light"] .theme-toggle .icon-moon,
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+/* --- Effects --- */
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    var(--scanline) 2px 4px
+  );
+  mix-blend-mode: var(--scanline-blend);
+}
+
+.floaty {
+  position: absolute;
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-sm-1) var(--shadow-sm-1) 0 var(--shadow-color),
+    var(--shadow-sm-2) var(--shadow-sm-2) 0 var(--border);
+  animation: float ease-in-out infinite;
+}
+
+.floaty-img {
+  width: clamp(28px, 4.5vw, 52px);
+  height: clamp(28px, 4.5vw, 52px);
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.floaty-icon {
+  width: clamp(24px, 4vw, 44px);
+  height: clamp(24px, 4vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+
+.floaty-icon.c-red { color: var(--accent-red); }
+.floaty-icon.c-blue { color: var(--accent-blue); }
+.floaty-icon.c-yellow { color: var(--accent-yellow); }
+.floaty-icon.c-green { color: var(--accent-green); }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty { animation: none; }
+}
+
+.cursor {
+  display: inline-block;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* After .cursor, so it wins: the cursor stays on and does not blink. */
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
+
+:focus-visible {
+  outline: 3px dashed var(--accent-blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --border-w: 3px;
+    --shadow-sm-1: 2px;
+    --shadow-sm-2: 4px;
+    --shadow-lg-1: 3px;
+    --shadow-lg-2: 6px;
+  }
+}

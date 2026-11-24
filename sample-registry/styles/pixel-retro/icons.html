@@ -1,0 +1,79 @@
+<!doctype html>
+<!--
+  Pixel icon authoring pattern, extracted from NG-sama.github.io's inline SVGs.
+
+  Recipe:
+    - viewBox="0 0 8 8" — an 8x8 pixel grid, nothing else
+    - build the icon entirely out of <rect> elements snapped to that grid
+      (no paths, no curves — that's what keeps it reading as "pixel art")
+    - fill="currentColor" so the icon inherits color from CSS (pair with
+      the .c-red/.c-blue/.c-yellow/.c-green helper classes in style.css,
+      or any var(--accent-*) token)
+    - use fill="var(--surface)" on individual <rect> "cutouts" (eyes,
+      highlights) to punch a themed hole through the silhouette
+    - fill-opacity="0.3"–"0.5" on select rects for a soft/glass sub-detail
+      without introducing a second real color
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pixel Retro — icon patterns</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 2rem; align-items: flex-start; }
+    figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    figure svg { width: 48px; height: 48px; }
+    figcaption { font-family: var(--font-body); font-size: 1rem; color: var(--text-dim); }
+  </style>
+</head>
+<body>
+  <script>document.documentElement.setAttribute('data-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+
+  <figure>
+    <svg viewBox="0 0 8 8" fill="currentColor" class="c-yellow">
+      <rect x="3" y="0" width="2" height="1"/><rect x="1" y="1" width="6" height="1"/>
+      <rect x="0" y="2" width="8" height="4"/><rect x="1" y="6" width="6" height="1"/><rect x="3" y="7" width="2" height="1"/>
+    </svg>
+    <figcaption>tennis ball</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 8 8" fill="currentColor" class="c-blue">
+      <rect x="1" y="1" width="2" height="2"/><rect x="5" y="1" width="2" height="2"/>
+      <rect x="1" y="3" width="6" height="4"/>
+      <rect x="2" y="5" width="1" height="1" fill="var(--surface)"/><rect x="5" y="5" width="1" height="1" fill="var(--surface)"/>
+    </svg>
+    <figcaption>cat (var(--surface) cutout eyes)</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 8 8" fill="currentColor" class="c-green">
+      <rect x="1" y="2" width="2" height="2"/><rect x="3" y="3" width="3" height="1"/>
+      <rect x="0" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/>
+      <rect x="0" y="6" width="2" height="1" fill-opacity="0.5"/><rect x="3" y="6" width="2" height="1" fill-opacity="0.5"/><rect x="6" y="6" width="2" height="1" fill-opacity="0.5"/>
+    </svg>
+    <figcaption>swimming (fill-opacity ripple)</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 8 8" fill="currentColor">
+      <rect x="3" y="0" width="2" height="2" /><rect x="3" y="6" width="2" height="2" />
+      <rect x="0" y="3" width="2" height="2" /><rect x="6" y="3" width="2" height="2" />
+      <rect x="1" y="1" width="1" height="1" /><rect x="6" y="1" width="1" height="1" />
+      <rect x="1" y="6" width="1" height="1" /><rect x="6" y="6" width="1" height="1" />
+      <rect x="2" y="2" width="4" height="4" />
+    </svg>
+    <figcaption>sun (theme-toggle icon)</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 8 8" fill="currentColor">
+      <rect x="2" y="1" width="4" height="6" /><rect x="1" y="2" width="1" height="4" />
+    </svg>
+    <figcaption>moon (theme-toggle icon)</figcaption>
+  </figure>
+</body>
+</html>

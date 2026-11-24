@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>magpie-mcp · recorded run</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="bar glass">
+  <div>
+    <p class="eyebrow">magpie-mcp · an MCP server for a design toolkit</p>
+    <h1>Brief to screen</h1>
+  </div>
+  <p class="pill rec" id="recbadge">Recorded replay · real runs from 2026-11-23</p>
+</header>
+
+<main class="grid">
+  <section class="panel glass" aria-labelledby="h-runs">
+    <h2 id="h-runs">1 · The brief</h2>
+    <div class="runs" id="runs" role="tablist" aria-label="Recorded runs"></div>
+    <p class="brief" id="brief"></p>
+    <p class="note" id="runnote"></p>
+  </section>
+
+  <section class="panel glass" aria-labelledby="h-trace">
+    <h2 id="h-trace">2 · What the agent did</h2>
+    <div class="ctl">
+      <button class="btn" id="play" type="button">Play</button>
+      <button class="btn ghost" id="step" type="button">Step</button>
+      <button class="btn ghost" id="skip" type="button">Show all</button>
+      <button class="btn ghost" id="reset" type="button">Reset</button>
+    </div>
+    <ol class="trace" id="trace" aria-live="polite"></ol>
+    <div class="meter">
+      <div class="mrow"><span>Tokens the server sent (estimate)</span><b id="m-used">0</b></div>
+      <div class="track"><div class="fill" id="m-fill"></div></div>
+      <div class="mrow dim"><span>Reading all <span id="m-n">27</span> entries instead</span><b id="m-base">4,632</b></div>
+      <div class="track"><div class="fill base"></div></div>
+    </div>
+  </section>
+
+  <section class="panel glass wide" aria-labelledby="h-result">
+    <h2 id="h-result">3 · The result</h2>
+    <div class="guard" id="guard"></div>
+    <div class="result">
+      <iframe id="frame" title="Rendered result of the recorded run" sandbox="allow-scripts allow-same-origin"></iframe>
+      <details class="code"><summary>Show the snippet the agent wrote</summary><pre id="code"></pre></details>
+    </div>
+    <p class="note" id="stats"></p>
+  </section>
+</main>
+<footer class="foot">
+  <p>Token counts are bytes ÷ 4 estimates. Cost and time come from each run's own record. Nothing on this page calls an API. The agent's snippet runs in the frame as written.</p>
+</footer>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
