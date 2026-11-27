@@ -1,3 +1,5 @@
+import { matchRoutes, type Read, type RouteTable } from "./route.js";
+import { findSection, outline, readSkillFile, VENDOR_CAUTION, type VendoredSkill } from "./vendor.js";
 import { SKILL_CAUTION } from "../sources/skills/index.js";
 import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
@@ -18,6 +20,9 @@ export class RateLimited extends Error {
 }
 
 export interface CoreOptions {
+  /** Copied third-party skills, by slug. */
+  vendored?: Map<string, VendoredSkill>;
+  routes?: RouteTable;
   registry: Registry;
   limiter?: TokenBucketLimiter;
   usage?: UsageLog;
@@ -87,7 +92,7 @@ export class MagpieCore {
           slug: e.slug, name: e.name, category: e.category, ...(e.type ? { type: e.type } : {}), summary: e.description.slice(0, 200),
           use_when: e.useWhen, avoid_when: e.avoidWhen, ...(e.pairsWith?.length ? { pairs_with: e.pairsWith } : {}),
           source: e.source.origin, license: e.source.license ?? "not set", ...(e.importPath ? { import: e.importPath } : {}),
-          ...(e.category === "skill" ? { caution: SKILL_CAUTION } : {}),
+          ...(this.opts.vendored?.has(e.slug) ? { read_with: "read_skill", caution: VENDOR_CAUTION } : e.category === "skill" ? { caution: SKILL_CAUTION } : {}),
         };
       } else if (detail === "manifest") {
         const { colors: _c, ...rest } = e;
@@ -131,6 +136,77 @@ export class MagpieCore {
       const text = typeof body === "string" ? body : JSON.stringify(body, null, 1);
       const cut = truncateToBudget(text, budget);
       return { data: { slug: e.slug, detail, text: cut.text, truncated: cut.truncated, next_detail: next[detail] }, tokens: cut.tokens, cacheHit };
+    });
+  }
+
+  /** Picks what to read for a design brief: elements, rules and skill sections. It uses fixed rules, not a model. */
+  routeBrief(args: { brief: string; maxTokens?: number }, client = "local") {
+    return this.run("route_brief", client, async () => {
+      const { routes, vendored } = this.opts;
+      if (!routes || !vendored) throw new Error("Routing is not set up.");
+      const matched = matchRoutes(routes, args.brief);
+      const bySlug = this.opts.registry.bySlug;
+      const pick = (category: Entry["category"], query: string, n: number) =>
+        this.index.search(query, { category }).slice(0, n).map((c) => {
+          const e = bySlug.get(c.slug)!;
+          return { slug: c.slug, ...(category === "rule" ? { rule: e.description } : { use_when: e.useWhen }) };
+        });
+      const elements = { styles: pick("style", args.brief, 2), palettes: pick("palette", args.brief, 2), modules: pick("module", args.brief, 4) };
+      const rules = pick("rule", `${args.brief} ${matched.map((m) => m.route.ruleTerms).join(" ")}`, 5);
+      const reads: Array<Read & { tokens: number }> = [];
+      for (const r of matched.flatMap((m) => m.route.reads)) {
+        if (reads.some((x) => x.slug === r.slug && x.file === r.file && x.section === r.section)) continue;
+        const text = await readSkillFile(vendored.get(r.slug)!, r.file);
+        reads.push({ ...r, tokens: estimateTokens(r.section ? findSection(text, r.section)!.text : text) });
+      }
+      const pointers = [...new Set(matched.flatMap((m) => m.route.pointers ?? []))];
+      const data = {
+        routes: matched.map((m) => ({ id: m.route.id, matched_words: m.matched })),
+        elements,
+        rules,
+        read_skill: reads,
+        ...(pointers.length ? { not_copied: pointers, not_copied_note: SKILL_CAUTION } : {}),
+        next: [
+          "Pick from elements. Call get_entry at card level to check avoid_when.",
+          "Call read_skill only for the reads you need. Their token costs are listed.",
+          "After you write the code, call check_tokens with the palette you chose.",
+        ],
+        dropped: 0,
+      };
+      // Over budget: drop the lowest ranked rules first, then modules.
+      const budget = args.maxTokens ?? 1500;
+      for (const list of [data.rules, data.elements.modules]) {
+        while (list.length > 1 && estimateTokens(JSON.stringify(data)) > budget) {
+          list.pop();
+          data.dropped++;
+        }
+      }
+      return { data, tokens: estimateTokens(JSON.stringify(data)), cacheHit: false };
+    });
+  }
+
+  /** Reads a vendored skill in steps: first the outline, then 1 section. */
+  readSkill(args: { slug: string; file?: string; section?: string; maxTokens?: number }, client = "local") {
+    return this.run("read_skill", client, async () => {
+      const skill = this.opts.vendored?.get(args.slug);
+      if (!skill) throw new Error(`"${args.slug}" has no copied text. Copied skills: ${[...(this.opts.vendored?.keys() ?? [])].join(", ")}.`);
+      const file = args.file ?? "SKILL.md";
+      const text = await readSkillFile(skill, file);
+      const budget = args.maxTokens ?? 2000;
+      let body: string;
+      if (args.section) {
+        const s = findSection(text, args.section);
+        if (!s) throw new Error(`No section "${args.section}" in ${file}. Call read_skill without a section to see the outline.`);
+        body = s.text;
+      } else if (estimateTokens(text) <= budget) {
+        body = text;
+      } else {
+        const others = skill.files.filter((f) => f !== file);
+        body = JSON.stringify({ outline: outline(text), other_files: others.slice(0, 60), more_files: Math.max(0, others.length - 60) });
+      }
+      const cut = truncateToBudget(body, budget);
+      const data = { slug: skill.slug, file, ...(args.section ? { section: args.section } : {}), from: `https://github.com/${skill.repo} at ${skill.commit.slice(0, 10)}`, license: skill.license, caution: VENDOR_CAUTION, text: cut.text, truncated: cut.truncated };
+      return { data, tokens: estimateTokens(JSON.stringify(data)), cacheHit: false };
     });
   }
 

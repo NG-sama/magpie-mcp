@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "magpie": { "command": "node_modules/.bin/tsx", "args": ["src/index.ts"] }
+  }
+}

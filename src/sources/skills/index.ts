@@ -3,9 +3,9 @@ import { fileURLToPath } from "node:url";
 import type { Entry, SourceAdapter } from "../../core/types.js";
 
 /**
- * Pointers to design skills that other people publish. A skill is a set of instructions for an agent.
- * The server copies none of that text and installs nothing. It tells the agent that the skill exists,
- * when it helps, and where a person can read it before installing it.
+ * Catalog entries for design skills that other people publish. A skill is a set of instructions for an agent.
+ * Each entry says when the skill helps and where to read it. The server installs nothing.
+ * This repo also holds copies of the text of some skills: see skills/vendor.json and src/core/vendor.ts.
  */
 const FILE = fileURLToPath(new URL("./skills.json", import.meta.url));
 
@@ -22,6 +22,7 @@ export const skillsSource: SourceAdapter = {
       `Use when: ${entry.useWhen}`,
       `Avoid when: ${entry.avoidWhen}`,
       `Read it first: ${entry.source.origin}`,
+      "If this card says read_with: read_skill, this server holds a copy of the text. Use read_skill.",
       entry.install ? `Install command from the project, not tested here: ${entry.install}` : "See the project's page for how to install it.",
       `Licence: ${entry.source.license}. ${entry.source.note}`,
     ].join("\n");

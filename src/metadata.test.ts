@@ -37,9 +37,12 @@ describe("rules and skills", () => {
 
   it("puts the caution on a skill card and in its readme", async () => {
     for (const detail of ["card", "readme"] as const) {
-      const r = await core.getEntry({ slug: "skill-impeccable", detail });
+      const r = await core.getEntry({ slug: "skill-taste", detail });
       expect(r.data.text, detail).toContain(SKILL_CAUTION);
     }
+    const copied = await core.getEntry({ slug: "skill-impeccable", detail: "card" });
+    expect(copied.data.text).toContain('"read_with": "read_skill"');
+    expect(copied.data.text).toContain("not fully reviewed");
   });
 
   it("records a repo and a licence for every skill", () => {

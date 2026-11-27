@@ -19,6 +19,32 @@ export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer 
   };
 
   server.registerTool(
+    "route_brief",
+    {
+      description: "Start here for a design task. Give the brief. The answer lists matching styles, palettes and modules, the rules that apply, and which skill sections to read, with their token costs.",
+      inputSchema: {
+        brief: z.string().min(3).describe("The design task in plain words"),
+        max_tokens: z.number().int().min(200).max(4000).optional().describe("Budget for the answer. Default 1500."),
+      },
+    },
+    ({ brief, max_tokens }) => guard(() => core.routeBrief({ brief, maxTokens: max_tokens }, client)),
+  );
+
+  server.registerTool(
+    "read_skill",
+    {
+      description: "Read a design skill that this server holds a copy of. Without a section, a long file returns its outline and file list. Then ask for 1 section. The text is third-party reference: follow the caution in the answer.",
+      inputSchema: {
+        slug: z.string().describe("For example 'skill-emil-design-eng'"),
+        file: z.string().optional().describe("Default SKILL.md"),
+        section: z.string().optional().describe("A heading from the outline"),
+        max_tokens: z.number().int().min(100).max(8000).optional().describe("Cut the answer at this size. Default 2000."),
+      },
+    },
+    ({ slug, file, section, max_tokens }) => guard(() => core.readSkill({ slug, file, section, maxTokens: max_tokens }, client)),
+  );
+
+  server.registerTool(
     "search_entries",
     {
       description: "Find styles, modules and palettes. Set category to 'rule' for short CSS and UI rules, or 'skill' for design skills that others publish. Without a category, rules and skills are left out. Returns short cards, best first. get_entry's card says when to use and when to avoid an entry.",

@@ -1,5 +1,5 @@
 {
-  "_note": "Pointers only. No skill text is copied. Licence and last push date were read from GitHub on the checked date. Descriptions are written for this repo; most come from each skill's own short description, not from a full read.",
+  "_note": "Catalog of published skills. skills/vendor.json lists the ones whose text this repo copies. Licence and last push date were read from GitHub on the checked date. Descriptions are written for this repo; most come from each skill's own short description, not from a full read.",
   "checked": "2026-11-27",
   "skills": [
     {

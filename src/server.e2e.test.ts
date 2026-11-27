@@ -18,7 +18,7 @@ describe("MCP server over stdio", () => {
     const client = new Client({ name: "test", version: "0" });
     await client.connect(transport);
     const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-    expect(tools).toEqual(["check_tokens", "get_entry", "get_palette", "search_entries", "usage_report"]);
+    expect(tools).toEqual(["check_tokens", "get_entry", "get_palette", "read_skill", "route_brief", "search_entries", "usage_report"]);
     const res = (await client.callTool({ name: "search_entries", arguments: { query: "pixel retro" } })) as { content: Array<{ text: string }> };
     const body = JSON.parse(res.content[0]!.text);
     expect(body.cards[0].slug).toMatch(/pixel-retro/);
