@@ -41,6 +41,11 @@ A source gives entries to the core. See `src/sources/README.md`.
 - `src/sources/animejs/` describes 15 parts of Anime.js. The package is a dependency. No code is copied.
   For these entries, the `readme` level returns the real `.d.ts` signatures from the installed package.
   It also returns the shared option types that those files use, with their comments.
+- `src/sources/pxlkit/` describes 22 React components of the Pxlkit UI kit. The package is a dependency.
+  For these entries, the `readme` level returns the prop interface, the shared types and the accessibility notes.
+  It reads them from the installed package. It serves no icons.
+  These components need React and a Tailwind CSS v4 build step, so the replay demo does not render them.
+  `preview/` renders them with Vite (`pnpm preview`). It shows the screen from run 7 with the agent's code unchanged, and a component gallery.
 
 An entry whose slug differs from its import path shows an `import` field on its cards.
 
@@ -72,7 +77,9 @@ Add briefs that someone writes without the entries open.
 
 ## Not built yet
 
-- Exact token counts through the Claude `count_tokens` endpoint (needs an API key).
+- Measured token counts in the results. `pnpm eval:count` is ready, but it has not run with a real key.
+  OpenRouter documents no count endpoint, so the script sends small paid requests and reads the input tokens.
+  It does not call the numbers exact.
 - An HTTP front door.
 - Manifest v2.
 

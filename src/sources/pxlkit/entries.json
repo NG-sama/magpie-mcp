@@ -1,0 +1,478 @@
+{
+  "_note": "Descriptions and tags are written for this repo. Prop types and accessibility notes are read from the installed package at request time.",
+  "package": "@pxlkit/ui-kit",
+  "version": "2.2.0",
+  "entries": [
+    {
+      "slug": "pxlkit-button",
+      "name": "Pxlkit PixelButton",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelButton",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Button with 7 color tones, 4 variants, a loading state and a link form. React component.",
+      "tags": [
+        "react",
+        "component",
+        "button",
+        "cta",
+        "action",
+        "loading",
+        "form"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-card",
+      "name": "Pxlkit PixelCard",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelCard",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Content card container for grouping related items. React component.",
+      "tags": [
+        "react",
+        "component",
+        "card",
+        "panel",
+        "container",
+        "surface"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-stat-card",
+      "name": "Pxlkit PixelStatCard",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelStatCard",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Card that shows one headline number with a label, for dashboards. React component.",
+      "tags": [
+        "react",
+        "component",
+        "stat",
+        "metric",
+        "kpi",
+        "balance",
+        "dashboard",
+        "savings"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-progress",
+      "name": "Pxlkit PixelProgress",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelProgress",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Progress bar for a known or unknown amount of work. Drawn as 10 blocks on the pixel surface. React component.",
+      "tags": [
+        "react",
+        "component",
+        "progress",
+        "goal",
+        "loading",
+        "meter",
+        "savings"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-skeleton",
+      "name": "Pxlkit PixelSkeleton",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelSkeleton",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Placeholder shapes to show while content loads. React component.",
+      "tags": [
+        "react",
+        "component",
+        "skeleton",
+        "loading",
+        "placeholder"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-empty-state",
+      "name": "Pxlkit PixelEmptyState",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelEmptyState",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Message block for a screen or list that has no data yet. React component.",
+      "tags": [
+        "react",
+        "component",
+        "empty",
+        "onboarding",
+        "zero-state",
+        "first-run"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-alert",
+      "name": "Pxlkit PixelAlert",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelAlert",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Inline message for success, warning or error feedback. React component.",
+      "tags": [
+        "react",
+        "component",
+        "alert",
+        "error",
+        "warning",
+        "feedback",
+        "message"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-toast",
+      "name": "Pxlkit PixelToast",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelToast",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Short notification that appears over the page. React component.",
+      "tags": [
+        "react",
+        "component",
+        "toast",
+        "notification",
+        "snackbar",
+        "feedback"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-input",
+      "name": "Pxlkit PixelInput",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelInput",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Text field with a label and error text. React component.",
+      "tags": [
+        "react",
+        "component",
+        "input",
+        "form",
+        "text-field",
+        "validation"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-otp-input",
+      "name": "Pxlkit PixelOTPInput",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelOTPInput",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Row of boxes to type a one-time code. React component.",
+      "tags": [
+        "react",
+        "component",
+        "otp",
+        "code",
+        "verification",
+        "login",
+        "security",
+        "authentication"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-number-input",
+      "name": "Pxlkit PixelNumberInput",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelNumberInput",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Number field with step controls, for amounts and counts. React component.",
+      "tags": [
+        "react",
+        "component",
+        "number",
+        "amount",
+        "money",
+        "stepper-field",
+        "form"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-switch",
+      "name": "Pxlkit PixelSwitch",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelSwitch",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "On and off toggle for a single setting. React component.",
+      "tags": [
+        "react",
+        "component",
+        "switch",
+        "toggle",
+        "setting",
+        "preference"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-segmented",
+      "name": "Pxlkit PixelSegmented",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelSegmented",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Row of options where exactly one is selected. React component.",
+      "tags": [
+        "react",
+        "component",
+        "segmented",
+        "filter",
+        "toggle-group",
+        "period"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-tabs",
+      "name": "Pxlkit PixelTabs",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelTabs",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Tabbed panels that switch between views in place. React component.",
+      "tags": [
+        "react",
+        "component",
+        "tabs",
+        "navigation",
+        "views"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-stepper",
+      "name": "Pxlkit PixelStepper",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelStepper",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Shows the steps of a multi-step flow and which step is current. React component.",
+      "tags": [
+        "react",
+        "component",
+        "stepper",
+        "wizard",
+        "onboarding",
+        "flow",
+        "steps"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-modal",
+      "name": "Pxlkit PixelModal",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelModal",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Dialog over the page that traps focus until it closes. React component.",
+      "tags": [
+        "react",
+        "component",
+        "modal",
+        "dialog",
+        "overlay",
+        "confirm"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-sheet",
+      "name": "Pxlkit PixelSheet",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelSheet",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Panel that slides in from an edge of the screen. React component.",
+      "tags": [
+        "react",
+        "component",
+        "sheet",
+        "drawer",
+        "bottom-sheet",
+        "mobile",
+        "overlay"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-tooltip",
+      "name": "Pxlkit PixelTooltip",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelTooltip",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Small hint that appears next to a control. React component.",
+      "tags": [
+        "react",
+        "component",
+        "tooltip",
+        "hint",
+        "help"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-timeline",
+      "name": "Pxlkit PixelTimeline",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelTimeline",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Vertical list of events in time order. React component.",
+      "tags": [
+        "react",
+        "component",
+        "history",
+        "activity",
+        "events",
+        "transactions"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-sparkline",
+      "name": "Pxlkit PixelSparkline",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelSparkline",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Very small line chart without axes, to show a trend. React component.",
+      "tags": [
+        "react",
+        "component",
+        "sparkline",
+        "chart",
+        "trend",
+        "data",
+        "dashboard"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-typewriter",
+      "name": "Pxlkit PixelTypewriter",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelTypewriter",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Text that appears one character at a time. React component.",
+      "tags": [
+        "react",
+        "component",
+        "typewriter",
+        "text-effect",
+        "headline",
+        "animation"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    },
+    {
+      "slug": "pxlkit-fade-in",
+      "name": "Pxlkit PixelFadeIn",
+      "category": "module",
+      "type": "react-component",
+      "exportName": "PixelFadeIn",
+      "importPath": "@pxlkit/ui-kit",
+      "description": "Wrapper that fades its children into view. React component.",
+      "tags": [
+        "react",
+        "component",
+        "fade-in",
+        "entrance",
+        "reveal",
+        "transition",
+        "animation"
+      ],
+      "aesthetic": [
+        "pixel",
+        "retro"
+      ]
+    }
+  ]
+}

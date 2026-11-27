@@ -1,0 +1,11 @@
+/* Pxlkit's stylesheet brings Tailwind CSS v4 itself. */
+@import "@pxlkit/ui-kit/styles.css";
+
+/* The kit styles the components, not the page. */
+@layer base {
+  body {
+    background-color: var(--color-retro-bg);
+    color: var(--color-retro-text);
+    font-family: var(--font-sans);
+  }
+}
