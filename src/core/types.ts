@@ -25,6 +25,8 @@ export interface Entry {
   source: EntrySource;
   /** Import path for entries that ship as a package. */
   importPath?: string;
+  /** The named export to import, when importPath holds many components. */
+  exportName?: string;
   /** Folder or file path (relative to the registry root) for entries that live in this repo. */
   path?: string;
   /** The source that gave this entry. Set by the core. */
@@ -35,6 +37,8 @@ export interface Entry {
 export interface SourceAdapter {
   id: string;
   load(): Promise<Entry[]>;
+  /** Optional. Builds the whole readme text. Use it when one doc file covers many entries. */
+  readme?(entry: Entry): Promise<string>;
   /** Optional. Files that document the entry's real API, for example the .d.ts files of a package. */
   docFiles?(entry: Entry): Promise<string[]>;
   /** Optional. Extra text that the doc files refer to, for example shared types with their comments. */

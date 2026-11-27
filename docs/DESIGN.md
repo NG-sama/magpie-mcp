@@ -41,6 +41,10 @@ A source gives entries to the core. See `src/sources/README.md`.
 - `src/sources/animejs/` describes 15 parts of Anime.js. The package is a dependency. No code is copied.
   For these entries, the `readme` level returns the real `.d.ts` signatures from the installed package.
   It also returns the shared option types that those files use, with their comments.
+- `src/sources/pxlkit/` describes 22 React components of the Pxlkit UI kit. The package is a dependency.
+  For these entries, the `readme` level returns the prop interface, the shared types and the accessibility notes.
+  It reads them from the installed package. It serves no icons.
+  These components need React and a Tailwind CSS v4 build step, so the replay demo cannot render them yet.
 
 An entry whose slug differs from its import path shows an `import` field on its cards.
 

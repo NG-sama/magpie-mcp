@@ -53,6 +53,10 @@ const md = [
   "",
 ].join("\n");
 await writeFile(path.join(ROOT, "eval/results.md"), md);
-await writeFile(path.join(ROOT, "demo/baseline.json"), JSON.stringify({ entries: all.length, baselineTokens, tokenNote: summary.tokenNote }, null, 2));
+// The demo compares its recorded runs with the catalog size at recording time.
+// Write a new baseline only when you record new runs: pnpm eval --write-baseline
+if (process.argv.includes("--write-baseline")) {
+  await writeFile(path.join(ROOT, "demo/baseline.json"), JSON.stringify({ entries: all.length, baselineTokens, tokenNote: summary.tokenNote }, null, 2));
+}
 await writeFile(path.join(ROOT, "eval/results.json"), JSON.stringify({ summary, rows }, null, 2));
 console.log(md);

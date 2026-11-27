@@ -3,10 +3,11 @@
 An MCP server that serves a design toolkit to agents.
 It has token-budgeted answers, a file cache, a rate limit, a usage log and an eval set.
 
-It serves 2 sources through 1 interface:
+It serves 3 sources through 1 interface:
 
 - `sample-registry/`: 12 styles, modules and palettes that the owner wrote.
 - `src/sources/animejs/`: 15 parts of [Anime.js](https://github.com/juliangarnier/anime) (MIT), pulled as an npm package.
+- `src/sources/pxlkit/`: 22 React components of the [Pxlkit UI kit](https://github.com/joangeldelarosa/pxlkit) (MIT code), pulled as an npm package. Components only, no icons. They need React and Tailwind CSS v4.
 
 Status: the core, 5 tools and a replay demo page work. 6 real agent runs are in `demo/traces/`. Run `pnpm demo` and open http://127.0.0.1:8780/demo/. See `docs/DESIGN.md`.
 
@@ -25,7 +26,7 @@ Status: the core, 5 tools and a replay demo page work. 6 real agent runs are in 
 - `pnpm install`
 - `pnpm dev` runs the server on stdio.
 - `pnpm typecheck`
-- `pnpm test` (28 tests, including one that starts the real server over stdio)
+- `pnpm test` (32 tests, including one that starts the real server over stdio)
 - `pnpm eval` writes `eval/results.md`
 
 ## What the recorded runs showed
@@ -45,10 +46,17 @@ I ran `claude -p` against the server 4 times with design briefs. The traces are 
 
 Runs 3 and 4 stay in the demo as they happened, with their errors.
 
+- **Run 7 (pxlkit, not in the demo):** a brief for a React code-entry screen. The agent read the readme of 4 pxlkit entries and wrote 1 TSX file.
+  The file passes `tsc --strict` against the installed package. A made-up prop value fails the same check.
+  A server-side render outputs the 6 code inputs, the progress bar and the button. Nobody has checked how it looks.
+
 Each run cost about $0.07 to $0.14 (the run's own `total_cost_usd`).
 
 ## Eval (draft labels)
 
-On 23 briefs, the tools use about 509 tokens per brief. Reading the whole catalog costs about 4,632.
-The right entry is in the top 3 for 23 of 23 briefs.
+On 23 briefs, the tools use about 563 tokens per brief (mean). Reading the whole catalog of 49 entries costs about 8,103.
+The right entry is in the top 3 for 23 of 23 briefs. MRR is 0.93. MRR shows how near the top the right entry ranks; 1.0 is best.
+Before the pxlkit source, MRR was 0.96. In brief `b16`, a pxlkit stat card now ranks above the expected entry.
+No brief tests the pxlkit entries yet.
+The 6 recorded runs and the demo's token meter use the older catalog of 27 entries.
 **Treat this as a draft:** Claude wrote 20 labels after it read the entries, and tuned the search on 1 of the others. Token counts are bytes / 4 estimates.

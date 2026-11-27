@@ -23,6 +23,7 @@
   "type": "module",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@pxlkit/ui-kit": "2.2.0",
     "animejs": "^4.5.0",
     "lru-cache": "^11.5.3",
     "minisearch": "^7.2.0",
