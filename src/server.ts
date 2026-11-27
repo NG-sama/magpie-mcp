@@ -21,11 +21,11 @@ export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer 
   server.registerTool(
     "search_entries",
     {
-      description: "Find styles, modules and palettes. Returns short cards, best first. Costs few tokens. Use get_entry for more.",
+      description: "Find styles, modules and palettes. Set category to 'rule' for short CSS and UI rules, or 'skill' for design skills that others publish. Without a category, rules and skills are left out. Returns short cards, best first. get_entry's card says when to use and when to avoid an entry.",
       inputSchema: {
         query: z.string().min(1).describe("Words about the look or the job, for example 'calm dark glass dashboard'"),
-        category: z.enum(["style", "module", "palette"]).optional(),
-        source: z.string().optional().describe("'sample' or 'animejs'"),
+        category: z.enum(["style", "module", "palette", "rule", "skill"]).optional(),
+        source: z.string().optional().describe("'sample', 'animejs', 'pxlkit', 'rules' or 'skills'"),
         max_tokens: z.number().int().min(50).max(4000).optional().describe("Budget for the answer. Default 400."),
       },
     },

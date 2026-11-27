@@ -26,7 +26,7 @@ Status: the core, 5 tools and a replay demo page work. 6 real agent runs are in 
 - `pnpm install`
 - `pnpm dev` runs the server on stdio.
 - `pnpm typecheck`
-- `pnpm test` (36 tests, including one that starts the real server over stdio)
+- `pnpm test` (42 tests, including one that starts the real server over stdio)
 - `pnpm eval` writes `eval/results.md` (token counts are estimates)
 - `pnpm eval:count` measures the same texts through OpenRouter and writes `eval/counts.md`. It costs money.
   Put `OPENROUTER_API_KEY=...` in `.env` (Git ignores it). Set a spending limit on the key. Without a key, the command only shows its plan.
@@ -58,9 +58,10 @@ Each run cost about $0.07 to $0.14 (the run's own `total_cost_usd`).
 
 ## Eval (draft labels)
 
-On 23 briefs, the tools use about 563 tokens per brief (mean). Reading the whole catalog of 49 entries costs about 8,103.
-The right entry is in the top 3 for 23 of 23 briefs. MRR is 0.93. MRR shows how near the top the right entry ranks; 1.0 is best.
-Before the pxlkit source, MRR was 0.96. In brief `b16`, a pxlkit stat card now ranks above the expected entry.
-No brief tests the pxlkit entries yet.
+On 23 briefs, the tools use about 744 tokens per brief (mean). Reading all 49 design elements costs about 10,082.
+The right entry is in the top 3 for 23 of 23 briefs. MRR is 0.96. MRR shows how near the top the right entry ranks; 1.0 is best.
+Usage metadata made both numbers larger: cards now say when to use and avoid an entry (563 to 744 tokens).
+MRR rose from 0.93. That is weak evidence, because Claude wrote the `use` text after it had seen the briefs.
+No brief tests the pxlkit entries, the rules or the skills.
 The 6 recorded runs and the demo's token meter use the older catalog of 27 entries.
 **Treat this as a draft:** Claude wrote 20 labels after it read the entries, and tuned the search on 1 of the others. Token counts are bytes / 4 estimates.

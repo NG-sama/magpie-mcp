@@ -1,0 +1,364 @@
+{
+  "_note": "DRAFT. Claude wrote this from the entry descriptions. The owner must review it. The server merges it into entries by slug.",
+  "entries": {
+    "aurora-glass": {
+      "useWhen": "The page needs depth and a soft, colorful background, such as a welcome screen or a status page.",
+      "avoidWhen": "The page is a dense table or long text, or must run on slow devices where blur is costly.",
+      "pairsWith": [
+        "aurora-glass-day",
+        "aurora-glass-night",
+        "animejs-animate"
+      ]
+    },
+    "noir-glass": {
+      "useWhen": "A calm dark product UI or dashboard.",
+      "avoidWhen": "The product needs a light theme.",
+      "pairsWith": [
+        "noir-glass-dusk",
+        "noir-glass-midnight",
+        "noir-glass-void",
+        "ui-kit"
+      ]
+    },
+    "pixel-retro": {
+      "useWhen": "A playful, game-like or arcade look.",
+      "avoidWhen": "The screen handles serious money or legal decisions and must feel sober.",
+      "pairsWith": [
+        "pixel-retro-light",
+        "pixel-retro-dark"
+      ]
+    },
+    "aurora-glass-day": {
+      "useWhen": "Light mode of the aurora-glass style.",
+      "avoidWhen": "You need a dark screen.",
+      "pairsWith": [
+        "aurora-glass",
+        "aurora-glass-night"
+      ]
+    },
+    "aurora-glass-night": {
+      "useWhen": "Dark mode of the aurora-glass style.",
+      "avoidWhen": "You need a light screen.",
+      "pairsWith": [
+        "aurora-glass",
+        "aurora-glass-day"
+      ]
+    },
+    "noir-glass-dusk": {
+      "useWhen": "Colors for noir-glass when you want the lightest dark shade.",
+      "avoidWhen": "You need a light theme.",
+      "pairsWith": [
+        "noir-glass"
+      ]
+    },
+    "noir-glass-midnight": {
+      "useWhen": "Colors for noir-glass when you want a navy-black middle shade.",
+      "avoidWhen": "You need a light theme.",
+      "pairsWith": [
+        "noir-glass"
+      ]
+    },
+    "noir-glass-void": {
+      "useWhen": "Colors for noir-glass when you want the highest contrast.",
+      "avoidWhen": "A softer dark shade is enough, or you need a light theme.",
+      "pairsWith": [
+        "noir-glass"
+      ]
+    },
+    "pixel-retro-light": {
+      "useWhen": "Light mode of the pixel-retro style.",
+      "avoidWhen": "You need a dark screen.",
+      "pairsWith": [
+        "pixel-retro",
+        "pixel-retro-dark"
+      ]
+    },
+    "pixel-retro-dark": {
+      "useWhen": "Dark mode of the pixel-retro style.",
+      "avoidWhen": "You need a light screen.",
+      "pairsWith": [
+        "pixel-retro",
+        "pixel-retro-light"
+      ]
+    },
+    "ui-kit": {
+      "useWhen": "Plain HTML needs buttons, form fields, tabs or a dialog that follow CSS variables.",
+      "avoidWhen": "The project is React and already has a component library.",
+      "pairsWith": [
+        "noir-glass"
+      ]
+    },
+    "magpie-mascot": {
+      "useWhen": "A playful moment, such as an empty state or a finished task.",
+      "avoidWhen": "The screen is about errors, money loss or security, or motion would distract.",
+      "pairsWith": []
+    },
+    "animejs-animate": {
+      "useWhen": "One element or a group needs an entrance, a fade or a property change.",
+      "avoidWhen": "A CSS transition can do the whole job.",
+      "pairsWith": [
+        "animejs-timeline",
+        "animejs-easings-spring"
+      ]
+    },
+    "animejs-timeline": {
+      "useWhen": "Several animations must run in a set order.",
+      "avoidWhen": "There is only one animation.",
+      "pairsWith": [
+        "animejs-animate"
+      ]
+    },
+    "animejs-timer": {
+      "useWhen": "Code must run on the animation clock without animating a target.",
+      "avoidWhen": "You animate an element. Use animate.",
+      "pairsWith": [
+        "animejs-animate"
+      ]
+    },
+    "animejs-animatable": {
+      "useWhen": "A value changes many times, such as a position that follows the pointer.",
+      "avoidWhen": "The value changes once.",
+      "pairsWith": [
+        "animejs-draggable"
+      ]
+    },
+    "animejs-draggable": {
+      "useWhen": "The user drags a card, slider or handle.",
+      "avoidWhen": "The action also needs to work without dragging and you add no other control.",
+      "pairsWith": [
+        "animejs-easings-spring"
+      ]
+    },
+    "animejs-scope": {
+      "useWhen": "Animations belong to a component that mounts and unmounts.",
+      "avoidWhen": "A static page with a few animations.",
+      "pairsWith": [
+        "animejs-animate"
+      ]
+    },
+    "animejs-engine": {
+      "useWhen": "You must change a global animation setting.",
+      "avoidWhen": "You only animate elements.",
+      "pairsWith": []
+    },
+    "animejs-events": {
+      "useWhen": "An animation must start or follow an event that these helpers cover.",
+      "avoidWhen": "A plain DOM event listener is enough.",
+      "pairsWith": [
+        "animejs-animate"
+      ]
+    },
+    "animejs-layout": {
+      "useWhen": "Items move to new positions, such as a re-sorted list or a growing card.",
+      "avoidWhen": "Nothing changes its position or size.",
+      "pairsWith": [
+        "animejs-timeline"
+      ]
+    },
+    "animejs-easings-spring": {
+      "useWhen": "Motion should feel physical, with a little overshoot.",
+      "avoidWhen": "The element carries important numbers that must not appear to bounce.",
+      "pairsWith": [
+        "animejs-animate"
+      ]
+    },
+    "animejs-utils": {
+      "useWhen": "Animation code needs small helper functions.",
+      "avoidWhen": "Plain JavaScript is clearer.",
+      "pairsWith": []
+    },
+    "animejs-svg": {
+      "useWhen": "A logo or icon draws itself, a shape morphs, or an item follows a path.",
+      "avoidWhen": "The image is not SVG.",
+      "pairsWith": [
+        "animejs-timeline",
+        "animejs-text"
+      ]
+    },
+    "animejs-text": {
+      "useWhen": "A short headline scrambles or enters letter by letter.",
+      "avoidWhen": "The text is long, or the user must read it at once.",
+      "pairsWith": [
+        "animejs-animate",
+        "animejs-svg"
+      ]
+    },
+    "animejs-waapi": {
+      "useWhen": "You want the browser's own animation engine to run simple animations.",
+      "avoidWhen": "You need a feature that the browser engine does not offer.",
+      "pairsWith": [
+        "animejs-animate"
+      ]
+    },
+    "animejs-three": {
+      "useWhen": "A Three.js scene needs animation.",
+      "avoidWhen": "The page has no 3D scene.",
+      "pairsWith": [
+        "animejs-animate"
+      ]
+    },
+    "pxlkit-button": {
+      "useWhen": "The user starts an action, such as submit or confirm.",
+      "avoidWhen": "The control only moves to another page and should look like a link.",
+      "pairsWith": [
+        "pxlkit-input"
+      ]
+    },
+    "pxlkit-card": {
+      "useWhen": "Related content needs one container.",
+      "avoidWhen": "Every item on the page would sit in its own card.",
+      "pairsWith": [
+        "pxlkit-stat-card",
+        "pxlkit-sparkline"
+      ]
+    },
+    "pxlkit-stat-card": {
+      "useWhen": "One headline number matters, such as a balance or a total.",
+      "avoidWhen": "The user must compare many numbers. Use a table.",
+      "pairsWith": [
+        "pxlkit-sparkline",
+        "pxlkit-card"
+      ]
+    },
+    "pxlkit-progress": {
+      "useWhen": "Show how far a goal or a multi-step task has come.",
+      "avoidWhen": "The steps have names that the user must see. Use the stepper.",
+      "pairsWith": [
+        "pxlkit-stepper"
+      ]
+    },
+    "pxlkit-skeleton": {
+      "useWhen": "Content is loading and its shape is known.",
+      "avoidWhen": "The wait is for an action the user started. Show the button's loading state.",
+      "pairsWith": [
+        "pxlkit-card"
+      ]
+    },
+    "pxlkit-empty-state": {
+      "useWhen": "A list or screen has no data yet.",
+      "avoidWhen": "The data failed to load. Show an alert.",
+      "pairsWith": [
+        "pxlkit-button"
+      ]
+    },
+    "pxlkit-alert": {
+      "useWhen": "A message must stay visible next to the thing it describes.",
+      "avoidWhen": "The message is a short confirmation. Use the toast.",
+      "pairsWith": [
+        "pxlkit-input",
+        "pxlkit-button"
+      ]
+    },
+    "pxlkit-toast": {
+      "useWhen": "Confirm a finished action without stopping the user.",
+      "avoidWhen": "The user must act on the message, or must not miss it.",
+      "pairsWith": [
+        "pxlkit-button"
+      ]
+    },
+    "pxlkit-input": {
+      "useWhen": "The user types one line of text.",
+      "avoidWhen": "The value is a one-time code or an amount. Use the special input.",
+      "pairsWith": [
+        "pxlkit-button",
+        "pxlkit-alert"
+      ]
+    },
+    "pxlkit-otp-input": {
+      "useWhen": "The user types a one-time code.",
+      "avoidWhen": "The value is a password or free text.",
+      "pairsWith": [
+        "pxlkit-button",
+        "pxlkit-alert",
+        "pxlkit-progress"
+      ]
+    },
+    "pxlkit-number-input": {
+      "useWhen": "The user enters an amount or a count within limits.",
+      "avoidWhen": "The value is a code, phone number or card number.",
+      "pairsWith": [
+        "pxlkit-button"
+      ]
+    },
+    "pxlkit-switch": {
+      "useWhen": "A setting turns on or off at once.",
+      "avoidWhen": "The change needs a submit step. Use a checkbox.",
+      "pairsWith": [
+        "pxlkit-card"
+      ]
+    },
+    "pxlkit-segmented": {
+      "useWhen": "The user picks 1 of a few short options, such as a time period.",
+      "avoidWhen": "There are many options or the labels are long.",
+      "pairsWith": [
+        "pxlkit-sparkline"
+      ]
+    },
+    "pxlkit-tabs": {
+      "useWhen": "Several views of the same subject share one place.",
+      "avoidWhen": "The user must see the views side by side.",
+      "pairsWith": [
+        "pxlkit-card"
+      ]
+    },
+    "pxlkit-stepper": {
+      "useWhen": "A flow has named steps and the user needs to see the current one.",
+      "avoidWhen": "The task has one step.",
+      "pairsWith": [
+        "pxlkit-progress",
+        "pxlkit-button"
+      ]
+    },
+    "pxlkit-modal": {
+      "useWhen": "The user must decide before going on.",
+      "avoidWhen": "The content is long or the message is not important.",
+      "pairsWith": [
+        "pxlkit-button",
+        "pxlkit-toast"
+      ]
+    },
+    "pxlkit-sheet": {
+      "useWhen": "A side or bottom panel holds details or actions, mostly on small screens.",
+      "avoidWhen": "A short yes or no question. Use the modal.",
+      "pairsWith": [
+        "pxlkit-button"
+      ]
+    },
+    "pxlkit-tooltip": {
+      "useWhen": "A control needs a short hint.",
+      "avoidWhen": "The information is required, or users are mainly on touch screens.",
+      "pairsWith": [
+        "pxlkit-button"
+      ]
+    },
+    "pxlkit-timeline": {
+      "useWhen": "Show events in time order, such as account activity.",
+      "avoidWhen": "The user must sort or filter the items. Use a table.",
+      "pairsWith": [
+        "pxlkit-card"
+      ]
+    },
+    "pxlkit-sparkline": {
+      "useWhen": "Show the direction of a trend in a small space.",
+      "avoidWhen": "The user must read exact values or axes.",
+      "pairsWith": [
+        "pxlkit-stat-card",
+        "pxlkit-card"
+      ]
+    },
+    "pxlkit-typewriter": {
+      "useWhen": "One short headline may appear letter by letter.",
+      "avoidWhen": "The text carries information the user needs at once.",
+      "pairsWith": [
+        "pxlkit-fade-in"
+      ]
+    },
+    "pxlkit-fade-in": {
+      "useWhen": "Content enters the page once.",
+      "avoidWhen": "The element updates often.",
+      "pairsWith": [
+        "pxlkit-card"
+      ]
+    }
+  }
+}

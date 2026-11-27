@@ -2,10 +2,10 @@
   "summary": {
     "briefs": 23,
     "passAt3": 1,
-    "mrr": 0.9347826086956522,
-    "tokensMean": 563,
-    "tokensP95": 640,
-    "baselineTokens": 8103,
+    "mrr": 0.9565217391304348,
+    "tokensMean": 744,
+    "tokensP95": 798,
+    "baselineTokens": 10082,
     "entries": 49,
     "tokenNote": "bytes / 4 estimate, not an exact count"
   },
@@ -14,11 +14,11 @@
       "id": "b01",
       "pass": true,
       "recall3": 1,
-      "rr": 0.5,
-      "tokens": 608,
+      "rr": 1,
+      "tokens": 784,
       "top3": [
-        "aurora-glass",
         "noir-glass",
+        "aurora-glass",
         "aurora-glass-night"
       ]
     },
@@ -27,7 +27,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 593,
+      "tokens": 775,
       "top3": [
         "aurora-glass",
         "aurora-glass-day",
@@ -39,7 +39,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 578,
+      "tokens": 734,
       "top3": [
         "pixel-retro",
         "noir-glass",
@@ -51,7 +51,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 680,
+      "tokens": 773,
       "top3": [
         "pixel-retro-light",
         "pixel-retro-dark",
@@ -63,7 +63,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 630,
+      "tokens": 790,
       "top3": [
         "noir-glass-void",
         "pixel-retro-dark",
@@ -75,11 +75,11 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 603,
+      "tokens": 767,
       "top3": [
         "aurora-glass-night",
         "aurora-glass",
-        "pixel-retro-dark"
+        "noir-glass-midnight"
       ]
     },
     {
@@ -87,11 +87,11 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 589,
+      "tokens": 800,
       "top3": [
         "ui-kit",
         "aurora-glass",
-        "animejs-scope"
+        "pxlkit-modal"
       ]
     },
     {
@@ -99,7 +99,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 640,
+      "tokens": 787,
       "top3": [
         "magpie-mascot",
         "pxlkit-sheet",
@@ -111,11 +111,11 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 570,
+      "tokens": 728,
       "top3": [
         "animejs-svg",
-        "pxlkit-sparkline",
-        "animejs-text"
+        "pxlkit-input",
+        "pxlkit-tabs"
       ]
     },
     {
@@ -123,7 +123,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 568,
+      "tokens": 769,
       "top3": [
         "animejs-timeline",
         "animejs-timer",
@@ -135,7 +135,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 390,
+      "tokens": 755,
       "top3": [
         "animejs-draggable",
         "pxlkit-card",
@@ -147,7 +147,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 566,
+      "tokens": 729,
       "top3": [
         "animejs-text",
         "pxlkit-typewriter",
@@ -159,11 +159,11 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 601,
+      "tokens": 769,
       "top3": [
         "animejs-easings-spring",
-        "animejs-svg",
-        "pixel-retro"
+        "pxlkit-button",
+        "magpie-mascot"
       ]
     },
     {
@@ -171,7 +171,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 581,
+      "tokens": 731,
       "top3": [
         "animejs-three",
         "animejs-animate",
@@ -183,9 +183,10 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 242,
+      "tokens": 499,
       "top3": [
         "animejs-svg",
+        "animejs-layout",
         "magpie-mascot"
       ]
     },
@@ -194,10 +195,10 @@
       "pass": true,
       "recall3": 0.6666666666666666,
       "rr": 0.5,
-      "tokens": 625,
+      "tokens": 798,
       "top3": [
         "pxlkit-stat-card",
-        "aurora-glass",
+        "noir-glass",
         "animejs-animate"
       ]
     },
@@ -206,11 +207,11 @@
       "pass": true,
       "recall3": 0.6666666666666666,
       "rr": 0.5,
-      "tokens": 667,
+      "tokens": 801,
       "top3": [
         "noir-glass",
-        "noir-glass-void",
-        "noir-glass-midnight"
+        "noir-glass-dusk",
+        "noir-glass-void"
       ]
     },
     {
@@ -218,7 +219,7 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 612,
+      "tokens": 746,
       "top3": [
         "animejs-scope",
         "animejs-engine",
@@ -230,11 +231,11 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 501,
+      "tokens": 778,
       "top3": [
         "animejs-layout",
         "animejs-animate",
-        "pxlkit-toast"
+        "animejs-animatable"
       ]
     },
     {
@@ -242,11 +243,11 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 572,
+      "tokens": 721,
       "top3": [
         "animejs-waapi",
         "animejs-timeline",
-        "animejs-engine"
+        "animejs-scope"
       ]
     },
     {
@@ -254,7 +255,7 @@
       "pass": true,
       "recall3": 0.5,
       "rr": 1,
-      "tokens": 464,
+      "tokens": 704,
       "top3": [
         "animejs-animate",
         "pxlkit-fade-in",
@@ -266,10 +267,10 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 447,
+      "tokens": 641,
       "top3": [
-        "aurora-glass",
         "noir-glass",
+        "aurora-glass",
         "pixel-retro"
       ]
     },
@@ -278,11 +279,11 @@
       "pass": true,
       "recall3": 1,
       "rr": 1,
-      "tokens": 615,
+      "tokens": 739,
       "top3": [
         "aurora-glass-night",
-        "noir-glass-void",
-        "noir-glass-dusk"
+        "noir-glass-dusk",
+        "noir-glass-void"
       ]
     }
   ]

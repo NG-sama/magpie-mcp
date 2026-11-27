@@ -1,3 +1,4 @@
+import { SKILL_CAUTION } from "../sources/skills/index.js";
 import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fitToBudget, truncateToBudget } from "./budget.js";
@@ -82,7 +83,12 @@ export class MagpieCore {
       let body: unknown;
       let cacheHit = false;
       if (detail === "card") {
-        body = { slug: e.slug, name: e.name, category: e.category, summary: e.description.slice(0, 200), source: e.source.origin, license: e.source.license ?? "not set", ...(e.importPath ? { import: e.importPath } : {}) };
+        body = {
+          slug: e.slug, name: e.name, category: e.category, ...(e.type ? { type: e.type } : {}), summary: e.description.slice(0, 200),
+          use_when: e.useWhen, avoid_when: e.avoidWhen, ...(e.pairsWith?.length ? { pairs_with: e.pairsWith } : {}),
+          source: e.source.origin, license: e.source.license ?? "not set", ...(e.importPath ? { import: e.importPath } : {}),
+          ...(e.category === "skill" ? { caution: SKILL_CAUTION } : {}),
+        };
       } else if (detail === "manifest") {
         const { colors: _c, ...rest } = e;
         body = rest;

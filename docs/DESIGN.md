@@ -49,6 +49,15 @@ A source gives entries to the core. See `src/sources/README.md`.
 
 An entry whose slug differs from its import path shows an `import` field on its cards.
 
+## Usage metadata, rules and skills
+
+- `src/metadata/usage.json` says for each of the 49 design elements when to use it, when to avoid it and what pairs with it.
+  The core merges it by slug. An unknown slug stops the server, so the file cannot go stale without notice. The text is a draft.
+- `get_entry` at the `card` level shows this guidance and the entry's type.
+- Rules (`category: "rule"`) are 22 short CSS and UI rules. An agent fetches only the rules that fit.
+- Skills (`category: "skill"`) are 13 design skills that other people publish.
+- A search with no category leaves out rules and skills, so they do not crowd out design elements.
+
 ## Lessons from 6 recorded agent runs
 
 The traces are in `demo/traces/`. The README lists the findings.

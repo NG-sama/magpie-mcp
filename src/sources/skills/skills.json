@@ -1,0 +1,274 @@
+{
+  "_note": "Pointers only. No skill text is copied. Licence and last push date were read from GitHub on the checked date. Descriptions are written for this repo; most come from each skill's own short description, not from a full read.",
+  "checked": "2026-11-27",
+  "skills": [
+    {
+      "slug": "skill-frontend-design",
+      "name": "frontend-design (Anthropic)",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Guidance for a distinct visual direction instead of template defaults.",
+      "tags": [
+        "skill",
+        "direction",
+        "typography",
+        "aesthetic"
+      ],
+      "useWhen": "Start a new UI or reshape one.",
+      "avoidWhen": "A small fix inside an existing design system.",
+      "pairsWith": [],
+      "repo": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0",
+      "pushed": "2026-11-16"
+    },
+    {
+      "slug": "skill-emil-design-eng",
+      "name": "emil-design-eng (Emil Kowalski)",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Polish and motion guidance: easing, timing, press states and small details.",
+      "tags": [
+        "skill",
+        "motion",
+        "animation",
+        "polish"
+      ],
+      "useWhen": "Build or review how a component feels in use.",
+      "avoidWhen": "Information architecture or content work.",
+      "pairsWith": [
+        "skill-make-interfaces-feel-better"
+      ],
+      "repo": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "pushed": "2026-11-15",
+      "install": "npx skills@latest add emilkowalski/skills --skill emil-design-eng"
+    },
+    {
+      "slug": "skill-make-interfaces-feel-better",
+      "name": "make-interfaces-feel-better",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Small design engineering details: radius, alignment, shadows, hit areas and enter or exit motion.",
+      "tags": [
+        "skill",
+        "polish",
+        "radius",
+        "shadow",
+        "hit-area",
+        "review"
+      ],
+      "useWhen": "Polish or review a working interface.",
+      "avoidWhen": "You still need an overall visual direction.",
+      "pairsWith": [
+        "skill-emil-design-eng"
+      ],
+      "repo": "https://github.com/jakubkrehel/make-interfaces-feel-better",
+      "license": "MIT",
+      "pushed": "2026-11-18",
+      "install": "npx skills add jakubkrehel/make-interfaces-feel-better"
+    },
+    {
+      "slug": "skill-taste",
+      "name": "Taste Skill (design-taste-frontend)",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "A skill against generic looking web pages, with its own house style and browser checks.",
+      "tags": [
+        "skill",
+        "landing",
+        "marketing",
+        "anti-slop",
+        "website"
+      ],
+      "useWhen": "Design or redesign a marketing site or landing page.",
+      "avoidWhen": "You must follow an existing product design system.",
+      "pairsWith": [],
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT",
+      "pushed": "2026-11-26",
+      "install": "npx skills add https://github.com/Leonxlnx/taste-skill --skill \"design-taste-frontend\""
+    },
+    {
+      "slug": "skill-impeccable",
+      "name": "Impeccable",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Design commands to shape, critique, audit, polish and animate a frontend.",
+      "tags": [
+        "skill",
+        "critique",
+        "audit",
+        "typography",
+        "spacing",
+        "hierarchy"
+      ],
+      "useWhen": "Critique, audit or improve an interface in steps.",
+      "avoidWhen": "Backend work or a task with no UI.",
+      "pairsWith": [],
+      "repo": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "pushed": "2026-11-26",
+      "install": "npx impeccable install"
+    },
+    {
+      "slug": "skill-userinterface-wiki",
+      "name": "userinterface-wiki",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "A review rule set for animation, CSS, typography and UX patterns, with findings by file and line.",
+      "tags": [
+        "skill",
+        "review",
+        "rules",
+        "animation",
+        "typography"
+      ],
+      "useWhen": "Review existing UI code.",
+      "avoidWhen": "You need a visual direction for a new design.",
+      "pairsWith": [],
+      "repo": "https://github.com/raphaelsalaja/userinterface-wiki",
+      "license": "MIT",
+      "pushed": "2026-07-29"
+    },
+    {
+      "slug": "skill-refactoring-ui",
+      "name": "refactoring-ui",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Rules for spacing, type, color, hierarchy and depth, based on the book Refactoring UI.",
+      "tags": [
+        "skill",
+        "spacing",
+        "hierarchy",
+        "color",
+        "depth"
+      ],
+      "useWhen": "A layout looks unbalanced or has weak hierarchy.",
+      "avoidWhen": "The task is mainly about motion.",
+      "pairsWith": [],
+      "repo": "https://github.com/s0xDk/refactoring-ui-skill",
+      "license": "MIT (repo). It is based on the book Refactoring UI",
+      "pushed": "2026-08-26"
+    },
+    {
+      "slug": "skill-web-design-guidelines",
+      "name": "web-design-guidelines (Vercel)",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Checks UI code against web interface guidelines.",
+      "tags": [
+        "skill",
+        "audit",
+        "accessibility",
+        "ux",
+        "review"
+      ],
+      "useWhen": "Audit accessibility and UX before release.",
+      "avoidWhen": "You are creating a first draft.",
+      "pairsWith": [],
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "license": "MIT (stated in the README; no licence file found)",
+      "pushed": "2026-11-20",
+      "install": "npx skills add vercel-labs/agent-skills"
+    },
+    {
+      "slug": "skill-frontend-ui-engineering",
+      "name": "frontend-ui-engineering",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Guidance for production UI: component structure, accessibility, responsive layout and checks.",
+      "tags": [
+        "skill",
+        "components",
+        "accessibility",
+        "wcag",
+        "responsive"
+      ],
+      "useWhen": "Build components that must ship.",
+      "avoidWhen": "A visual exploration or a throwaway mock.",
+      "pairsWith": [],
+      "repo": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "pushed": "2026-11-24",
+      "install": "npx skills add addyosmani/agent-skills --skill frontend-ui-engineering"
+    },
+    {
+      "slug": "skill-frontend-agent-skills",
+      "name": "frontend-agent-skills",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "A set of skills for visual hierarchy, forms, design systems, accessibility and UX writing.",
+      "tags": [
+        "skill",
+        "forms",
+        "hierarchy",
+        "accessibility",
+        "ux-writing"
+      ],
+      "useWhen": "You need focused help on one of these topics.",
+      "avoidWhen": "You want one skill for the whole design.",
+      "pairsWith": [],
+      "repo": "https://github.com/hueyexe/frontend-agent-skills",
+      "license": "MIT",
+      "pushed": "2026-08-02",
+      "install": "npx skills@latest add hueyexe/frontend-agent-skills"
+    },
+    {
+      "slug": "skill-mengto-skills",
+      "name": "MengTo/Skills",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "A large collection of skill playbooks for designers and builders.",
+      "tags": [
+        "skill",
+        "collection",
+        "playbooks"
+      ],
+      "useWhen": "Browse for a playbook on a specific effect or workflow.",
+      "avoidWhen": "You need one small, reviewed rule set.",
+      "pairsWith": [],
+      "repo": "https://github.com/MengTo/Skills",
+      "license": "MIT",
+      "pushed": "2026-11-26"
+    },
+    {
+      "slug": "skill-moderncss",
+      "name": "moderncss skills",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Skills about modern CSS features.",
+      "tags": [
+        "skill",
+        "css",
+        "oklch",
+        "modern-css"
+      ],
+      "useWhen": "Write CSS that uses recent platform features.",
+      "avoidWhen": "The project must support old browsers.",
+      "pairsWith": [],
+      "repo": "https://github.com/moderncss/skills",
+      "license": "MIT",
+      "pushed": "2026-11-25",
+      "install": "npx skills add moderncss/skills"
+    },
+    {
+      "slug": "skill-shadcn",
+      "name": "shadcn/ui skill",
+      "category": "skill",
+      "type": "agent-skill",
+      "description": "Gives an agent context about a shadcn/ui project and its components.",
+      "tags": [
+        "skill",
+        "shadcn",
+        "react",
+        "components"
+      ],
+      "useWhen": "The project uses shadcn/ui.",
+      "avoidWhen": "The project does not use shadcn/ui.",
+      "pairsWith": [],
+      "repo": "https://github.com/shadcn-ui/ui",
+      "license": "MIT",
+      "pushed": "2026-11-26"
+    }
+  ]
+}

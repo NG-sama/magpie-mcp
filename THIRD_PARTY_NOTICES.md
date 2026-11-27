@@ -36,6 +36,13 @@ If you ever copy Anime.js source files into this repo, copy that licence text ne
 
 The MIT licence text is in the package: `node_modules/@pxlkit/ui-kit/LICENSE`.
 
+## Design rules
+
+`src/sources/rules/rules.json` holds 22 short rules from the owner's design notes, rewritten for this repo.
+Several of them teach the same ideas as [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT)
+and [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) (MIT).
+A comparison with the Markdown files of both repos found 1 shared phrase of 6 words before the rewrite.
+
 ## magpie-css-ui entries
 
 `sample-registry/` holds 12 entries that the repo owner wrote. See `docs/DESIGN.md`.
