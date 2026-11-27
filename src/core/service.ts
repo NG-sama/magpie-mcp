@@ -89,7 +89,9 @@ export class MagpieCore {
       } else if (detail === "readme") {
         const root = this.opts.registry.roots.get(e.sourceId ?? "");
         const docs = (await this.opts.registry.adapters.get(e.sourceId ?? "")?.docFiles?.(e)) ?? [];
-        if (docs.length) {
+        const own = await this.opts.registry.adapters.get(e.sourceId ?? "")?.readme?.(e);
+        if (own) body = own;
+        else if (docs.length) {
           const parts: string[] = [`// Real API from the installed package. Import from "${e.importPath}".`];
           for (const f of docs) {
             const r = await this.files.read(f);
