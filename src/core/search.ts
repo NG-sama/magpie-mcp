@@ -29,7 +29,7 @@ export class Index {
 
   constructor(entries: Entry[]) {
     this.mini = new MiniSearch({
-      fields: ["name", "tags", "text", "type", "aesthetic"],
+      fields: ["name", "tags", "text", "type", "aesthetic", "useWhen"],
       storeFields: [],
       idField: "id",
       extractField: (doc, field) => {
@@ -54,6 +54,8 @@ export class Index {
         const e = this.byId.get(String(r.id));
         if (!e) return false;
         if (filters.category && e.category !== filters.category) return false;
+        // Rules and skills answer a different question. They show up only when the caller asks for them.
+        if (!filters.category && (e.category === "rule" || e.category === "skill")) return false;
         if (filters.stack && !(e.stack ?? []).includes(filters.stack)) return false;
         if (filters.source && e.sourceId !== filters.source) return false;
         return true;

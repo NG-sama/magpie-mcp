@@ -36,6 +36,31 @@ If you ever copy Anime.js source files into this repo, copy that licence text ne
 
 The MIT licence text is in the package: `node_modules/@pxlkit/ui-kit/LICENSE`.
 
+## Design rules
+
+`src/sources/rules/rules.json` holds 22 short rules from the owner's design notes, rewritten for this repo.
+Several of them teach the same ideas as [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT)
+and [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) (MIT).
+A comparison with the Markdown files of both repos found 1 shared phrase of 6 words before the rewrite.
+
+## Copied design skills
+
+This repo holds copies of Markdown files from 6 skills that other people wrote. The files are unchanged.
+Each folder keeps the project's licence file. Impeccable also keeps its `NOTICE.md`.
+No scripts, images or other assets are copied, so parts of a skill that need them do not work from this copy.
+`skills/vendor.json` pins each commit. `skills/vendor.lock.json` holds a hash for each file, and a test checks it.
+
+| Folder | Source | Commit | Licence |
+| --- | --- | --- | --- |
+| `skills/vendor/frontend-design/` | https://github.com/anthropics/skills | `e4bb5d960d` | Apache-2.0 |
+| `skills/vendor/emil-design-eng/` | https://github.com/emilkowalski/skills | `64eb3deb9a` | MIT |
+| `skills/vendor/make-interfaces-feel-better/` | https://github.com/jakubkrehel/make-interfaces-feel-better | `6d9f2f1df1` | MIT |
+| `skills/vendor/impeccable/` | https://github.com/pbakaus/impeccable | `2fc5e1459e` | Apache-2.0 |
+| `skills/vendor/userinterface-wiki/` | https://github.com/raphaelsalaja/userinterface-wiki | `256a954080` | MIT |
+| `skills/vendor/frontend-ui-engineering/` | https://github.com/addyosmani/agent-skills | `e997ac5b9a` | MIT |
+
+The authors do not endorse this project.
+
 ## magpie-css-ui entries
 
 `sample-registry/` holds 12 entries that the repo owner wrote. See `docs/DESIGN.md`.

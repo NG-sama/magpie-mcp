@@ -12,7 +12,7 @@ export interface EntrySource {
 export interface Entry {
   slug: string;
   name: string;
-  category: "style" | "module" | "palette";
+  category: "style" | "module" | "palette" | "rule" | "skill";
   type?: string;
   description: string;
   tags: string[];
@@ -25,6 +25,13 @@ export interface Entry {
   source: EntrySource;
   /** Import path for entries that ship as a package. */
   importPath?: string;
+  /** What the entry is for, and when it is the wrong choice. */
+  useWhen?: string;
+  avoidWhen?: string;
+  /** Slugs that work well with this entry. */
+  pairsWith?: string[];
+  /** For skills: the install command that the project documents. The server never runs it. */
+  install?: string;
   /** The named export to import, when importPath holds many components. */
   exportName?: string;
   /** Folder or file path (relative to the registry root) for entries that live in this repo. */

@@ -1,0 +1,397 @@
+{
+  "_note": "The owner collected these rules in their notes. Rewritten for this repo. DRAFT use and avoid fields.",
+  "rules": [
+    {
+      "slug": "rule-nested-radius",
+      "name": "Nested corner radius",
+      "category": "rule",
+      "type": "shape",
+      "description": "For nested rounded boxes, set the inner radius to the outer radius minus the padding between them.",
+      "tags": [
+        "rule",
+        "shape",
+        "radius",
+        "corners",
+        "card"
+      ],
+      "useWhen": "A rounded box sits inside another with a small gap.",
+      "avoidWhen": "The gap is so large that the two corners do not read as a pair.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-alpha-borders",
+      "name": "See-through borders",
+      "category": "rule",
+      "type": "shape",
+      "description": "Give borders a color with transparency, such as rgb(0 0 0 / 0.12), so they adapt to the background.",
+      "tags": [
+        "rule",
+        "shape",
+        "border",
+        "alpha",
+        "color"
+      ],
+      "useWhen": "A border sits on more than one background color.",
+      "avoidWhen": "The border must keep one exact color for contrast.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-dark-depth",
+      "name": "Depth in dark mode",
+      "category": "rule",
+      "type": "shape",
+      "description": "In dark mode, make raised surfaces lighter. Shadows are hard to see on dark backgrounds.",
+      "tags": [
+        "rule",
+        "shape",
+        "dark",
+        "elevation",
+        "shadow",
+        "surface"
+      ],
+      "useWhen": "A dark theme has layers such as cards, menus and dialogs.",
+      "avoidWhen": "A light theme.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-oklch-palettes",
+      "name": "Build palettes in OKLCH",
+      "category": "rule",
+      "type": "colour",
+      "description": "Build color scales in OKLCH rather than HSL. Equal lightness steps then look equally light.",
+      "tags": [
+        "rule",
+        "colour",
+        "oklch",
+        "palette",
+        "color"
+      ],
+      "useWhen": "You create or extend a palette.",
+      "avoidWhen": "You must use a fixed brand palette as given.",
+      "pairsWith": [
+        "rule-oklch-shades",
+        "rule-oklch-gradients"
+      ]
+    },
+    {
+      "slug": "rule-oklch-gradients",
+      "name": "Gradients in OKLCH",
+      "category": "rule",
+      "type": "colour",
+      "description": "Write gradients with in oklch, for example linear-gradient(90deg in oklch, blue, orange), to avoid a grey middle.",
+      "tags": [
+        "rule",
+        "colour",
+        "gradient",
+        "oklch"
+      ],
+      "useWhen": "A gradient joins two distant hues.",
+      "avoidWhen": "The browsers you support lack this syntax and you have no fallback.",
+      "pairsWith": [
+        "rule-oklch-palettes"
+      ]
+    },
+    {
+      "slug": "rule-oklch-shades",
+      "name": "Derive shades from one color",
+      "category": "rule",
+      "type": "colour",
+      "description": "Make hover, soft and border shades with color-mix() or relative color syntax, and always name the color space.",
+      "tags": [
+        "rule",
+        "colour",
+        "color-mix",
+        "hover",
+        "tint",
+        "token"
+      ],
+      "useWhen": "Several tints come from one base color.",
+      "avoidWhen": "The design system already defines each shade as a token.",
+      "pairsWith": [
+        "rule-oklch-palettes"
+      ]
+    },
+    {
+      "slug": "rule-icon-stroke",
+      "name": "Match icon stroke to text",
+      "category": "rule",
+      "type": "type",
+      "description": "Match the stroke width of an icon to the weight of the text next to it.",
+      "tags": [
+        "rule",
+        "type",
+        "icon",
+        "stroke",
+        "label"
+      ],
+      "useWhen": "An icon sits beside a label.",
+      "avoidWhen": "The icons are filled shapes with no stroke.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-text-wrap",
+      "name": "Balanced headings and pretty text",
+      "category": "rule",
+      "type": "type",
+      "description": "Use text-wrap: balance for headings and text-wrap: pretty for body paragraphs.",
+      "tags": [
+        "rule",
+        "type",
+        "heading",
+        "paragraph",
+        "wrap"
+      ],
+      "useWhen": "Headings or paragraphs wrap onto several lines.",
+      "avoidWhen": "Very long blocks of balanced text. Keep balance for headings.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-tabular-numbers",
+      "name": "Tabular numbers",
+      "category": "rule",
+      "type": "type",
+      "description": "Use font-variant-numeric: tabular-nums for numbers that change or line up.",
+      "tags": [
+        "rule",
+        "type",
+        "numbers",
+        "table",
+        "counter",
+        "amount"
+      ],
+      "useWhen": "Tables, balances, counters and timers.",
+      "avoidWhen": "Numbers inside running text.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-motion-timing",
+      "name": "Short UI motion with ease-out",
+      "category": "rule",
+      "type": "motion",
+      "description": "Keep UI animations under 300ms, with a custom ease-out curve. Do not use ease-in for UI.",
+      "tags": [
+        "rule",
+        "motion",
+        "duration",
+        "easing",
+        "ease-out",
+        "animation"
+      ],
+      "useWhen": "Controls, menus, dialogs and other responses to the user.",
+      "avoidWhen": "A deliberate showcase moment, such as a logo that draws itself once.",
+      "pairsWith": [
+        "rule-motion-exits"
+      ]
+    },
+    {
+      "slug": "rule-motion-no-scale-zero",
+      "name": "Do not grow from nothing",
+      "category": "rule",
+      "type": "motion",
+      "description": "Do not animate from scale(0). Start at 0.9 or more and fade in at the same time.",
+      "tags": [
+        "rule",
+        "motion",
+        "scale",
+        "entrance",
+        "popover"
+      ],
+      "useWhen": "An element appears with a scale effect.",
+      "avoidWhen": "The effect shows something growing from a point on purpose.",
+      "pairsWith": [
+        "rule-motion-origin"
+      ]
+    },
+    {
+      "slug": "rule-motion-press",
+      "name": "Press feedback on buttons",
+      "category": "rule",
+      "type": "motion",
+      "description": "Give buttons transform: scale(0.97) on :active.",
+      "tags": [
+        "rule",
+        "motion",
+        "button",
+        "press",
+        "active"
+      ],
+      "useWhen": "A button should feel pressed.",
+      "avoidWhen": "The user asked for reduced motion, or the style has its own press effect, as pixel-retro does.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-motion-keyboard",
+      "name": "No motion for keyboard actions",
+      "category": "rule",
+      "type": "motion",
+      "description": "Do not animate actions that start from the keyboard. People repeat them often.",
+      "tags": [
+        "rule",
+        "motion",
+        "keyboard",
+        "shortcut"
+      ],
+      "useWhen": "Shortcuts, command menus and list navigation.",
+      "avoidWhen": "The motion is the only sign of what changed.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-motion-origin",
+      "name": "Grow popovers from the trigger",
+      "category": "rule",
+      "type": "motion",
+      "description": "Scale popovers and menus from their trigger with transform-origin. A variable such as --transform-origin comes from your popover library.",
+      "tags": [
+        "rule",
+        "motion",
+        "popover",
+        "menu",
+        "transform-origin"
+      ],
+      "useWhen": "Menus, popovers and tooltips attached to a control.",
+      "avoidWhen": "A dialog in the center of the screen.",
+      "pairsWith": [
+        "rule-motion-no-scale-zero"
+      ]
+    },
+    {
+      "slug": "rule-motion-stagger",
+      "name": "Stagger entrances in groups",
+      "category": "rule",
+      "type": "motion",
+      "description": "Split an entrance into meaningful groups and start them about 100ms apart.",
+      "tags": [
+        "rule",
+        "motion",
+        "stagger",
+        "entrance",
+        "reveal"
+      ],
+      "useWhen": "A screen enters with a heading, content and actions.",
+      "avoidWhen": "A long list, where the total delay grows too large, or a screen the user opens often.",
+      "pairsWith": [
+        "rule-motion-exits"
+      ]
+    },
+    {
+      "slug": "rule-motion-icon-swap",
+      "name": "Blur an icon on swap",
+      "category": "rule",
+      "type": "motion",
+      "description": "When one icon replaces another, blur the old icon as it fades, for example filter: blur(4px).",
+      "tags": [
+        "rule",
+        "motion",
+        "icon",
+        "swap",
+        "blur"
+      ],
+      "useWhen": "An icon changes state, such as copy to done.",
+      "avoidWhen": "Many icons change at once on a slow device.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-motion-tooltip",
+      "name": "No delay on the next tooltip",
+      "category": "rule",
+      "type": "motion",
+      "description": "After the first tooltip opens, show the next ones with no delay.",
+      "tags": [
+        "rule",
+        "motion",
+        "tooltip",
+        "hover",
+        "delay"
+      ],
+      "useWhen": "A toolbar or a row of icon buttons.",
+      "avoidWhen": "A single tooltip on the page.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-motion-exits",
+      "name": "Quiet exits",
+      "category": "rule",
+      "type": "motion",
+      "description": "Make exits more subtle than entrances, with a small fixed translateY.",
+      "tags": [
+        "rule",
+        "motion",
+        "exit",
+        "dismiss"
+      ],
+      "useWhen": "An element leaves the screen.",
+      "avoidWhen": "The exit must be noticed, such as an item the user deletes by mistake.",
+      "pairsWith": [
+        "rule-motion-timing"
+      ]
+    },
+    {
+      "slug": "rule-layout-dvh",
+      "name": "Dynamic full height",
+      "category": "rule",
+      "type": "layout",
+      "description": "For full-height sections, use 100dvh instead of 100vh, which can overflow on mobile Safari.",
+      "tags": [
+        "rule",
+        "layout",
+        "viewport",
+        "height",
+        "mobile",
+        "safari"
+      ],
+      "useWhen": "A section must fill a mobile screen.",
+      "avoidWhen": "Content must not resize while the browser toolbar moves. Consider 100svh.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-layout-gutter",
+      "name": "Stable scrollbar gutter",
+      "category": "rule",
+      "type": "layout",
+      "description": "Use scrollbar-gutter: stable so the layout does not shift when a scrollbar appears.",
+      "tags": [
+        "rule",
+        "layout",
+        "scrollbar",
+        "layout-shift"
+      ],
+      "useWhen": "A container changes between short and long content.",
+      "avoidWhen": "A layout that must use the full width and never scrolls.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-layout-fade-edges",
+      "name": "Fade carousel edges",
+      "category": "rule",
+      "type": "layout",
+      "description": "Fade the edges of a carousel with mask: linear-gradient(90deg, transparent, black 15% 85%, transparent).",
+      "tags": [
+        "rule",
+        "layout",
+        "carousel",
+        "mask",
+        "scroll"
+      ],
+      "useWhen": "A horizontal row continues past the screen edge.",
+      "avoidWhen": "The first or last item must be fully readable at rest.",
+      "pairsWith": []
+    },
+    {
+      "slug": "rule-image-multiply",
+      "name": "Remove white behind product shots",
+      "category": "rule",
+      "type": "image",
+      "description": "On product photos with a white background, use mix-blend-mode: multiply so the white disappears.",
+      "tags": [
+        "rule",
+        "image",
+        "image",
+        "blend",
+        "product"
+      ],
+      "useWhen": "A product photo on white sits on a light colored surface.",
+      "avoidWhen": "A dark surface, where the whole image turns dark.",
+      "pairsWith": []
+    }
+  ]
+}
