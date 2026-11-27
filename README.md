@@ -26,8 +26,11 @@ Status: the core, 5 tools and a replay demo page work. 6 real agent runs are in 
 - `pnpm install`
 - `pnpm dev` runs the server on stdio.
 - `pnpm typecheck`
-- `pnpm test` (32 tests, including one that starts the real server over stdio)
-- `pnpm eval` writes `eval/results.md`
+- `pnpm test` (36 tests, including one that starts the real server over stdio)
+- `pnpm eval` writes `eval/results.md` (token counts are estimates)
+- `pnpm eval:count` measures the same texts through OpenRouter and writes `eval/counts.md`. It costs money.
+  Put `OPENROUTER_API_KEY=...` in `.env` (Git ignores it). Set a spending limit on the key. Without a key, the command only shows its plan.
+- `pnpm preview` shows the Pxlkit components at http://127.0.0.1:8781/
 
 ## What the recorded runs showed
 

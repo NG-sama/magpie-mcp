@@ -77,7 +77,9 @@ Add briefs that someone writes without the entries open.
 
 ## Not built yet
 
-- Exact token counts through the Claude `count_tokens` endpoint (needs an API key).
+- Measured token counts in the results. `pnpm eval:count` is ready, but it has not run with a real key.
+  OpenRouter documents no count endpoint, so the script sends small paid requests and reads the input tokens.
+  It does not call the numbers exact.
 - An HTTP front door.
 - Manifest v2.
 
