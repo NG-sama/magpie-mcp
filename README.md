@@ -48,7 +48,8 @@ Runs 3 and 4 stay in the demo as they happened, with their errors.
 
 - **Run 7 (pxlkit, not in the demo):** a brief for a React code-entry screen. The agent read the readme of 4 pxlkit entries and wrote 1 TSX file.
   The file passes `tsc --strict` against the installed package. A made-up prop value fails the same check.
-  A server-side render outputs the 6 code inputs, the progress bar and the button. Nobody has checked how it looks.
+  To try it: run `pnpm preview` and open http://127.0.0.1:8781/. The preview loads 3 fonts from Google Fonts.
+  In a headless browser, a wrong code shows the error, and the fake check accepts `123456`.
 
 Each run cost about $0.07 to $0.14 (the run's own `total_cost_usd`).
 

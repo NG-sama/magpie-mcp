@@ -30,6 +30,7 @@ If you ever copy Anime.js source files into this repo, copy that licence text ne
   An install downloads them into `node_modules`. They have a separate licence, the Pxlkit Asset License.
   This repo does not serve, show or redistribute them. If you show them in a product,
   that licence asks for visible credit ("Icons by Pxlkit") with a link to https://pxlkit.xyz.
+- Preview: `preview/` renders some of these components. Its build bundle holds code from `ui-kit` and `ui-kit-core` only, with no icon pack code. Its footer credits Pxlkit.
 - Trademark: "Pxlkit" is a name of its author. It appears here only to say where an entry comes from.
   This project is not endorsed by Pxlkit.
 
