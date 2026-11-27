@@ -1,0 +1,3 @@
+# esbuild (used by tsx and vitest) works here without its install script, so the script stays blocked.
+allowBuilds:
+  esbuild: false
