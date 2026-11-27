@@ -1,0 +1,65 @@
+{
+  "_note": "How route_brief picks what to read. A route matches by whole words in the brief. DRAFT: Claude wrote the words, the reads and the reasons.",
+  "default": "build",
+  "routes": [
+    {
+      "id": "build",
+      "words": ["build", "create", "design", "new", "redesign"],
+      "ruleTerms": "heading text surface dark mode borders palette",
+      "reads": [
+        { "slug": "skill-frontend-design", "file": "SKILL.md", "section": "Design principles", "why": "Choose a direction before you choose parts." }
+      ]
+    },
+    {
+      "id": "motion",
+      "words": ["animate", "animates", "animation", "motion", "transition", "draws", "fade", "scramble", "scrambles", "stagger", "entrance", "easing", "spring"],
+      "ruleTerms": "motion easing entrance exit duration animation",
+      "reads": [
+        { "slug": "skill-emil-design-eng", "file": "SKILL.md", "section": "The Animation Decision Framework", "why": "Decide if it should move, how fast and with which curve." }
+      ]
+    },
+    {
+      "id": "polish",
+      "words": ["polish", "feel", "feels", "refine", "detail", "details", "hover", "press", "radius", "shadow", "off"],
+      "ruleTerms": "radius shadow press icon numbers",
+      "reads": [
+        { "slug": "skill-make-interfaces-feel-better", "file": "SKILL.md", "section": "Quick Reference", "why": "A short table of the small details." },
+        { "slug": "skill-impeccable", "file": "reference/polish.md", "why": "A last pass before release." }
+      ]
+    },
+    {
+      "id": "review",
+      "words": ["review", "audit", "critique", "check", "improve", "evaluate"],
+      "ruleTerms": "numbers heading layout scrollbar tooltip keyboard",
+      "reads": [
+        { "slug": "skill-impeccable", "file": "reference/critique.md", "why": "How to judge a design, not only list faults." },
+        { "slug": "skill-userinterface-wiki", "file": "SKILL.md", "section": "Rule Categories by Priority", "why": "Pick the rule groups to check first." }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "words": ["accessibility", "accessible", "a11y", "wcag", "keyboard", "contrast", "focus"],
+      "ruleTerms": "keyboard borders contrast",
+      "reads": [
+        { "slug": "skill-frontend-ui-engineering", "file": "SKILL.md", "section": "Accessibility (WCAG 2.1 AA)", "why": "Keyboard, labels and focus." }
+      ]
+    },
+    {
+      "id": "component",
+      "words": ["component", "components", "react", "button", "input", "form", "modal", "tabs", "otp"],
+      "ruleTerms": "button press popover tooltip numbers",
+      "reads": [
+        { "slug": "skill-frontend-ui-engineering", "file": "SKILL.md", "section": "Component Architecture", "why": "How to split and compose components." }
+      ]
+    },
+    {
+      "id": "landing",
+      "words": ["landing", "marketing", "website", "hero", "portfolio"],
+      "ruleTerms": "heading image gradient stagger",
+      "reads": [
+        { "slug": "skill-frontend-design", "file": "SKILL.md", "section": "Ground your designs in the subject matter", "why": "Avoid a generic page." }
+      ],
+      "pointers": ["skill-taste"]
+    }
+  ]
+}

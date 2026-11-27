@@ -4,16 +4,18 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ROOT } from "../src/bootstrap.js";
 import type { MagpieCore } from "../src/core/service.js";
+import type { Entry } from "../src/core/types.js";
 
-export interface Brief { id: string; brief: string; expect: string[]; min_hits?: number; filters?: { category?: "style" | "module" | "palette"; source?: string } }
+export interface Brief { id: string; brief: string; expect: string[]; min_hits?: number; filters?: { category?: Entry["category"]; source?: string } }
 
 export async function loadBriefs(): Promise<Brief[]> {
   return (JSON.parse(await readFile(path.join(ROOT, "eval/briefs.json"), "utf8")) as { briefs: Brief[] }).briefs;
 }
 
-/** Baseline arm: an agent that reads the whole catalog for every brief. */
+/** Baseline arm: an agent that reads all design elements for every brief. Rules and skills are left out, as the server arm does not search them. */
 export function catalogText(core: MagpieCore): { text: string; entries: number } {
-  const all = (core as unknown as { opts: { registry: { entries: unknown[] } } }).opts.registry.entries;
+  const all = (core as unknown as { opts: { registry: { entries: Array<{ category: string }> } } }).opts.registry.entries
+    .filter((e) => e.category !== "rule" && e.category !== "skill");
   return { text: JSON.stringify(all), entries: all.length };
 }
 

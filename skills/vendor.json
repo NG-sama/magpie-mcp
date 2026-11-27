@@ -1,0 +1,70 @@
+{
+  "_note": "Which third-party skills this repo copies, and from which commit. Run: node scripts/vendor-skills.mjs. It copies only Markdown and licence files. It never copies scripts.",
+  "skills": [
+    {
+      "name": "frontend-design",
+      "slug": "skill-frontend-design",
+      "repo": "anthropics/skills",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "dir": "skills/frontend-design",
+      "rootFiles": [],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "emil-design-eng",
+      "slug": "skill-emil-design-eng",
+      "repo": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "dir": "skills/emil-design-eng",
+      "rootFiles": [
+        "LICENSE"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "make-interfaces-feel-better",
+      "slug": "skill-make-interfaces-feel-better",
+      "repo": "jakubkrehel/make-interfaces-feel-better",
+      "commit": "6d9f2f1df10e8ce2ae1708598a73b0506fb98794",
+      "dir": "skills/make-interfaces-feel-better",
+      "rootFiles": [
+        "LICENSE"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "impeccable",
+      "slug": "skill-impeccable",
+      "repo": "pbakaus/impeccable",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "dir": ".claude/skills/impeccable",
+      "rootFiles": [
+        "LICENSE",
+        "NOTICE.md"
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "userinterface-wiki",
+      "slug": "skill-userinterface-wiki",
+      "repo": "raphaelsalaja/userinterface-wiki",
+      "commit": "256a954080c8bcf1b1ceb1e2a4079d1f24cf593a",
+      "dir": "skills",
+      "rootFiles": [
+        "license.md"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "slug": "skill-frontend-ui-engineering",
+      "repo": "addyosmani/agent-skills",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "dir": "skills/frontend-ui-engineering",
+      "rootFiles": [
+        "LICENSE"
+      ],
+      "license": "MIT"
+    }
+  ]
+}

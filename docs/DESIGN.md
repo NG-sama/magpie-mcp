@@ -20,8 +20,10 @@ One core holds all logic. The MCP server is a thin front door that calls the cor
 | Rate limit | `src/core/ratelimit.ts` | Token bucket for each client. The clock is a parameter, so tests need no timers. |
 | Usage log | `src/core/usage.ts` | 1 JSON line per call. Also a report of calls, errors, tokens, cache hit rate and latency. |
 | Token guard | `src/core/tokencheck.ts` | Lists colors and CSS variables that a palette does not define. |
-| Core service | `src/core/service.ts` | The 5 methods. Wraps each one with rate limit, timing and usage line. |
-| MCP server | `src/server.ts` | 5 tools with zod schemas. |
+| Routing | `src/core/route.ts` | Matches a brief to routes by whole words. |
+| Copied skills | `src/core/vendor.ts` | Lists locked files, splits Markdown into sections, refuses other paths. |
+| Core service | `src/core/service.ts` | The 7 methods. Wraps each one with rate limit, timing and usage line. |
+| MCP server | `src/server.ts` | 7 tools with zod schemas. |
 
 ## Tools
 
@@ -31,6 +33,8 @@ One core holds all logic. The MCP server is a thin front door that calls the cor
 | `get_entry` | One entry at a level: `card`, `manifest`, `readme` or `files`. Names the next level. |
 | `get_palette` | Color tokens as CSS variables or JSON. |
 | `check_tokens` | Problems in a snippet: colors and `--variables` that the palette does not define. |
+| `route_brief` | For a design brief: matching parts, rules and the skill sections to read, with token costs. Start here. |
+| `read_skill` | The outline of a copied skill file, or 1 section of it. |
 | `usage_report` | Calls, errors, tokens, cache hit rate, latency. |
 
 ## Sources
@@ -48,6 +52,46 @@ A source gives entries to the core. See `src/sources/README.md`.
   `preview/` renders them with Vite (`pnpm preview`). It shows the screen from run 7 with the agent's code unchanged, and a component gallery.
 
 An entry whose slug differs from its import path shows an `import` field on its cards.
+
+## Usage metadata, rules and skills
+
+- `src/metadata/usage.json` says for each of the 49 design elements when to use it, when to avoid it and what pairs with it.
+  The core merges it by slug. An unknown slug stops the server, so the file cannot go stale without notice. The text is a draft.
+- `get_entry` at the `card` level shows this guidance and the entry's type.
+- Rules (`category: "rule"`) are 22 short CSS and UI rules. An agent fetches only the rules that fit.
+- Skills (`category: "skill"`) are 13 design skills that other people publish. The repo copies the text of 6 of them.
+- A search with no category leaves out rules and skills, so they do not crowd out design elements.
+
+## Routing
+
+`route_brief` uses fixed rules, not a model, so the same brief always gives the same answer and a test can check it.
+
+1. `src/routing/routes.json` lists routes: build, motion, polish, review, accessibility, component and landing.
+   A route matches whole words in the brief. The 2 best routes win. With no match, the build route is used.
+2. It searches styles, palettes and modules with the brief.
+3. It searches rules with the brief and the route's rule words.
+4. It returns the skill sections of the route, each with its token cost. It does not return their text.
+5. Over budget, it drops the lowest rules first, then modules, and says how many.
+
+Limits: word matching misses synonyms, and the route words, reads and reasons are a draft.
+No eval measures routing yet.
+
+`.claude/skills/magpie-design/SKILL.md` is this repo's own skill. It tells a Claude Code session in this repo to start
+with `route_brief`. `.mcp.json` connects the server.
+
+## Copied skill text
+
+- `skills/vendor.json` pins each skill to a commit. `node scripts/vendor-skills.mjs` copies Markdown and licence files only.
+- `skills/vendor.lock.json` holds a hash for each file. A test fails if a file changes, appears or goes missing.
+- The copies are in `skills/vendor/`, not in `.claude/skills/`, so Claude Code does not load them by itself.
+- `read_skill` serves only files named in the lock file, and adds a caution to each answer.
+- Skill text is a set of instructions that this project did not write. It was searched for hidden characters and
+  for text that tells an agent to ignore instructions or hide things. No hit was found. It was not fully read.
+  Some files mention `npx` commands. Many Impeccable files mention scripts that are not copied.
+- Taste Skill is not copied. Its `SKILL.md` header declares a hook that runs a script, and it depends on its scripts and assets.
+- `web-design-guidelines` is not copied. Its repo states MIT in the README, but no licence file was found.
+
+To update a skill: change its commit in `vendor.json`, run the script, read the diff, then commit.
 
 ## Lessons from 6 recorded agent runs
 
