@@ -385,7 +385,7 @@ function morphAvatar(toPixel) {
   };
   stop();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !photo.naturalWidth || !sprite.naturalWidth) return;
-  const frames = [[photo, 280], [photo, 140], [photo, 100], [photo, 64], [sprite, 64]];
+  const frames = [[photo, 280], [photo, 192], [photo, 140], [photo, 96], [sprite, 96]];
   if (!toPixel) frames.reverse();
   const draw = ([img, size]) => {
     canvas.width = canvas.height = size;
