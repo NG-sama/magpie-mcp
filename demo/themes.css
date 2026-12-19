@@ -152,6 +152,10 @@
   & .outcome { font-size: 1rem; font-weight: 400; }
   & :is(.panel, .author) { border: var(--b) solid var(--text); box-shadow: var(--lg); }
   & .author { grid-template-columns: minmax(0, 1fr); }
+  & .avatar { filter: drop-shadow(4px 4px 0 var(--shadow)); }
+  & .me { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 2rem; align-content: center; }
+  & .avatar { grid-row: 1 / span 2; }
+  & .me h2 { align-self: end; }
   & .stage { gap: 2rem; }
   & .stage .panel:last-child { order: -1; }
   & .trace { flex: 0 0 380px; }
@@ -170,6 +174,7 @@
     & .tabs { gap: .5rem; }
     & .tabs button { padding: .3rem; white-space: normal; line-height: 1.05; }
     & .shot { padding: .7rem; }
+    & .me { display: block; }
     & .plot { padding-right: 8rem; }
     & .plot > span { margin-right: -8rem; }
   }

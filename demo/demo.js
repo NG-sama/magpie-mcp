@@ -370,9 +370,38 @@ function togglePanel(openIt) {
   $("themebtn").setAttribute("aria-expanded", String(openIt));
 }
 for (const r of themePanel.querySelectorAll("input")) r.checked = r.value === root.dataset.theme;
+// The photo breaks into bigger and bigger blocks until it is the sprite, or the other way round.
+let morphTimer = null;
+function morphAvatar(toPixel) {
+  const box = $("avatar");
+  const canvas = box.querySelector("canvas");
+  const photo = box.querySelector(".photo");
+  const sprite = box.querySelector(".sprite");
+  clearInterval(morphTimer);
+  const stop = () => {
+    clearInterval(morphTimer);
+    canvas.hidden = true;
+    box.classList.remove("morph");
+  };
+  stop();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !photo.naturalWidth || !sprite.naturalWidth) return;
+  const frames = [[photo, 280], [photo, 140], [photo, 100], [photo, 64], [sprite, 64]];
+  if (!toPixel) frames.reverse();
+  const draw = ([img, size]) => {
+    canvas.width = canvas.height = size;
+    canvas.getContext("2d").drawImage(img, 0, 0, size, size);
+  };
+  draw(frames.shift());
+  canvas.hidden = false;
+  box.classList.add("morph");
+  morphTimer = setInterval(() => (frames.length ? draw(frames.shift()) : stop()), 110);
+}
 themePanel.addEventListener("change", (e) => {
+  const was = root.dataset.style === "pixel";
   root.dataset.theme = e.target.value;
   root.dataset.style = e.target.value.split("-")[0];
+  const is = root.dataset.style === "pixel";
+  if (was !== is) morphAvatar(is);
   try {
     localStorage.setItem("magpie-demo-theme", e.target.value);
   } catch {
