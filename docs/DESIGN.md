@@ -129,4 +129,5 @@ Add briefs that someone writes without the entries open.
 
 ## Licence status
 
-The repo has no licence yet. `package.json` says `UNLICENSED`. A licence for the 12 sample entries and for the code must be chosen before others may use them.
+The owner chose no open-source licence. The repo is for viewing only, and all rights are reserved. `package.json` says `UNLICENSED`.
+This covers the code and the 12 sample entries. Third-party parts keep their own licences.

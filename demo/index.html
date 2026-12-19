@@ -1,57 +1,225 @@
 <!doctype html>
-<html lang="en" data-mode="night">
+<html lang="en" data-theme="aurora-night" data-style="aurora">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>magpie-mcp · recorded run</title>
+<title>magpie-mcp · from brief to screen</title>
+<meta name="description" content="magpie-mcp is an MCP server that gives coding agents design parts on request. See 6 recorded runs and what they cost.">
+<script>
+// Set the theme before the first paint. A link can carry it: ?theme=noir-dusk
+(() => {
+  const ok = ["aurora-night", "aurora-day", "noir-dusk", "noir-midnight", "noir-void", "pixel-dark", "pixel-light"];
+  let saved = null;
+  try { saved = localStorage.getItem("magpie-demo-theme"); } catch {}
+  const t = [new URLSearchParams(location.search).get("theme"), saved].find((x) => ok.includes(x)) ?? ok[0];
+  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.style = t.split("-")[0];
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=VT323&display=swap">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="themes.css">
 </head>
 <body>
 <div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
-<header class="bar glass">
-  <div>
-    <p class="eyebrow">magpie-mcp · an MCP server for a design toolkit</p>
-    <h1>Brief to screen</h1>
+
+<header class="bar">
+  <p class="brand"><b>magpie-mcp</b> <span>Brief to screen</span></p>
+  <div class="tabs" role="tablist" aria-label="Demo sections">
+    <button role="tab" type="button" id="tab-idea" aria-controls="panel-idea" data-tab="idea">The idea</button>
+    <button role="tab" type="button" id="tab-runs" aria-controls="panel-runs" data-tab="runs">The experiment</button>
+    <button role="tab" type="button" id="tab-gains" aria-controls="panel-gains" data-tab="gains">The gains</button>
   </div>
-  <p class="pill rec" id="recbadge">Recorded replay · real runs from 2026-11-23</p>
+  <div class="theming">
+    <button class="themebtn" id="themebtn" type="button" aria-expanded="false" aria-controls="themes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16z" fill="currentColor"/><circle cx="10" cy="10" r="7.200" fill="none" stroke="currentColor" stroke-width="1.600"/></svg><span>Theme</span></button>
+    <div class="themes" id="themes" hidden>
+      <p class="tintro">Each theme is a style from the toolkit, with its own layout. The agent's screens keep their recorded look.</p>
+      <fieldset class="tstyle">
+        <legend>Aurora Glass</legend>
+        <svg class="thumb" viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="4" width="56" height="6" rx="3"/><rect x="4" y="16" width="26" height="24" rx="3" opacity=".45"/><rect x="34" y="16" width="26" height="24" rx="3"/></svg>
+        <p>Top bar, two columns</p>
+        <div class="shades">
+          <label><input type="radio" name="theme" value="aurora-night"><i style="--a:#0b0e1a;--b:#8fb8ff" aria-hidden="true"></i>Night</label>
+          <label><input type="radio" name="theme" value="aurora-day"><i style="--a:#eef2fb;--b:#1d5bd8" aria-hidden="true"></i>Day</label>
+        </div>
+      </fieldset>
+      <fieldset class="tstyle">
+        <legend>Noir Glass</legend>
+        <svg class="thumb" viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="4" width="13" height="36" rx="2"/><rect x="21" y="4" width="39" height="9" rx="2" opacity=".45"/><rect x="21" y="17" width="10" height="23" rx="2" opacity=".45"/><rect x="35" y="17" width="25" height="23" rx="2"/></svg>
+        <p>Dashboard with a sidebar</p>
+        <div class="shades">
+          <label><input type="radio" name="theme" value="noir-dusk"><i style="--a:#1a1d24;--b:#5f62f0" aria-hidden="true"></i>Dusk</label>
+          <label><input type="radio" name="theme" value="noir-midnight"><i style="--a:#0b0d12;--b:#5f62f0" aria-hidden="true"></i>Midnight</label>
+          <label><input type="radio" name="theme" value="noir-void"><i style="--a:#050506;--b:#5f62f0" aria-hidden="true"></i>Void</label>
+        </div>
+      </fieldset>
+      <fieldset class="tstyle">
+        <legend>Pixel Retro</legend>
+        <svg class="thumb" viewBox="0 0 64 44" aria-hidden="true"><rect x="16" y="4" width="32" height="5"/><rect x="16" y="13" width="9" height="5" opacity=".45"/><rect x="27.500" y="13" width="9" height="5" opacity=".45"/><rect x="39" y="13" width="9" height="5" opacity=".45"/><rect x="16" y="22" width="32" height="18"/></svg>
+        <p>Arcade cabinet, one column</p>
+        <div class="shades">
+          <label><input type="radio" name="theme" value="pixel-dark"><i style="--a:#0f1b2d;--b:#ffd23f" aria-hidden="true"></i>Dark</label>
+          <label><input type="radio" name="theme" value="pixel-light"><i style="--a:#f6efe1;--b:#c8383d" aria-hidden="true"></i>Light</label>
+        </div>
+      </fieldset>
+    </div>
+  </div>
 </header>
 
-<main class="grid">
-  <section class="panel glass" aria-labelledby="h-runs">
-    <h2 id="h-runs">1 · The brief</h2>
-    <div class="runs" id="runs" role="tablist" aria-label="Recorded runs"></div>
-    <p class="brief" id="brief"></p>
-    <p class="note" id="runnote"></p>
-    <p class="note">These runs used a catalog of 27 entries. It has 49 now, with a third source: Pxlkit React components. This page cannot render them. To try them, run <code>pnpm preview</code>, then open the <a href="http://127.0.0.1:8781/">React preview</a>.</p>
+<main>
+  <!-- 1. What it is -->
+  <section class="view" id="panel-idea" role="tabpanel" aria-labelledby="tab-idea" tabindex="-1">
+    <div class="hero">
+      <div class="pitch">
+        <h1>A design toolkit that a coding agent can ask</h1>
+        <p class="lead">A coding agent that builds a screen needs colors, styles and motion that fit together. It can guess them, or it can read a whole design toolkit first.</p>
+        <p class="lead">magpie-mcp gives it a third way. The agent asks for what the screen needs, and gets only those parts.</p>
+        <div class="ctl">
+          <button class="btn" type="button" data-go="runs">Watch the agent work</button>
+          <button class="btn ghost" type="button" data-go="gains">See the gains</button>
+        </div>
+      </div>
+      <figure class="shot">
+        <blockquote>
+          <p>“A welcome screen for a banking app. The logo outline draws itself line by line, then the headline text scrambles in. Dark frosted glass look.”</p>
+        </blockquote>
+        <iframe id="heroframe" title="The welcome screen that the agent built in run 6" sandbox="allow-scripts allow-same-origin"></iframe>
+        <figcaption><span>The brief, and the screen that an agent built from it in run 6. This is its real code, live.</span> <button class="link" type="button" id="heroreplay">Play the motion again</button></figcaption>
+      </figure>
+    </div>
+
+    <section class="block" aria-labelledby="h-steps">
+      <h2 id="h-steps">How the agent got there</h2>
+      <p class="intro">It made <span id="s-calls">13</span> short requests in run 6. A token is a small piece of text, about 4 characters. Models read text in tokens, and you pay for each one.</p>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="block split" aria-labelledby="h-parts">
+      <div>
+        <h2 id="h-parts">It took <span id="p-n">5</span> parts and left the rest</h2>
+        <p class="intro">Each tile is 1 entry in the catalog that the agent could search. The bright ones are what it used. Select one to see its job.</p>
+        <p class="partinfo" id="partinfo" aria-live="polite"></p>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-words">
+      <h2 id="h-words">What the names mean</h2>
+      <dl class="words">
+        <div><dt>MCP</dt><dd>Model Context Protocol. A standard way to give an AI agent tools that it can call.</dd></div>
+        <div><dt>Entry</dt><dd>One part of the toolkit: a style, a color palette, or a module such as a text animation.</dd></div>
+        <div><dt>Token budget</dt><dd>A size limit on each answer. The server sends short cards first, and more detail only when the agent asks.</dd></div>
+        <div><dt>check_tokens</dt><dd>A tool that finds colors in the agent's code that the chosen palette does not define.</dd></div>
+      </dl>
+    </section>
   </section>
 
-  <section class="panel glass" aria-labelledby="h-trace">
-    <h2 id="h-trace">2 · What the agent did</h2>
-    <div class="ctl">
-      <button class="btn" id="play" type="button">Play</button>
-      <button class="btn ghost" id="step" type="button">Step</button>
-      <button class="btn ghost" id="skip" type="button">Show all</button>
-      <button class="btn ghost" id="reset" type="button">Reset</button>
+  <!-- 2. The recorded runs -->
+  <section class="view" id="panel-runs" role="tabpanel" aria-labelledby="tab-runs" tabindex="-1" hidden>
+    <div class="head">
+      <h1>6 runs, and a fix after almost every one</h1>
+      <p class="lead">I gave an agent a design brief and recorded each request that it made to the server. When a run showed a problem, I fixed the server and ran it again. Pick a run to replay it.</p>
+      <p class="note">Recorded replay · real runs from 2026-11-23</p>
     </div>
-    <ol class="trace" id="trace" aria-live="polite"></ol>
-    <div class="meter">
-      <div class="mrow"><span>Tokens the server sent (estimate)</span><b id="m-used">0</b></div>
-      <div class="track"><div class="fill" id="m-fill"></div></div>
-      <div class="mrow dim"><span>Reading all <span id="m-n">27</span> entries instead</span><b id="m-base">4,632</b></div>
-      <div class="track"><div class="fill base"></div></div>
+
+    <div class="runs" id="runlist" role="group" aria-label="Recorded runs"></div>
+
+    <div class="story">
+      <div><h2>The brief</h2><p id="brief"></p></div>
+      <div><h2>What happened</h2><p id="runnote"></p></div>
     </div>
+
+    <div class="stage">
+      <section class="panel" aria-labelledby="h-trace">
+        <div class="phead">
+          <h2 id="h-trace">What the agent asked</h2>
+          <div class="ctl small">
+            <button class="btn" id="play" type="button">Play</button>
+            <button class="btn ghost" id="step" type="button">Step</button>
+            <button class="btn ghost" id="skip" type="button">Show all</button>
+            <button class="btn ghost" id="reset" type="button">Reset</button>
+          </div>
+        </div>
+        <ol class="trace" id="trace" tabindex="0" aria-label="Requests in this run"></ol>
+        <div class="meter">
+          <div class="mrow"><span>Tokens the server sent (estimate)</span><b id="m-used">0</b></div>
+          <div class="track"><div class="fill" id="m-fill"></div></div>
+          <div class="mrow dim"><span>Reading all <span id="m-n">27</span> entries instead</span><b id="m-base">4,632</b></div>
+          <div class="track"><div class="fill base"></div></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-result">
+        <div class="phead"><h2 id="h-result">What the agent built</h2><span class="outcome" id="outcome"></span></div>
+        <iframe id="frame" title="Rendered result of the recorded run" sandbox="allow-scripts allow-same-origin"></iframe>
+        <div class="guard" id="guard"></div>
+        <p class="note" id="stats"></p>
+        <details class="code"><summary>Show the snippet the agent wrote</summary><pre id="code"></pre></details>
+      </section>
+    </div>
+    <p class="note wide">These runs used a catalog of 27 entries. It has 49 now, with a third source: Pxlkit React components. This page cannot render them. To try them, run <code>pnpm preview</code>, then open the <a id="preview" href="http://127.0.0.1:8781/">React preview</a>.</p>
   </section>
 
-  <section class="panel glass wide" aria-labelledby="h-result">
-    <h2 id="h-result">3 · The result</h2>
-    <div class="guard" id="guard"></div>
-    <div class="result">
-      <iframe id="frame" title="Rendered result of the recorded run" sandbox="allow-scripts allow-same-origin"></iframe>
-      <details class="code"><summary>Show the snippet the agent wrote</summary><pre id="code"></pre></details>
+  <!-- 3. The numbers -->
+  <section class="view" id="panel-gains" role="tabpanel" aria-labelledby="tab-gains" tabindex="-1" hidden>
+    <div class="head">
+      <h1>Finding the right parts takes <span id="g-pct">93%</span> fewer tokens than reading them all</h1>
+      <p class="lead">I tested the search on <span id="g-briefs">23</span> design briefs. For each brief, the server sent 1 search answer and 3 cards. The other bar is the size of all <span id="g-entries">49</span> entries.</p>
     </div>
-    <p class="note" id="stats"></p>
+
+    <section class="panel" aria-labelledby="h-c1">
+      <h2 id="h-c1">Tokens to read for each brief</h2>
+      <div class="bars" id="chart-search"></div>
+      <p class="takeaway">The right entry was in the first 3 results for <b id="g-pass">23 of 23</b> briefs. Claude wrote most of the expected answers, so treat this score as a draft.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-c2">
+      <h2 id="h-c2">Tokens in each full run</h2>
+      <p class="intro">A full run reads more than a search, because the agent also asks for real code details. The welcome screen needed the most detail. Its motion failed in runs 3 and 4, and works in runs 5 and 6, after I made the server send import paths. Select a run to watch it.</p>
+      <div class="bars runsbars" id="chart-runs"></div>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Numbers for each run">
+        <table>
+          <caption>The same runs as numbers</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col" class="num">Requests</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Saved</th><th scope="col" class="num">Time</th><th scope="col" class="num">Cost</th><th scope="col">Result</th></tr></thead>
+          <tbody id="runtable"></tbody>
+        </table>
+      </div>
+      <p class="note">“Saved” compares the tokens with reading all 27 entries.</p>
+    </section>
+
+    <section class="block" aria-labelledby="h-limits">
+      <h2 id="h-limits">What these numbers do not show</h2>
+      <ul class="limits">
+        <li><b>The bars for reading everything are sizes, not runs.</b> No agent ran that way. They count the entry records and leave out the longer readme texts.</li>
+        <li><b>Token counts are estimates.</b> They are bytes ÷ 4.</li>
+        <li><b>6 runs are a small sample.</b> They show how the server improved. They do not prove that the designs got better.</li>
+        <li><b>The 2 charts use different catalogs.</b> The runs used 27 entries. The search test used 49.</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- Shows under every tab -->
+  <section class="author" id="about" aria-labelledby="h-about">
+    <div class="me">
+      <div class="avatar" id="avatar">
+        <img class="photo" src="assets/avatar.webp" width="192" height="192" alt="Nikhil Gnanavel smiling, with round glasses and a pink shirt, in front of trees">
+        <img class="sprite" src="assets/avatar-pixel.png" width="192" height="192" alt="Pixel art portrait of Nikhil Gnanavel smiling, with round glasses and a pink shirt, in front of trees">
+        <canvas width="280" height="280" aria-hidden="true" hidden></canvas>
+      </div>
+      <h2 id="h-about">About me</h2>
+      <p class="who"><b>Nikhil Gnanavel</b><span>Toronto. I turn data and AI into products people actually use.</span></p>
+    </div>
+    <div class="bio">
+      <p>I lead a data and AI platform team at a large Canadian bank, and I still build hands-on: agent tooling, MCP servers, and small apps that put data in front of the people who need it.</p>
+      <p>I started in the lab: biotechnology at IIT Guwahati, an M.Sc. in molecular biology at Université de Montréal, then clinical research operations. My early days in clinical research taught me attention to detail, and that habit is what pulled me into data and then AI.</p>
+      <p>What I care about now is the step after the demo: getting an AI product into real use, measuring whether it helps, and keeping it reliable once people depend on it. I love designing in public, and this repo is one of many where I do that.</p>
+      <p class="ctl"><a class="btn" href="https://ng-sama.github.io/" rel="me">Visit my site</a><a class="btn ghost" href="https://www.linkedin.com/in/nikhil-gnanavel/" rel="me">Connect on LinkedIn</a></p>
+    </div>
   </section>
 </main>
+
 <footer class="foot">
   <p>Token counts are bytes ÷ 4 estimates. Cost and time come from each run's own record. Nothing on this page calls an API. The agent's snippet runs in the frame as written.</p>
 </footer>

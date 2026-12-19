@@ -1,7 +1,7 @@
 {
   "name": "magpie-mcp",
   "version": "1.0.0",
-  "description": "MCP server that serves the magpie-css-ui design toolkit to agents with token budgets, cache, rate limit and a usage log.",
+  "description": "MCP server that serves a design toolkit to agents, with token budgets, a cache, a rate limit and a usage log.",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx src/index.ts",

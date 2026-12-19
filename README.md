@@ -6,11 +6,15 @@ It has token-budgeted answers, a file cache, a rate limit, a usage log and an ev
 It serves design elements from 3 sources, plus rules and design skills, through 1 interface:
 
 - `sample-registry/`: 12 styles, modules and palettes that the owner wrote.
+  They come from `magpie-css-ui`, the owner's private design toolkit. You do not need that repo. The server reads only the files in this repo and the installed npm packages.
 - `src/sources/animejs/`: 15 parts of [Anime.js](https://github.com/juliangarnier/anime) (MIT), pulled as an npm package.
 - `src/sources/rules/` and `src/sources/skills/`: 22 design rules and a catalog of 13 design skills.
 - `src/sources/pxlkit/`: 22 React components of the [Pxlkit UI kit](https://github.com/joangeldelarosa/pxlkit) (MIT code), pulled as an npm package. Components only, no icons. They need React and Tailwind CSS v4.
 
 Status: the core, 7 tools and a replay demo page work. 6 real agent runs are in `demo/traces/`. Run `pnpm demo` and open http://127.0.0.1:8780/demo/. See `docs/DESIGN.md`.
+The demo also works on GitHub Pages, at `/magpie-mcp/demo/`. There it loads Anime.js from the jsDelivr CDN.
+The page has 3 tabs: the idea, the experiment and the gains. The **Theme** button switches between the 3 styles of `sample-registry/`. Each style has its own layout, with 7 palettes in total.
+A link can open a theme, for example `?theme=noir-dusk`. The page loads 4 fonts from Google Fonts.
 
 ## Design routing
 
@@ -79,3 +83,9 @@ MRR rose from 0.93. That is weak evidence, because Claude wrote the `use` text a
 No brief tests the pxlkit entries, the rules or the skills.
 The 6 recorded runs and the demo's token meter use the older catalog of 27 entries.
 **Treat this as a draft:** Claude wrote 20 labels after it read the entries, and tuned the search on 1 of the others. Token counts are bytes / 4 estimates.
+
+## Licence
+
+This repo is public for viewing only. It has no open-source licence, and all rights are reserved.
+You may read the code here. Ask the owner before you reuse the code or the entries in `sample-registry/`.
+Third-party parts keep their own licences. See `THIRD_PARTY_NOTICES.md`.
