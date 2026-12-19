@@ -37,7 +37,8 @@
   & :is(.btn, .themebtn, .tabs button, .shades label) { border-radius: .5rem; }
   & .btn:active:not(:disabled) { transform: translateY(1px); }
   & :is(.panel, .run, .themes, iframe, blockquote, .bar) { border-radius: .75rem; }
-  & :is(.panel, .steps) { border: 1px solid var(--line); }
+  & :is(.panel, .steps, .author) { border: 1px solid var(--line); }
+  & .author { border-radius: .75rem; }
   & .block { margin-top: 3rem; }
   & .tile { border-radius: .4rem; }
 
@@ -149,7 +150,8 @@
   & .run[aria-pressed="true"] { border-color: var(--pop); }
   & .run span { line-height: 1.2; font-size: .95rem; }
   & .outcome { font-size: 1rem; font-weight: 400; }
-  & .panel { border: var(--b) solid var(--text); box-shadow: var(--lg); }
+  & :is(.panel, .author) { border: var(--b) solid var(--text); box-shadow: var(--lg); }
+  & .author { grid-template-columns: minmax(0, 1fr); }
   & .stage { gap: 2rem; }
   & .stage .panel:last-child { order: -1; }
   & .trace { flex: 0 0 380px; }
