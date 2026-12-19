@@ -1,4 +1,5 @@
-/* Look: the aurora-glass style (night) from sample-registry. Tokens are the aurora-glass-night palette. */
+/* Looks: the 3 styles of sample-registry. This file holds the base layout, which is aurora-glass.
+   themes.css holds the colors of the other palettes and the layouts of noir-glass and pixel-retro. */
 :root {
   color-scheme: dark;
   --bg: #0b0e1a; --glass: rgba(22, 26, 44, 0.58); --glass-strong: rgba(26, 30, 52, 0.74);
@@ -7,7 +8,7 @@
   --blob-1: #2b3fb8; --blob-2: #7a2a8c; --blob-3: #106b66;
   --display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --magpie-edge: var(--text); --raised: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  --magpie-edge: var(--text); --accent-text: var(--accent); --raised: color-mix(in srgb, var(--accent) 16%, var(--bg));
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -18,7 +19,7 @@ h1 { margin: 0; font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.06; lett
 h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; font-weight: 600; }
 p { text-wrap: pretty; }
 b { font-weight: 600; }
-a { color: var(--accent); }
+a { color: var(--accent-text); }
 
 .field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .field i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .5; animation: drift 30s ease-in-out infinite alternate; }
@@ -52,8 +53,25 @@ main { max-width: 1180px; margin: 0 auto; }
 .btn.ghost { background: transparent; color: var(--text); border-color: var(--control-border); }
 .btn:active:not(:disabled), .tile:active { transform: scale(.97); }
 .btn:disabled { opacity: .45; cursor: default; }
-.link { padding: .3rem 0; border: 0; background: none; color: var(--accent); font: 500 .875rem Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
-:is(button, summary, a, .trace, .tablewrap):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.link { padding: .3rem 0; border: 0; background: none; color: var(--accent-text); font: 500 .875rem Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+:is(button, summary, a, .trace, .tablewrap):focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+/* Theme picker */
+.theming { position: relative; margin-left: -1rem; }
+.themebtn { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem 1.1rem; border: 1px solid var(--control-border); border-radius: 999px; background: transparent; color: var(--text); font: 600 .95rem Inter, system-ui, sans-serif; cursor: pointer; }
+.themebtn svg { width: 18px; height: 18px; }
+.themes { position: absolute; z-index: 9; right: 0; top: calc(100% + .7rem); width: min(23rem, calc(100vw - 2rem)); max-height: calc(100vh - 7rem); overflow: auto; padding: 1.1rem 1.2rem; border: 1px solid var(--control-border); border-radius: 20px; background: var(--bg); box-shadow: 0 20px 50px -12px var(--bg); }
+.tintro { margin: 0; font-size: .85rem; color: var(--text-dim); }
+.tstyle { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 1rem; margin: 1rem 0 0; padding: 1rem 0 0; border: 0; border-top: 1px solid var(--line); }
+.tstyle legend { float: left; grid-column: 2; padding: 0; font-weight: 600; }
+.tstyle .thumb { grid-column: 1; grid-row: 1 / span 3; width: 64px; fill: var(--accent-text); }
+.tstyle p { grid-column: 2; margin: 0; font-size: .85rem; color: var(--text-dim); }
+.shades { grid-column: 2; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.shades label { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding: .2rem .7rem .2rem .35rem; border: 1px solid var(--control-border); border-radius: 999px; font-size: .85rem; cursor: pointer; }
+.shades label:has(:checked) { border-color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-text); font-weight: 600; }
+.shades label:has(:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.shades input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.shades i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--control-border); background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); }
 
 /* Tab 1 */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
@@ -116,7 +134,7 @@ button.tile[aria-pressed="true"] { outline: 2px solid var(--text); outline-offse
 .trace .in { color: var(--text-dim); font: .78rem/1.45 var(--mono); margin-top: .15rem; overflow-wrap: anywhere; }
 .trace details { margin-top: .25rem; }
 .trace .empty { border: 0; color: var(--text-dim); }
-summary { cursor: pointer; color: var(--accent); font-size: .82rem; width: fit-content; }
+summary { cursor: pointer; color: var(--accent-text); font-size: .82rem; width: fit-content; }
 .trace pre { margin: .3rem 0 0; max-height: 11rem; overflow: auto; font-size: .74rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-dim); }
 .meter { margin-top: 1.1rem; }
 .mrow { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; font-weight: 500; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
@@ -174,8 +192,11 @@ th { color: var(--text-dim); font-weight: 500; }
 }
 @media (max-width: 640px) {
   .bar { padding: .4rem; border-radius: 26px; justify-content: center; }
-  .brand { display: none; }
-  .tabs { width: 100%; }
+  .brand, .themebtn span { display: none; }
+  .bar { flex-wrap: nowrap; gap: .2rem; }
+  .theming { margin: 0; }
+  .themebtn { width: 44px; padding: 0; justify-content: center; }
+  .tabs { flex: 1; min-width: 0; gap: 0; }
   .tabs button { flex: 1 1 auto; padding: .4rem .5rem; font-size: .88rem; }
   .steps, .words, .story, .limits { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: 0; }

@@ -362,6 +362,40 @@ for (const b of document.querySelectorAll("[data-go]")) {
   });
 }
 
+/* Themes. The small script in <head> sets the first one. */
+const root = document.documentElement;
+const themePanel = $("themes");
+function togglePanel(openIt) {
+  themePanel.hidden = !openIt;
+  $("themebtn").setAttribute("aria-expanded", String(openIt));
+}
+for (const r of themePanel.querySelectorAll("input")) r.checked = r.value === root.dataset.theme;
+themePanel.addEventListener("change", (e) => {
+  root.dataset.theme = e.target.value;
+  root.dataset.style = e.target.value.split("-")[0];
+  try {
+    localStorage.setItem("magpie-demo-theme", e.target.value);
+  } catch {
+    /* the choice lasts until the page closes */
+  }
+  // A ?theme= in the address would win over the new choice on reload.
+  const url = new URL(location.href);
+  url.searchParams.delete("theme");
+  history.replaceState(null, "", url);
+});
+$("themebtn").addEventListener("click", () => {
+  togglePanel(themePanel.hidden);
+  if (!themePanel.hidden) themePanel.querySelector(":checked")?.focus();
+});
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || themePanel.hidden) return;
+  togglePanel(false);
+  $("themebtn").focus();
+});
+addEventListener("pointerdown", (e) => {
+  if (!themePanel.hidden && !e.target.closest(".theming")) togglePanel(false);
+});
+
 // The React preview runs only on your own computer.
 if (!LOCAL) $("preview").replaceWith("http://127.0.0.1:8781/");
 fromHash();

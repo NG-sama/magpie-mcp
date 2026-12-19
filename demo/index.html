@@ -1,14 +1,26 @@
 <!doctype html>
-<html lang="en" data-mode="night">
+<html lang="en" data-theme="aurora-night" data-style="aurora">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>magpie-mcp · from brief to screen</title>
 <meta name="description" content="magpie-mcp is an MCP server that gives coding agents design parts on request. See 6 recorded runs and what they cost.">
+<script>
+// Set the theme before the first paint. A link can carry it: ?theme=noir-dusk
+(() => {
+  const ok = ["aurora-night", "aurora-day", "noir-dusk", "noir-midnight", "noir-void", "pixel-dark", "pixel-light"];
+  let saved = null;
+  try { saved = localStorage.getItem("magpie-demo-theme"); } catch {}
+  const t = [new URLSearchParams(location.search).get("theme"), saved].find((x) => ok.includes(x)) ?? ok[0];
+  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.style = t.split("-")[0];
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=VT323&display=swap">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="themes.css">
 </head>
 <body>
 <div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -19,6 +31,40 @@
     <button role="tab" type="button" id="tab-idea" aria-controls="panel-idea" data-tab="idea">The idea</button>
     <button role="tab" type="button" id="tab-runs" aria-controls="panel-runs" data-tab="runs">The experiment</button>
     <button role="tab" type="button" id="tab-gains" aria-controls="panel-gains" data-tab="gains">The gains</button>
+  </div>
+  <div class="theming">
+    <button class="themebtn" id="themebtn" type="button" aria-expanded="false" aria-controls="themes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16z" fill="currentColor"/><circle cx="10" cy="10" r="7.200" fill="none" stroke="currentColor" stroke-width="1.600"/></svg><span>Theme</span></button>
+    <div class="themes" id="themes" hidden>
+      <p class="tintro">Each theme is a style from the toolkit, with its own layout. The agent's screens keep their recorded look.</p>
+      <fieldset class="tstyle">
+        <legend>Aurora Glass</legend>
+        <svg class="thumb" viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="4" width="56" height="6" rx="3"/><rect x="4" y="16" width="26" height="24" rx="3" opacity=".45"/><rect x="34" y="16" width="26" height="24" rx="3"/></svg>
+        <p>Top bar, two columns</p>
+        <div class="shades">
+          <label><input type="radio" name="theme" value="aurora-night"><i style="--a:#0b0e1a;--b:#8fb8ff" aria-hidden="true"></i>Night</label>
+          <label><input type="radio" name="theme" value="aurora-day"><i style="--a:#eef2fb;--b:#1d5bd8" aria-hidden="true"></i>Day</label>
+        </div>
+      </fieldset>
+      <fieldset class="tstyle">
+        <legend>Noir Glass</legend>
+        <svg class="thumb" viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="4" width="13" height="36" rx="2"/><rect x="21" y="4" width="39" height="9" rx="2" opacity=".45"/><rect x="21" y="17" width="10" height="23" rx="2" opacity=".45"/><rect x="35" y="17" width="25" height="23" rx="2"/></svg>
+        <p>Dashboard with a sidebar</p>
+        <div class="shades">
+          <label><input type="radio" name="theme" value="noir-dusk"><i style="--a:#1a1d24;--b:#5f62f0" aria-hidden="true"></i>Dusk</label>
+          <label><input type="radio" name="theme" value="noir-midnight"><i style="--a:#0b0d12;--b:#5f62f0" aria-hidden="true"></i>Midnight</label>
+          <label><input type="radio" name="theme" value="noir-void"><i style="--a:#050506;--b:#5f62f0" aria-hidden="true"></i>Void</label>
+        </div>
+      </fieldset>
+      <fieldset class="tstyle">
+        <legend>Pixel Retro</legend>
+        <svg class="thumb" viewBox="0 0 64 44" aria-hidden="true"><rect x="16" y="4" width="32" height="5"/><rect x="16" y="13" width="9" height="5" opacity=".45"/><rect x="27.500" y="13" width="9" height="5" opacity=".45"/><rect x="39" y="13" width="9" height="5" opacity=".45"/><rect x="16" y="22" width="32" height="18"/></svg>
+        <p>Arcade cabinet, one column</p>
+        <div class="shades">
+          <label><input type="radio" name="theme" value="pixel-dark"><i style="--a:#0f1b2d;--b:#ffd23f" aria-hidden="true"></i>Dark</label>
+          <label><input type="radio" name="theme" value="pixel-light"><i style="--a:#f6efe1;--b:#c8383d" aria-hidden="true"></i>Light</label>
+        </div>
+      </fieldset>
+    </div>
   </div>
 </header>
 
@@ -135,11 +181,12 @@
       <div class="bars runsbars" id="chart-runs"></div>
       <div class="tablewrap" tabindex="0" role="region" aria-label="Numbers for each run">
         <table>
-          <caption>The same runs as numbers. “Saved” compares the tokens with reading all 27 entries.</caption>
+          <caption>The same runs as numbers</caption>
           <thead><tr><th scope="col">Run</th><th scope="col" class="num">Requests</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Saved</th><th scope="col" class="num">Time</th><th scope="col" class="num">Cost</th><th scope="col">Result</th></tr></thead>
           <tbody id="runtable"></tbody>
         </table>
       </div>
+      <p class="note">“Saved” compares the tokens with reading all 27 entries.</p>
     </section>
 
     <section class="block" aria-labelledby="h-limits">

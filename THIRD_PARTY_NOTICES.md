@@ -18,7 +18,7 @@ If you ever copy Anime.js source files into this repo, copy that licence text ne
 
 ## Demo page fonts
 
-`demo/index.html` loads Bricolage Grotesque and Inter from Google Fonts. Both use the SIL Open Font License 1.1.
+`demo/index.html` loads Bricolage Grotesque, Inter, Press Start 2P and VT323 from Google Fonts. All 4 use the SIL Open Font License 1.1.
 No font files are copied into this repo.
 
 ## Pxlkit UI kit
