@@ -16,6 +16,11 @@
 The MIT licence text is in the package: `node_modules/animejs/LICENSE.md`.
 If you ever copy Anime.js source files into this repo, copy that licence text next to them.
 
+## Demo page fonts
+
+`demo/index.html` loads Bricolage Grotesque and Inter from Google Fonts. Both use the SIL Open Font License 1.1.
+No font files are copied into this repo.
+
 ## Pxlkit UI kit
 
 - Project: Pxlkit, a pixel-style UI kit, by Joangel De La Rosa and Pxlkit Contributors.

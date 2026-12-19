@@ -9,7 +9,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORT = Number(process.env.PORT ?? 8780);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 // Only these folders are public. Nothing else in the repo is served.
-const ALLOWED = ["demo/", "node_modules/animejs/dist/", "sample-registry/"];
+const ALLOWED = ["demo/", "node_modules/animejs/dist/", "sample-registry/", "eval/results.json"];
 
 createServer(async (req, res) => {
   try {

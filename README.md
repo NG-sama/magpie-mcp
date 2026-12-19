@@ -13,6 +13,7 @@ It serves design elements from 3 sources, plus rules and design skills, through 
 
 Status: the core, 7 tools and a replay demo page work. 6 real agent runs are in `demo/traces/`. Run `pnpm demo` and open http://127.0.0.1:8780/demo/. See `docs/DESIGN.md`.
 The demo also works on GitHub Pages, at `/magpie-mcp/demo/`. There it loads Anime.js from the jsDelivr CDN.
+The page has 3 tabs: the idea, the experiment and the gains. It loads 2 fonts from Google Fonts.
 
 ## Design routing
 
