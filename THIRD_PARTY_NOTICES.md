@@ -8,6 +8,7 @@
 - Licence: MIT. Copyright (c) 2025 Julian Garnier.
 - How this repo uses it: as an npm dependency (`pnpm add animejs`, version 4.5.0 when written).
   No Anime.js source code is copied into this repo.
+  When the demo page runs on a web host, it loads Anime.js 4.5.0 from the jsDelivr CDN.
 - Where it appears: `src/sources/animejs/` describes 15 parts of Anime.js as registry entries.
   The MCP server offers them next to the entries in `sample-registry/`.
   Each entry carries the origin URL, the licence and the install path.

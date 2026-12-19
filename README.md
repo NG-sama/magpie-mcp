@@ -12,6 +12,7 @@ It serves design elements from 3 sources, plus rules and design skills, through 
 - `src/sources/pxlkit/`: 22 React components of the [Pxlkit UI kit](https://github.com/joangeldelarosa/pxlkit) (MIT code), pulled as an npm package. Components only, no icons. They need React and Tailwind CSS v4.
 
 Status: the core, 7 tools and a replay demo page work. 6 real agent runs are in `demo/traces/`. Run `pnpm demo` and open http://127.0.0.1:8780/demo/. See `docs/DESIGN.md`.
+The demo also works on GitHub Pages, at `/magpie-mcp/demo/`. There it loads Anime.js from the jsDelivr CDN.
 
 ## Design routing
 

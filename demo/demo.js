@@ -110,6 +110,12 @@ function snippetOf(t) {
   return m ? m[1] : "";
 }
 
+// GitHub Pages does not serve node_modules, so a hosted page loads the same Anime.js version from a CDN.
+// Only the frame changes. The snippet on the page stays as the agent wrote it.
+const LOCAL = ["127.0.0.1", "localhost"].includes(location.hostname);
+const ANIME_CDN = "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/";
+const hostedPaths = (html) => (LOCAL ? html : html.replaceAll("/node_modules/animejs/dist/", ANIME_CDN));
+
 function frameDoc(t, snippet) {
   const pal = t.steps.map((s) => (s.tool === "get_palette" ? parse(s.result)?.text : "")).find(Boolean) ?? "";
   const base = `<style>${pal}\nbody{margin:0;background:var(--bg,#0b0e1a);color:var(--text,#eef1f8);font-family:system-ui,sans-serif}</style>`;
@@ -146,7 +152,7 @@ function renderResult() {
   if (slugs.length) pills.push(`<span class="pill dim">entries read: ${esc(slugs.join(", "))}</span>`);
   if (sources.size > 1) pills.push('<span class="pill ok">2 sources in 1 answer</span>');
   $("guard").innerHTML = pills.join("");
-  setFrame(frameDoc(t, snippet));
+  setFrame(frameDoc(t, hostedPaths(snippet)));
   $("code").textContent = snippet.trim();
   const r = t.result;
   $("stats").textContent = `${t.toolCalls} tool calls · ${fmt(t.serverTokensOut)} tokens from the server (estimate) · ${r.turns} agent turns · ${(r.durationMs / 1000).toFixed(1)} s · $${r.costUsd.toFixed(3)} for the whole run.`;
