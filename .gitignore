@@ -5,3 +5,6 @@ usage.jsonl
 demo/recordings/*.jsonl
 demo/recordings/*.err
 !demo/recordings/usage-*.jsonl
+.claude/settings.json
+.entire/
+.lavish/
