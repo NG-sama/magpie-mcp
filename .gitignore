@@ -1,10 +1,20 @@
 node_modules/
 dist/
 usage.jsonl
-.env
+# Only the example environment file is committed.
+.env*
+!.env.example
 demo/recordings/*.jsonl
 demo/recordings/*.err
 !demo/recordings/usage-*.jsonl
-.claude/settings.json
+# Local agent files are ignored. The design skill and the commit checks ship with the repo.
+.claude/*
+!.claude/commit-checks.sh
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/magpie-design/
 .entire/
 .lavish/
+scratch/
+tmp/
+.ipynb_checkpoints/
