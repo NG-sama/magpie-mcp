@@ -1,0 +1,7 @@
+{
+  // Builds the published package. The JSON files that the server reads go to dist/ next to the code. Tests stay out.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "resolveJsonModule": true },
+  "include": ["src", "src/**/*.json"],
+  "exclude": ["src/**/*.test.ts"]
+}

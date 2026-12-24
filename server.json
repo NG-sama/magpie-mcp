@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NG-sama/magpie-mcp",
+  "title": "Magpie",
+  "description": "Design styles, palettes, UI parts, rules and design skills for agents, in token-budgeted answers.",
+  "repository": {
+    "url": "https://github.com/NG-sama/magpie-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@ng-sama/magpie-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MAGPIE_USAGE_FILE",
+          "description": "File for the usage log, 1 JSON line per tool call. Without it, the log stays in memory.",
+          "isRequired": false,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}
