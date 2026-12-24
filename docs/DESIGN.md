@@ -95,7 +95,7 @@ To update a skill: change its commit in `vendor.json`, run the script, read the 
 
 ## Lessons from 6 recorded agent runs
 
-The traces are in `demo/traces/`. The README lists the findings.
+The traces are in `demo/traces/`. [EVALUATION.md](EVALUATION.md) lists the findings.
 
 - A search for "fade in" matched almost every entry, because "in" matched as a prefix. Fix: stopwords and a minimum prefix length.
 - An agent guessed an import path that did not exist. Fix: show `import` on the cards.
