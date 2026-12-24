@@ -13,7 +13,7 @@
     "preview": "vite --config preview/vite.config.ts",
     "eval:count": "tsx --env-file-if-exists=.env eval/count.ts"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",

@@ -86,6 +86,5 @@ The 6 recorded runs and the demo's token meter use the older catalog of 27 entri
 
 ## Licence
 
-This repo is public for viewing only. It has no open-source licence, and all rights are reserved.
-You may read the code here. Ask the owner before you reuse the code or the entries in `sample-registry/`.
-Third-party parts keep their own licences. See `THIRD_PARTY_NOTICES.md`.
+The owner's code and the entries in `sample-registry/` are under the MIT licence. See `LICENSE`.
+`skills/vendor/` and other third-party parts keep their own licences. See `THIRD_PARTY_NOTICES.md`.

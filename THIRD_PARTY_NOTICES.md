@@ -1,5 +1,8 @@
 # Third-party notices
 
+**Scope:** the MIT licence in `LICENSE` covers the owner's own code and the entries in `sample-registry/`.
+It does not cover `skills/vendor/` or other third-party parts. They keep their own licences, listed below.
+
 ## Anime.js
 
 - Project: Anime.js, a JavaScript animation engine, by Julian Garnier.
