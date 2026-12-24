@@ -1,88 +1,158 @@
 # magpie-mcp
 
-An MCP server that serves a design toolkit to agents.
-It has token-budgeted answers, a file cache, a rate limit, a usage log and an eval set.
+An MCP server that lets a coding agent ask for design parts, and get only the ones a screen needs.
 
-It serves design elements from 3 sources, plus rules and design skills, through 1 interface:
+[![Recording of the demo page. A banking welcome screen draws its logo and scrambles its headline. Then the 13 server requests behind it replay one by one, next to a token meter. It ends on a chart: 744 tokens for each brief, against 10,082 for the whole catalog.](docs/assets/demo.webp)](https://ng-sama.github.io/magpie-mcp/demo/)
 
-- `sample-registry/`: 12 styles, modules and palettes that the owner wrote.
-  They come from `magpie-css-ui`, the owner's private design toolkit. You do not need that repo. The server reads only the files in this repo and the installed npm packages.
-- `src/sources/animejs/`: 15 parts of [Anime.js](https://github.com/juliangarnier/anime) (MIT), pulled as an npm package.
-- `src/sources/rules/` and `src/sources/skills/`: 22 design rules and a catalog of 13 design skills.
-- `src/sources/pxlkit/`: 22 React components of the [Pxlkit UI kit](https://github.com/joangeldelarosa/pxlkit) (MIT code), pulled as an npm package. Components only, no icons. They need React and Tailwind CSS v4.
+*A replay of recorded run 6, at 1.3x speed. [Open the live demo](https://ng-sama.github.io/magpie-mcp/demo/).*
 
-Status: the core, 7 tools and a replay demo page work. 6 real agent runs are in `demo/traces/`. Run `pnpm demo` and open http://127.0.0.1:8780/demo/. See `docs/DESIGN.md`.
-The demo also works on GitHub Pages, at `/magpie-mcp/demo/`. There it loads Anime.js from the jsDelivr CDN.
-The page has 3 tabs: the idea, the experiment and the gains. The **Theme** button switches between the 3 styles of `sample-registry/`. Each style has its own layout, with 7 palettes in total.
-A link can open a theme, for example `?theme=noir-dusk`. The page loads 4 fonts from Google Fonts.
+## Problem
 
-## Design routing
+Coding agents tend to make generic interfaces. They guess the colors, the spacing and the motion.
+A design system fixes that, but it is expensive to load. The catalog records here come to about 10,082 tokens, before any readme or source file.
 
-Start with `route_brief`. It names the parts, rules and skill sections for a task. `read_skill` then returns 1 section at a time.
-The repo copies the Markdown of 6 published design skills into `skills/vendor/`, with their licences. See `THIRD_PARTY_NOTICES.md`.
-In Claude Code, open this repo: `.mcp.json` offers the server, and the `magpie-design` skill tells the session how to use it.
+## Approach
 
-## Tools
+The server holds the catalog and the agent asks questions. Short cards come first, and more detail only on request.
+Most answers have a token budget. When the server leaves something out, it says so.
+
+```mermaid
+flowchart LR
+  A[Coding agent] -->|MCP over stdio| B[src/server.ts<br/>7 tools, no logic]
+  B --> C[src/core<br/>routing, search, budgets,<br/>cache, rate limit]
+  C --> D[Catalog<br/>styles, palettes, modules,<br/>rules, skills]
+  C --> E[usage.jsonl<br/>1 line per call]
+```
 
 | Tool | What it does |
 | --- | --- |
-| `route_brief` | For a design brief: parts, rules and skill sections to read. |
-| `read_skill` | Outline or 1 section of a copied skill. |
+| `route_brief` | Start here. For a design brief: parts, rules and skill sections to read, with token costs. |
 | `search_entries` | Short cards, best first. Cut at `max_tokens`. |
-| `get_entry` | One entry at 4 detail levels: card, manifest, readme, files. Says the next level. |
+| `get_entry` | One entry at 4 detail levels: card, manifest, readme, files. Names the next level. |
 | `get_palette` | Color tokens as CSS variables or JSON. |
+| `read_skill` | The outline of a copied design skill, or 1 section of it. |
 | `check_tokens` | Lists colors and `--variables` in a snippet that a palette does not define. |
 | `usage_report` | Calls, errors, tokens, cache hit rate, latency. |
 
+The catalog has 49 design elements, 22 rules and 13 skills:
+
+- 12 styles, palettes and modules that the owner wrote, taken from a private design toolkit. You do not need that toolkit.
+- 15 parts of [Anime.js](https://github.com/juliangarnier/anime) and 22 React components of the [Pxlkit UI kit](https://github.com/joangeldelarosa/pxlkit). Both are npm dependencies.
+- 22 short design rules, and 13 published design skills. The text of 6 skills is copied here with its licences.
+
+## Quick start
+
+You need Node.js and pnpm.
+
+```sh
+git clone https://github.com/NG-sama/magpie-mcp.git
+cd magpie-mcp
+pnpm install
+```
+
+**Claude Code, in this repo:** open the folder and approve the `magpie` server. `.mcp.json` sets it up, and the `magpie-design` skill tells the session how to use it.
+
+**Claude Code, in another project:** run this there, with your own path.
+
+```sh
+claude mcp add magpie -- /path/to/magpie-mcp/node_modules/.bin/tsx /path/to/magpie-mcp/src/index.ts
+```
+
+**Any other MCP host that starts stdio servers:** most read a config of this shape.
+
+```json
+{
+  "mcpServers": {
+    "magpie": {
+      "command": "/path/to/magpie-mcp/node_modules/.bin/tsx",
+      "args": ["/path/to/magpie-mcp/src/index.ts"]
+    }
+  }
+}
+```
+
+Then ask for a screen. A good first call is `route_brief` with the brief in plain words.
+
+## Results, and their limits
+
+| For each of 23 design briefs | Tokens | Right entry in the top 3 |
+| --- | --- | --- |
+| Read all 49 design elements | 10,082 | not applicable |
+| 1 search and 3 cards | 744 mean, 798 p95 | 23 of 23 |
+
+MRR is 0.96. MRR shows how near the top the right entry ranks; 1.0 is best. The source is [eval/results.md](eval/results.md).
+
+- **The labels are a draft.** Claude wrote most of them after it read the entries, so the score is probably too high.
+- **Token counts are estimates.** They are bytes / 4, not a tokenizer count.
+- **"Read all" is a size, not a run.** No agent worked that way.
+- **Each recorded brief and server version has 1 run.** That is enough to find bugs. It does not prove that designs got better.
+
+## What failed, and what changed
+
+I recorded agents that used the server, fixed what broke, and ran them again. [docs/EVALUATION.md](docs/EVALUATION.md) has every run.
+
+1. **Search matched the word "in".** "Gentle fade in rise card entrance" returned a drag module first, so the agent gave up on the library.
+   Search now has stopwords, and prefix matches need 4 or more letters.
+2. **A pointer to the docs is not documentation.** The agent got a link, then wrote the API calls from memory.
+   The `readme` level now returns the real type signatures from the installed package.
+3. **A name that looks like a path gets used as one.** The entry is `animejs-animate`, but the folder is `animation`. The agent guessed, and the page broke.
+   Cards now show the `import` path.
+
+## Observability
+
+A server that promises to save tokens has to show what it spends.
+
+**Usage log.** Each tool call adds 1 JSON line to `usage.jsonl`, also when the call fails or is refused. Set `MAGPIE_USAGE_FILE` to move the file.
+A line holds the tool, client, result, latency, estimated tokens and cache hit. It does not hold the query or the answer. An error message can name the slug that was asked for.
+
+```json
+{"ts":"2026-12-24T21:03:40.694Z","tool":"get_entry","client":"mcp-stdio","ok":true,"latencyMs":3.7,"tokensOut":395,"cacheHit":true}
+```
+
+**`usage_report`.** The agent can read the totals during a session. This is real output, with line breaks added.
+I replayed the 13 requests of run 6 twice against 1 server, over stdio:
+
+```json
+{
+  "calls": 26, "errors": 0, "tokensOut": 8068,
+  "cacheHitRate": 0.11538461538461539,
+  "p50Ms": 0.26, "p95Ms": 4.66,
+  "byTool": { "search_entries": 6, "get_palette": 2, "get_entry": 16, "check_tokens": 2 },
+  "estimate": "tokens are bytes / 4", "_tokens_est": 54
+}
+```
+
+- **Cache hit rate** counts all calls, but only `readme` reads use the file cache. Here, 3 of 26 calls hit: the 3 readme reads of the second pass.
+  The key includes the file's modified time, so an edited file is read again.
+- **Token budgets** apply to `search_entries`, `get_entry`, `route_brief` and `read_skill`, through `max_tokens`.
+  An answer says what it dropped or that it was cut. Search always returns at least 1 card.
+- **Rate limit:** 30 calls in a burst, then 5 per second. I sent 40 searches at once. 30 passed and 10 were refused with "Rate limit reached. Retry in 196 ms."
+  Refused calls are in the log as `rate_limited`.
+- **Limits:** the report covers 1 server process and starts at zero on restart. The log file stays. There is no dashboard or alert.
+
+## What it does not do
+
+- It does not generate or judge designs. It gives parts and checks colors against a palette.
+- It does not understand synonyms. Routing matches whole words, and no eval measures routing yet.
+- It has no HTTP endpoint and no authentication. It runs locally over stdio.
+- It is reference code, not a production service.
+
 ## Commands
 
-- `pnpm install`
-- `pnpm dev` runs the server on stdio.
-- `pnpm typecheck`
-- `pnpm test` (51 tests, including one that starts the real server over stdio)
-- `pnpm eval` writes `eval/results.md` (token counts are estimates)
-- `pnpm eval:count` measures the same texts through OpenRouter and writes `eval/counts.md`. It costs money.
-  Put `OPENROUTER_API_KEY=...` in `.env` (Git ignores it). Set a spending limit on the key. Without a key, the command only shows its plan.
-- `pnpm preview` shows the Pxlkit components at http://127.0.0.1:8781/
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Runs the server on stdio. |
+| `pnpm typecheck`, `pnpm test` | Checks the types, and runs 51 tests. One starts the real server over stdio. |
+| `pnpm eval` | Writes `eval/results.md`. |
+| `pnpm eval:count` | Measures tokens through OpenRouter. It costs money and needs a key. See [docs/EVALUATION.md](docs/EVALUATION.md). |
+| `pnpm demo` | Serves the demo at http://127.0.0.1:8780/demo/. |
+| `pnpm preview` | Shows the Pxlkit components at http://127.0.0.1:8781/. |
 
-## What the recorded runs showed
+## More
 
-I ran `claude -p` against the server 4 times with design briefs. The traces are in `demo/traces/`.
-
-- **Run 1 found a real bug.** The search "gentle fade in rise card entrance" returned `animejs-draggable` first. The word "in" matched almost every entry as a prefix. The agent gave up on Anime.js and wrote a CSS keyframe.
-- **The fix:** stopwords, a minimum prefix length, and tags such as `fade` and `entrance` on the Anime.js entries. The 3 queries from that run are now eval briefs `b21` to `b23`. The tags were tuned on b21, so b21 is a training case.
-- **Run 2:** the search found `animejs-animate`. The agent still chose a CSS keyframe. That is a fair choice for a simple fade.
-- **Run 3:** a brief that needs SVG drawing and text motion picked `noir-glass` plus `animejs-svg` and `animejs-text`. Two systems, one answer. But the `readme` level returned only a pointer, so the agent wrote the Anime.js calls from memory.
-- **The fix:** for Anime.js entries, `readme` now returns the real `.d.ts` signatures from the installed package, for example `createDrawable(selector, start?, end?)` in 285 tokens.
-- **Run 4:** the agent read those signatures, but its page is broken. It imported `animate/index.js`. The real folder is `animation`. The entry slug and the import path differ, and the search card did not show the path.
-- **The fix:** search cards and entry cards now show `import`.
-- **Run 5:** the page works in a headless browser: the lines draw and the headline scrambles. The agent tried to read the shared option types with `Grep`, `Bash` and `Read`. All 3 were disabled.
-- **The fix:** `readme` now also returns the shared option types with their comments, for example the named character sets of `scrambleText`.
-- **Run 6:** the page works. 4 shapes draw and the headline scrambles, then shows "Money, made calm."
-
-Runs 3 and 4 stay in the demo as they happened, with their errors.
-
-- **Run 7 (pxlkit, not in the demo):** a brief for a React code-entry screen. The agent read the readme of 4 pxlkit entries and wrote 1 TSX file.
-  The file passes `tsc --strict` against the installed package. A made-up prop value fails the same check.
-  To try it: run `pnpm preview` and open http://127.0.0.1:8781/. The preview loads 3 fonts from Google Fonts.
-  In a headless browser, a wrong code shows the error, and the fake check accepts `123456`.
-
-- **Run 8 (routing, not in the demo):** the welcome screen brief of run 6. The agent called `route_brief` first, then read 1 section of a copied skill.
-  Its page works in a headless browser: 2 logo lines draw, and the headline scrambles, then settles.
-  It used about 4,931 server tokens. Run 6 used 3,668. Routing added design guidance here. It did not save tokens.
-  1 run for each brief is too few to say that the design got better.
-
-Each run cost about $0.07 to $0.14 (the run's own `total_cost_usd`).
-
-## Eval (draft labels)
-
-On 23 briefs, the tools use about 744 tokens per brief (mean). Reading all 49 design elements costs about 10,082.
-The right entry is in the top 3 for 23 of 23 briefs. MRR is 0.96. MRR shows how near the top the right entry ranks; 1.0 is best.
-Usage metadata made both numbers larger: cards now say when to use and avoid an entry (563 to 744 tokens).
-MRR rose from 0.93. That is weak evidence, because Claude wrote the `use` text after it had seen the briefs.
-No brief tests the pxlkit entries, the rules or the skills.
-The 6 recorded runs and the demo's token meter use the older catalog of 27 entries.
-**Treat this as a draft:** Claude wrote 20 labels after it read the entries, and tuned the search on 1 of the others. Token counts are bytes / 4 estimates.
+- [docs/DECISIONS.md](docs/DECISIONS.md): the main choices, why, and what they cost.
+- [docs/EVALUATION.md](docs/EVALUATION.md): all 8 agent runs and the search eval.
+- [docs/DESIGN.md](docs/DESIGN.md): architecture, sources and open items.
 
 ## Licence
 
