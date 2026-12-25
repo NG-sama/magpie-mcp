@@ -1,0 +1,2 @@
+# False positive: line 115 is the SHA-256 of a vendored file whose name contains "key".
+skills/vendor.lock.json:generic-api-key:115
