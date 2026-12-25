@@ -1,0 +1,20 @@
+{
+  "_note": "Claude wrote the briefs and labels after it read the catalog, and fixed them before the first run. 'plain' uses words from the catalog or the route table. 'synonym' asks for the same thing in other words. A person's blind briefs go in blind-briefs.json, not here.",
+  "pairs": [
+    { "id": "p01", "plain": "Animate a card entrance with a fade", "synonym": "Make a tile appear softly instead of popping up", "routes": ["motion"], "entries": ["animejs-animate", "pxlkit-fade-in"] },
+    { "id": "p02", "plain": "A React modal to confirm a delete", "synonym": "A pop-up that asks are you sure before removing something", "routes": ["component"], "entries": ["pxlkit-modal", "ui-kit"] },
+    { "id": "p03", "plain": "An OTP input for a verification code", "synonym": "Six little squares for the digits we text to the customer", "routes": ["component"], "entries": ["pxlkit-otp-input"] },
+    { "id": "p04", "plain": "Check keyboard focus and contrast", "synonym": "Can people who do not use a mouse or have weak eyesight get through this?", "routes": ["accessibility"], "entries": [] },
+    { "id": "p05", "plain": "A landing page hero in a dark glossy style", "synonym": "The first screen visitors see, moody and shiny like polished black stone", "routes": ["landing"], "entries": ["noir-glass"] },
+    { "id": "p06", "plain": "Review and critique this settings page", "synonym": "Tell me what is wrong with this preferences screen", "routes": ["review"], "entries": [] },
+    { "id": "p07", "plain": "Polish the button hover and press details", "synonym": "It works but looks cheap, give the controls some finesse", "routes": ["polish"], "entries": [] },
+    { "id": "p08", "plain": "An 8-bit pixel style form component", "synonym": "Sign-up fields that look like an old Nintendo cartridge game", "routes": ["component"], "entries": ["pixel-retro"] },
+    { "id": "p09", "plain": "A toast notification component for success feedback", "synonym": "A brief note that slips in to say the save worked, then goes away", "routes": ["component"], "entries": ["pxlkit-toast", "ui-kit"] },
+    { "id": "p10", "plain": "A drag interaction with spring motion", "synonym": "Let me fling a photo around and have it bounce back", "routes": ["motion"], "entries": ["animejs-draggable", "animejs-easings-spring"] },
+    { "id": "p11", "plain": "A React sparkline component that shows a trend", "synonym": "A tiny graph of whether my balance is going up or down", "routes": ["component"], "entries": ["pxlkit-sparkline"] },
+    { "id": "p12", "plain": "A stepper component for onboarding", "synonym": "Show newcomers how far along they are while they set up an account", "routes": ["component"], "entries": ["pxlkit-stepper"] },
+    { "id": "p13", "plain": "A marketing website with pastel frosted glass", "synonym": "A promo site in baby blue and pink with see-through layers", "routes": ["landing"], "entries": ["aurora-glass", "aurora-glass-day"] },
+    { "id": "p14", "plain": "An SVG logo that draws itself with a line animation", "synonym": "Our emblem sketched stroke by stroke as if by hand", "routes": ["motion"], "entries": ["animejs-svg"] },
+    { "id": "p15", "plain": "An empty state component for a list with no data", "synonym": "What to display before the user has added anything", "routes": ["component"], "entries": ["pxlkit-empty-state", "ui-kit"] }
+  ]
+}

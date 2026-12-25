@@ -82,6 +82,8 @@ Then ask for a screen. A good first call is `route_brief` with the brief in plai
 
 MRR is 0.96. MRR shows how near the top the right entry ranks; 1.0 is best. The source is [eval/results.md](eval/results.md).
 
+- **Synonyms fail.** `route_brief` picks the right route for 15 of 15 briefs in catalog words, and for 0 of 15 that ask for the same things in other words.
+  Claude wrote those pairs and avoided the matching words on purpose, so 0 is a worst case. The source is [eval/route-results.md](eval/route-results.md).
 - **The labels are a draft.** Claude wrote most of them after it read the entries, so the score is probably too high.
 - **Token counts are estimates.** They are bytes / 4, not a tokenizer count.
 - **"Read all" is a size, not a run.** No agent worked that way.
@@ -133,7 +135,7 @@ I replayed the 13 requests of run 6 twice against 1 server, over stdio:
 ## What it does not do
 
 - It does not generate or judge designs. It gives parts and checks colors against a palette.
-- It does not understand synonyms. Routing matches whole words, and no eval measures routing yet.
+- It does not understand synonyms. Routing matches whole words. A brief with no match gets the general `build` route.
 - It has no HTTP endpoint and no authentication. It runs locally over stdio.
 - It is reference code, not a production service.
 
@@ -142,8 +144,9 @@ I replayed the 13 requests of run 6 twice against 1 server, over stdio:
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Runs the server on stdio. |
-| `pnpm typecheck`, `pnpm test` | Checks the types, and runs 51 tests. One starts the real server over stdio. |
+| `pnpm typecheck`, `pnpm test` | Checks the types, and runs 56 tests. One starts the real server over stdio. |
 | `pnpm eval` | Writes `eval/results.md`. |
+| `pnpm eval:route` | Scores `route_brief` and writes `eval/route-results.md`. |
 | `pnpm eval:count` | Measures tokens through OpenRouter. It costs money and needs a key. See [docs/EVALUATION.md](docs/EVALUATION.md). |
 | `pnpm demo` | Serves the demo at http://127.0.0.1:8780/demo/. |
 | `pnpm preview` | Shows the Pxlkit components at http://127.0.0.1:8781/. |
