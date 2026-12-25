@@ -28,39 +28,31 @@ The unscoped npm name `magpie-mcp` belongs to an unrelated project. Do not write
 
 Provenance is a signed link from the package to the commit and workflow that built it.
 npm accepts it only from a supported CI service, for example a GitHub-hosted runner. A publish from a laptop has no provenance.
-This repo has no publish workflow yet.
+`.github/workflows/publish.yml` does the release. It starts only by hand and only from `main`.
+One job runs the checks and packs the tarball. A second job publishes that tarball. Only the second job can sign in to npm, and it runs no code from this repo.
 
 **Warning:** You cannot reuse a published version number, even after you unpublish it.
 
-1. Add `.github/workflows/publish.yml`:
+### First release
 
-   ```yaml
-   name: Publish to npm
-   on: workflow_dispatch
-   permissions:
-     contents: read
-     id-token: write # npm needs it for provenance
-   jobs:
-     publish:
-       runs-on: ubuntu-latest
-       steps:
-         - uses: actions/checkout@v6
-         - uses: pnpm/action-setup@v4
-         - uses: actions/setup-node@v6
-           with:
-             node-version: 24
-             registry-url: https://registry.npmjs.org
-         - run: pnpm install --frozen-lockfile
-         - run: pnpm typecheck && pnpm test && pnpm test:package
-         - run: pnpm publish --provenance --access public --no-git-checks
-           env:
-             NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-   ```
+npm has no settings page for a package that does not exist yet, so the first release needs a token.
 
-2. Create a granular npm token that expires soon and can write to the scope. Save it as the repository secret `NPM_TOKEN`.
-3. Run the workflow from `main`.
-4. After the first release, open the package settings on npmjs.com and add this workflow as a trusted publisher. Allow `npm publish`.
-5. Remove the `env` block from the workflow, then delete the secret and the token. Later releases sign in with a short-lived GitHub identity.
+1. Create a granular npm token that expires soon and can write to the scope.
+2. Save it as the repository secret `NPM_TOKEN`: run `gh secret set NPM_TOKEN` and paste the token.
+3. Open Actions, select `publish` and run it from `main` with `dry-run` checked. Read the file list in the log.
+4. Run it again with `dry-run` cleared.
+5. Delete the repository secret, then delete the token on npmjs.com.
+
+### Later releases
+
+A trusted publisher lets npm accept this workflow without a stored token. GitHub gives each run a short-lived identity.
+
+**Warning:** A new trusted publisher expires after 2 days if no release succeeds. Add it when the next release is ready.
+
+1. Open the package settings on npmjs.com and add a trusted publisher for GitHub Actions.
+2. Enter `NG-sama`, `magpie-mcp` and `publish.yml`. Allow `npm publish`.
+3. Set the new version, merge it, and run the workflow from `main`.
+4. After it succeeds, select "Require two-factor authentication and disallow tokens" under Publishing access.
 
 Use pnpm in this repo. `devEngines` in `package.json` makes npm commands fail here.
 
