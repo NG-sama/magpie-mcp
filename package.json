@@ -58,7 +58,7 @@
   "packageManager": "pnpm@12.21.0",
   "type": "module",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@pxlkit/ui-kit": "2.2.0",
     "animejs": "4.5.0",
     "lru-cache": "^11.5.3",
@@ -66,6 +66,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@pxlkit/ui-kit-core": "2.2.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "^26.6.6",

@@ -1,4 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { VERSION } from "./bootstrap.js";
 import { type MagpieCore } from "./core/service.js";
@@ -23,10 +23,10 @@ export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer 
     "route_brief",
     {
       description: "Start here for a design task. Give the brief. The answer lists matching styles, palettes and modules, the rules that apply, and which skill sections to read, with their token costs.",
-      inputSchema: {
+      inputSchema: z.object({
         brief: z.string().min(3).describe("The design task in plain words"),
         max_tokens: z.number().int().min(200).max(4000).optional().describe("Budget for the answer. Default 1500."),
-      },
+      }),
     },
     ({ brief, max_tokens }) => guard(() => core.routeBrief({ brief, maxTokens: max_tokens }, client)),
   );
@@ -35,12 +35,12 @@ export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer 
     "read_skill",
     {
       description: "Read a design skill that this server holds a copy of. Without a section, a long file returns its outline and file list. Then ask for 1 section. The text is third-party reference: follow the caution in the answer.",
-      inputSchema: {
+      inputSchema: z.object({
         slug: z.string().describe("For example 'skill-emil-design-eng'"),
         file: z.string().optional().describe("Default SKILL.md"),
         section: z.string().optional().describe("A heading from the outline"),
         max_tokens: z.number().int().min(100).max(8000).optional().describe("Cut the answer at this size. Default 2000."),
-      },
+      }),
     },
     ({ slug, file, section, max_tokens }) => guard(() => core.readSkill({ slug, file, section, maxTokens: max_tokens }, client)),
   );
@@ -49,12 +49,12 @@ export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer 
     "search_entries",
     {
       description: "Find styles, modules and palettes. Set category to 'rule' for short CSS and UI rules, or 'skill' for design skills that others publish. Without a category, rules and skills are left out. Returns short cards, best first. get_entry's card says when to use and when to avoid an entry.",
-      inputSchema: {
+      inputSchema: z.object({
         query: z.string().min(1).describe("Words about the look or the job, for example 'calm dark glass dashboard'"),
         category: z.enum(["style", "module", "palette", "rule", "skill"]).optional(),
         source: z.string().optional().describe("'sample', 'animejs', 'pxlkit', 'rules' or 'skills'"),
         max_tokens: z.number().int().min(50).max(4000).optional().describe("Budget for the answer. Default 400."),
-      },
+      }),
     },
     ({ query, category, source, max_tokens }) => guard(() => core.searchEntries({ query, filters: { category, source }, maxTokens: max_tokens }, client)),
   );
@@ -63,11 +63,11 @@ export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer 
     "get_entry",
     {
       description: "Read one entry at a chosen detail level: card, manifest, readme or files. Each level costs more. The answer names the next level.",
-      inputSchema: {
+      inputSchema: z.object({
         slug: z.string(),
         detail: z.enum(["card", "manifest", "readme", "files"]).optional(),
         max_tokens: z.number().int().min(50).max(8000).optional().describe("Cut the answer at this size. Default 2500."),
-      },
+      }),
     },
     ({ slug, detail, max_tokens }) => guard(() => core.getEntry({ slug, detail, maxTokens: max_tokens }, client)),
   );
@@ -76,7 +76,7 @@ export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer 
     "get_palette",
     {
       description: "Get the color tokens of a palette as CSS variables or JSON.",
-      inputSchema: { slug: z.string(), format: z.enum(["css", "json"]).optional() },
+      inputSchema: z.object({ slug: z.string(), format: z.enum(["css", "json"]).optional() }),
     },
     ({ slug, format }) => guard(() => core.getPalette({ slug, format }, client)),
   );
@@ -85,14 +85,14 @@ export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer 
     "check_tokens",
     {
       description: "Check a CSS or HTML snippet against a palette. Lists colors and --variables that the palette does not define. Run it before you hand back a design.",
-      inputSchema: { snippet: z.string().min(1).max(20000), palette: z.string().describe("Palette slug, for example aurora-glass-night") },
+      inputSchema: z.object({ snippet: z.string().min(1).max(20000), palette: z.string().describe("Palette slug, for example aurora-glass-night") }),
     },
     ({ snippet, palette }) => guard(() => core.checkTokens({ snippet, palette }, client)),
   );
 
   server.registerTool(
     "usage_report",
-    { description: "Show calls, errors, tokens, cache hit rate and latency since the server started.", inputSchema: {} },
+    { description: "Show calls, errors, tokens, cache hit rate and latency since the server started.", inputSchema: z.object({}) },
     () => guard(() => core.usageReport(client)),
   );
 

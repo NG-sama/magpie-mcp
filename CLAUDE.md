@@ -5,7 +5,7 @@ This repo is `magpie-mcp`. It is an MCP server that serves a design toolkit to a
 ## Rules
 
 - Use `pnpm`. Do not use npm or yarn.
-- Language: TypeScript, strict mode. The MCP SDK is `@modelcontextprotocol/sdk`.
+- Language: TypeScript, strict mode. The MCP SDK is `@modelcontextprotocol/server` (v2). Tests use `@modelcontextprotocol/client`.
 - Read `docs/DESIGN.md` before you build. It describes the architecture and the open items.
 - Front doors (MCP, HTTP) hold no logic. All logic is in `src/core`.
 - Every tool call writes 1 line to the usage log.
