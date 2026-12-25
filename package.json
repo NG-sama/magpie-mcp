@@ -1,19 +1,53 @@
 {
-  "name": "magpie-mcp",
+  "name": "@ng-sama/magpie-mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.NG-sama/magpie-mcp",
   "description": "MCP server that serves a design toolkit to agents, with token budgets, a cache, a rate limit and a usage log.",
-  "main": "dist/index.js",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "design-system",
+    "design-tokens",
+    "ui",
+    "agents"
+  ],
+  "homepage": "https://github.com/NG-sama/magpie-mcp#readme",
+  "bugs": "https://github.com/NG-sama/magpie-mcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NG-sama/magpie-mcp.git"
+  },
+  "license": "MIT",
+  "bin": {
+    "magpie-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "sample-registry",
+    "!sample-registry/scripts",
+    "skills",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "tsx src/index.ts",
-    "build": "tsc -p tsconfig.json",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p preview/tsconfig.json && tsc --noEmit -p eval/tsconfig.json",
     "test": "vitest run",
     "eval": "tsx eval/run.ts",
     "demo": "node scripts/serve.mjs",
     "preview": "vite --config preview/vite.config.ts",
-    "eval:count": "tsx --env-file-if-exists=.env eval/count.ts"
+    "eval:count": "tsx --env-file-if-exists=.env eval/count.ts",
+    "test:package": "pnpm build && node scripts/test-package.mjs",
+    "validate:server": "node scripts/validate-server-json.mjs",
+    "prepublishOnly": "pnpm build"
   },
-  "license": "UNLICENSED",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -26,7 +60,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@pxlkit/ui-kit": "2.2.0",
-    "animejs": "^4.5.0",
+    "animejs": "4.5.0",
     "lru-cache": "^11.5.3",
     "minisearch": "^7.2.0",
     "zod": "^4.6.7"
@@ -38,6 +72,8 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
@@ -45,6 +81,5 @@
     "typescript": "^7.0.2",
     "vite": "8.3.8",
     "vitest": "^5.1.1"
-  },
-  "private": true
+  }
 }

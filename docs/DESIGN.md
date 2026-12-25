@@ -129,5 +129,4 @@ Add briefs that someone writes without the entries open.
 
 ## Licence status
 
-The owner chose no open-source licence. The repo is for viewing only, and all rights are reserved. `package.json` says `UNLICENSED`.
-This covers the code and the 12 sample entries. Third-party parts keep their own licences.
+The owner's code and the 12 sample entries are under the MIT licence. See `LICENSE`. Third-party parts keep their own licences.

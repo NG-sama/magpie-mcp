@@ -1,5 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { VERSION } from "./bootstrap.js";
 import { type MagpieCore } from "./core/service.js";
 
 type Out = { content: Array<{ type: "text"; text: string }>; isError?: boolean };
@@ -8,7 +9,7 @@ const fail = (e: unknown): Out => ({ content: [{ type: "text", text: (e as Error
 
 /** The MCP front door. It holds no logic. Each tool calls one method of the core. */
 export function createServer(core: MagpieCore, client = "mcp-stdio"): McpServer {
-  const server = new McpServer({ name: "magpie-mcp", version: "0.1.0" });
+  const server = new McpServer({ name: "magpie-mcp", version: VERSION });
   const guard = async (fn: () => Promise<{ data: unknown; tokens: number }>): Promise<Out> => {
     try {
       const r = await fn();
