@@ -7,6 +7,7 @@ import { createCore, ROOT } from "../src/bootstrap.js";
 import { estimateTokens } from "../src/core/tokens.js";
 import { catalogText, loadBriefs, runBrief } from "./arms.js";
 import { createCounter } from "./openrouter.js";
+import { loadRouteSets, scoreRoute } from "./routing.js";
 
 const model = process.env.OPENROUTER_MODEL ?? "anthropic/claude-sonnet-5.5";
 const apiKey = process.env.OPENROUTER_API_KEY;
@@ -16,7 +17,10 @@ const catalog = catalogText(core);
 const briefs = [];
 for (const b of await loadBriefs()) briefs.push({ id: b.id, ...(await runBrief(core, b)) });
 
-const texts = new Set([catalog.text, ...briefs.flatMap((b) => b.texts)]);
+const routed = [];
+for (const b of (await loadRouteSets()).flatMap((s) => s.briefs)) routed.push(await scoreRoute(core, b));
+
+const texts = new Set([catalog.text, ...briefs.flatMap((b) => b.texts), ...routed.map((r) => r.text)]);
 const planned = [...texts].reduce((n, t) => n + estimateTokens(t), 0);
 
 if (!apiKey) {
@@ -34,6 +38,8 @@ for (const b of briefs) {
   for (const t of b.texts) measured += await counter.count(t);
   rows.push({ id: b.id, measured, estimate: b.estimate });
 }
+const routeRows = [];
+for (const r of routed) routeRows.push({ id: r.id, measured: await counter.count(r.text), estimate: r.tokens });
 const mean = (xs: number[]) => Math.round(xs.reduce((a, b) => a + b, 0) / xs.length);
 const summary = {
   model,
@@ -46,6 +52,9 @@ const summary = {
   briefs: rows.length,
   meanMeasured: mean(rows.map((r) => r.measured)),
   meanEstimate: mean(rows.map((r) => r.estimate)),
+  routeBriefs: routeRows.length,
+  routeMeanMeasured: mean(routeRows.map((r) => r.measured)),
+  routeMeanEstimate: mean(routeRows.map((r) => r.estimate)),
 };
 const md = `# Measured token counts
 
@@ -57,7 +66,8 @@ OpenRouter does not document these numbers as exact.
 | --- | --- | --- |
 | Read the whole catalog (${summary.catalogEntries} entries) | ${summary.catalogMeasured} | ${summary.catalogEstimate} |
 | magpie-mcp: search + 3 cards, mean of ${summary.briefs} briefs | ${summary.meanMeasured} | ${summary.meanEstimate} |
+| magpie-mcp: 1 route_brief answer, mean of ${summary.routeBriefs} briefs | ${summary.routeMeanMeasured} | ${summary.routeMeanEstimate} |
 `;
 await writeFile(path.join(ROOT, "eval/counts.md"), md);
-await writeFile(path.join(ROOT, "eval/counts.json"), JSON.stringify({ summary, rows }, null, 2));
+await writeFile(path.join(ROOT, "eval/counts.json"), JSON.stringify({ summary, rows, routeRows }, null, 2));
 console.log(md);

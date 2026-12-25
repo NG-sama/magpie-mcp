@@ -1,7 +1,7 @@
 # Evaluation
 
-There are 2 kinds of evidence: recorded agent runs, which find bugs, and a search eval, which catches regressions.
-Neither one proves that the designs got better.
+There are 3 kinds of evidence: recorded agent runs, which find bugs, and 2 evals, for search and for routing, which catch regressions.
+None of them proves that the designs got better.
 
 ## Recorded runs
 
@@ -89,9 +89,28 @@ That is weak evidence, because Claude wrote the `use` text after it had seen the
 
 - **The labels are a draft.** Claude wrote 20 of them after it read the entries, and tuned the search on 1 of the other 3.
 - **Token counts are bytes / 4 estimates.**
-- **Coverage has gaps.** No brief tests the Pxlkit entries, the rules, the skills or routing.
+- **Coverage has gaps.** No search brief tests the Pxlkit entries, the rules or the skills. The routing eval below covers some Pxlkit entries.
 - **The baseline is a size.** It counts the entry records and leaves out the longer readme texts. No agent ran that way.
 - **The samples are small.** Each brief had 1 run for each version of the server.
+
+## Routing eval
+
+`pnpm eval:route` sends briefs to `route_brief` and writes [eval/route-results.md](../eval/route-results.md).
+Each of 15 pairs asks for the same thing twice: once in words from the catalog, once in other words. Both sides share 1 label.
+
+| Set | Right route | A fitting entry in the answer |
+| --- | --- | --- |
+| Catalog words | 15 of 15 | 12 of 12 |
+| Synonyms | 0 of 15 | 4 of 12 |
+| Blind briefs from a person | not measured yet | not measured yet |
+
+Three pairs ask for advice on a page, so no entry fits them and the second column leaves them out.
+
+**What it shows:** routing works only when the brief uses the table's words. All 15 synonym briefs fell back to the `build` route.
+**What it does not show:** a typical rate. Claude knew the table and avoided its words. Claude also fixed the labels before the first run and did not change them after it.
+
+The blind set is empty. [eval/BLIND-BRIEFS.md](../eval/BLIND-BRIEFS.md) tells how to collect about 30 briefs from a person who has not seen the catalog.
+The routing and search code did not change with this eval. A fix comes after the blind score, so that the blind set stays a fair test.
 
 ## Measured token counts
 

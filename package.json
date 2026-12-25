@@ -41,6 +41,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p preview/tsconfig.json && tsc --noEmit -p eval/tsconfig.json",
     "test": "vitest run",
     "eval": "tsx eval/run.ts",
+    "eval:route": "tsx eval/route-run.ts",
     "demo": "node scripts/serve.mjs",
     "preview": "vite --config preview/vite.config.ts",
     "eval:count": "tsx --env-file-if-exists=.env eval/count.ts",
